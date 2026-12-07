@@ -4,8 +4,18 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        affichage.cpp \
+        jeu.cpp \
+        labyrinthe.cpp \
         main.cpp
 
 HEADERS += \
+    affichage.h \
+    constantes.h \
+    jeu.h \
+    labyrinthe.h \
     mystring.h \
-    myvect.h
+    myvect.h \
+    type.h
+
+QMAKE_CXXFLAGS += -Wall -Wextra -pedantic

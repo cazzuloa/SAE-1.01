@@ -6,6 +6,8 @@
 #include <unistd.h>
 #include <cstdlib>
 #include <ctime>
+#include <chrono>
+#include <thread>
 
 //les bibliothèques du C ici
 
@@ -209,7 +211,7 @@ void initLabyFixe(matrice2D & mat) {
 
 bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes) {
     return ord > 0 && ord < (int)nbLignes - 1 &&
-           abs > 0 && abs < (int)nbColonnes - 1;
+        abs > 0 && abs < (int)nbColonnes - 1;
 }
 
 /**
@@ -222,7 +224,7 @@ bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes) {
  */
 
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
-                       position & posJoueur, position & posDrapeau) {
+                        position & posJoueur, position & posDrapeau) {
     // On met des murs partout
     mat.assign(nbligne, ligne(nbColumn, kMur));
 
@@ -280,7 +282,7 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     }
 }
 
-void ppal() {
+void lancerPartie() {
     unsigned nbLignes = 9, nbColonnes = 11;
 
     if (nbLignes   % 2 == 0) ++nbLignes;
@@ -294,7 +296,7 @@ void ppal() {
     clearScreen();
 
     while (posJoueur.abscisse != posDrapeau.abscisse ||
-           posJoueur.ordonnee != posDrapeau.ordonnee) {
+        posJoueur.ordonnee != posDrapeau.ordonnee) {
         afficheMatrice2D(mat);
         char c = getch();
         bougeJeton(mat, c, posJoueur, nbCoup);
@@ -305,7 +307,41 @@ void ppal() {
     cout << "Bravo ! Labyrinthe termine en " << nbCoup << " deplacements." << endl;
 }
 
+void afficherTexteCouleur(const unsigned & coul, string str) {
+    cout << "\033[" << coul <<"m";
+    cout << str << endl;
+    // Pour reset la couleur
+    cout <<  "\033[0m";
+}
+
+void cinematiqueLancement () {
+    cout << "> INITIALISATION PROCTOR-7 ...";
+    afficherTexteCouleur(kVert,  "[ OK ]");
+    this_thread::sleep_for(std::chrono::seconds(2));
+    cout << "> CHARGEMENT DU REGISTRE DES ADMIS ...";
+    afficherTexteCouleur(kVert,  "[ OK ]");
+    this_thread::sleep_for(std::chrono::seconds(2));
+    cout << "> DETECTION D'UNE COPIE NON RENDUE ...";
+    afficherTexteCouleur(kRouge,  "[ !! ]");
+    this_thread::sleep_for(std::chrono::seconds(2));
+    cout << "> INJECTION DU CANDIDAT DANS LE SUJET ...";
+    afficherTexteCouleur(kVert,  "[ OK ]");
+    this_thread::sleep_for(std::chrono::seconds(2));
+    cout << "> SALLE DE TEST 01 ...";
+    afficherTexteCouleur(kVert,  "[ PRETE ]");
+    this_thread::sleep_for(std::chrono::seconds(2));
+}
+
+void afficherMenu() {
+    cout << "";
+}
+
+void ppal() {
+    lancerPartie();
+}
+
 int main() {
-    ppal();
+    afficherMenu();
+    // cinematiqueLancement();
     return 0;
 }
