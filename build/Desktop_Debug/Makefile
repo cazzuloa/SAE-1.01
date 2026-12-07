@@ -52,8 +52,14 @@ OBJECTS_DIR   = ./
 
 ####### Files
 
-SOURCES       = ../../main.cpp 
-OBJECTS       = main.o
+SOURCES       = ../../affichage.cpp \
+		../../jeu.cpp \
+		../../labyrinthe.cpp \
+		../../main.cpp 
+OBJECTS       = affichage.o \
+		jeu.o \
+		labyrinthe.o \
+		main.o
 DIST          = /usr/lib64/qt6/mkspecs/features/spec_pre.prf \
 		/usr/lib64/qt6/mkspecs/common/unix.conf \
 		/usr/lib64/qt6/mkspecs/common/linux.conf \
@@ -118,8 +124,16 @@ DIST          = /usr/lib64/qt6/mkspecs/features/spec_pre.prf \
 		/usr/lib64/qt6/mkspecs/features/exceptions.prf \
 		/usr/lib64/qt6/mkspecs/features/yacc.prf \
 		/usr/lib64/qt6/mkspecs/features/lex.prf \
-		../../../../CTF.pro mystring.h \
-		myvect.h ../../main.cpp
+		../../../../CTF.pro affichage.h \
+		constantes.h \
+		jeu.h \
+		labyrinthe.h \
+		mystring.h \
+		myvect.h \
+		type.h ../../affichage.cpp \
+		../../jeu.cpp \
+		../../labyrinthe.cpp \
+		../../main.cpp
 QMAKE_TARGET  = CTF
 DESTDIR       = 
 TARGET        = CTF
@@ -305,8 +319,30 @@ compiler_clean:
 
 ####### Compile
 
+affichage.o: ../../affichage.cpp ../../affichage.h \
+		../../type.h \
+		../../constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o affichage.o ../../affichage.cpp
+
+jeu.o: ../../jeu.cpp ../../jeu.h \
+		../../type.h \
+		../../affichage.h \
+		../../labyrinthe.h \
+		../../constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o jeu.o ../../jeu.cpp
+
+labyrinthe.o: ../../labyrinthe.cpp ../../labyrinthe.h \
+		../../type.h \
+		../../constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o labyrinthe.o ../../labyrinthe.cpp
+
 main.o: ../../main.cpp ../../myvect.h \
-		../../mystring.h
+		../../mystring.h \
+		../../affichage.h \
+		../../type.h \
+		../../constantes.h \
+		../../jeu.h \
+		../../labyrinthe.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 ####### Install
