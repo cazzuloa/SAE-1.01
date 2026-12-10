@@ -1,0 +1,30 @@
+var indexSectionsWithContent =
+{
+  0: "abcefgijklmnopstv",
+  1: "mps",
+  2: "acjlmst",
+  3: "abcefgiklmopsv",
+  4: "acknopst",
+  5: "lm"
+};
+
+var indexSectionNames =
+{
+  0: "all",
+  1: "classes",
+  2: "files",
+  3: "functions",
+  4: "variables",
+  5: "typedefs"
+};
+
+var indexSectionLabels =
+{
+  0: "Tout",
+  1: "Classes",
+  2: "Fichiers",
+  3: "Fonctions",
+  4: "Variables",
+  5: "Définitions de type"
+};
+

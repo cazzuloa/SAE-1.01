@@ -1,5 +1,7 @@
 #ifndef CONSTANTES_H
 #define CONSTANTES_H
+#include <map>
+#include <string>
 
 //Constante des couleurs
 const unsigned kReset   (0);
@@ -11,10 +13,26 @@ const unsigned kBleu    (34);
 const unsigned kMagenta (35);
 const unsigned kCyan    (36);
 
+// Config par default des touches
+const char kToucheHautDefaut    = 'z';
+const char kToucheBasDefaut     = 's';
+const char kToucheGaucheDefaut  = 'a';
+const char kToucheDroiteDefaut  = 'e';
+
 // Constante des Symbole, Joueur, Arriver, Vide, Mur
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
+
+// Config par default
+const std::map<std::string, char> kConfigDefaut = {
+    {"toucheHaut",     kToucheHautDefaut},
+    {"toucheBas",      kToucheBasDefaut},
+    {"toucheGauche",   kToucheGaucheDefaut},
+    {"toucheDroite",   kToucheDroiteDefaut},
+    {"symboleJoueur",  kSymboleJoueur1},
+    {"symboleDrapeau", kSymboleArrivee}
+};
 
 #endif // CONSTANTES_H

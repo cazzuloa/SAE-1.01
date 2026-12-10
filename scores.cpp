@@ -1,0 +1,84 @@
+#include "scores.h"
+
+#include <algorithm>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+/**
+ * @brief Extrait la valeur (après "cle:") d'une ligne YAML.
+ */
+static string valeurApresDeuxPoints(const string & ligne) {
+    size_t pos = ligne.find(':');
+    if (pos == string::npos) return "";
+    size_t i = pos + 1;
+    while (i < ligne.size() && ligne[i] == ' ') ++i;
+    return ligne.substr(i);
+}
+
+/**
+ * @brief Charge les scores depuis un fichier YAML (voir scores.h).
+ */
+vector<score> chargerScores (const string & nomFichier) {
+    vector<score> liste;
+    ifstream ifs(nomFichier);
+    if (!ifs.is_open()) return liste;  // fichier absent : vecteur vide
+
+    string ligneCourante;
+    score courant;
+    bool enCours = false;
+
+    while (getline(ifs, ligneCourante)) {
+        size_t tiret = ligneCourante.find("- pseudo:");
+        if (tiret != string::npos) {
+            if (enCours) liste.push_back(courant);
+            courant = score();
+            courant.pseudo = valeurApresDeuxPoints(ligneCourante.substr(tiret + 1));
+            enCours = true;
+        }
+        else if (enCours && ligneCourante.find("nbCoups:") != string::npos) {
+            string v = valeurApresDeuxPoints(ligneCourante);
+            try { courant.nbCoups = static_cast<unsigned>(stoul(v)); }
+            catch (...) { courant.nbCoups = 0; }
+        }
+        else if (enCours && ligneCourante.find("niveau:") != string::npos) {
+            courant.niveau = valeurApresDeuxPoints(ligneCourante);
+        }
+    }
+    if (enCours) liste.push_back(courant);
+
+    return liste;
+}
+
+/**
+ * @brief Ajoute un score, trie et garde les 10 meilleurs (voir scores.h).
+ */
+void ajouterScore (vector<score> & listeScores, const score & nouveauScore) {
+    listeScores.push_back(nouveauScore);
+    sort(listeScores.begin(), listeScores.end(),
+         [](const score & a, const score & b) {
+             return a.nbCoups < b.nbCoups;
+         });
+    if (listeScores.size() > 10)
+        listeScores.resize(10);
+}
+
+/**
+ * @brief Sauvegarde le classement au format YAML (voir scores.h).
+ */
+bool sauvegarderScores (const string & nomFichier,
+                        const vector<score> & listeScores) {
+    ofstream ofs(nomFichier);
+    if (!ofs.is_open()) return false;
+
+    ofs << "scores:" << endl;
+    for (const score & s : listeScores) {
+        ofs << "  - pseudo: " << s.pseudo << endl;
+        ofs << "    nbCoups: " << s.nbCoups << endl;
+        ofs << "    niveau: " << s.niveau << endl;
+    }
+    return true;
+}

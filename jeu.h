@@ -3,34 +3,76 @@
 
 #include "type.h"
 
+#include <map>
+#include <string>
+
 /**
  * @brief getch
- * @return
+ * @return la touche frappée (lecture brute, sans echo)
  */
 char getch();
 
 /**
+ * @brief Charge une configuration depuis un fichier YAML simple
+ *
+ * Format attendu : une paire "cle: valeur" par ligne. Si le fichier
+ * n'existe pas, la configuration par défaut est retournée. Les clés
+ * absentes du fichier conservent leur valeur par défaut.
+ *
+ * @param nomFichier Nom du fichier YAML à lire
+ * @param configDefaut Configuration utilisée si le fichier est absent
+ * @return La configuration complète (lue + valeurs par défaut)
+ */
+std::map<std::string, char> chargerConfigYAML (
+    const std::string & nomFichier,
+    const std::map<std::string, char> & configDefaut);
+
+/**
+ * @brief Initialise les paramètres de jeu depuis un fichier YAML
+ *
+ * Appelle chargerConfigYAML(nomFichierConfig, kConfigDefaut). Si le
+ * fichier est absent, le jeu démarre avec les valeurs par défaut.
+ *
+ * @param params Paramètres à remplir
+ * @param nomFichierConfig Nom du fichier de configuration
+ */
+void initParams (parametres & params, const std::string & nomFichierConfig);
+
+/**
  * @brief initMat
- * @param mat
- * @param nbligne
- * @param nbColumn
- * @param positionJoueur
- * @param posDrapeau
- * @note Prog10, ex2
+ * @param mat Grille à initialiser
+ * @param nbligne Nombre de lignes
+ * @param nbColumn Nombre de colonnes
+ * @param positionJoueur Position du joueur (sortie)
+ * @param posDrapeau Position du drapeau (sortie)
+ * @param params Paramètres de jeu (symboles personnalisés)
+ * @note Prog10, ex2 / Prog13, ex3
  */
 void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
-             position & positionJoueur, position & posDrapeau);
+             position & positionJoueur, position & posDrapeau,
+             const parametres & params);
 
 /**
  * @brief bougeJeton
- * @param mat
- * @param deplacement
- * @param pos
- * @param nbCoup
- * @note Prog10, ex2, ex3
+ * @param mat Grille de jeu (modifiée)
+ * @param deplacement Touche frappée (minuscule ou majuscule)
+ * @param pos Position du joueur (modifiée si déplacement valide)
+ * @param nbCoup Compteur de coups (incrémenté seulement si déplacement valide)
+ * @param params Paramètres de jeu (touches et symboles personnalisés)
+ * @note Prog10, ex2, ex3 / Prog13, ex3
  */
-void bougeJeton(matrice2D & mat, char deplacement, position & pos, int & nbCoup);
+void bougeJeton(matrice2D & mat, char deplacement, position & pos,
+                int & nbCoup, const parametres & params);
 
+/**
+ * @brief Lance une partie complète (labyrinthe aléatoire)
+ */
 void lancerPartie();
+
+/**
+ * @brief Lance une partie depuis un fichier de niveau YAML
+ * @param nomFichier Nom du fichier (ex: "niveau1.yaml")
+ */
+void lancerPartieFichier(const std::string & nomFichier);
 
 #endif // JEU_H

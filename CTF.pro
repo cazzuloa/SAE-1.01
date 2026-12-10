@@ -7,6 +7,7 @@ SOURCES += \
         affichage.cpp \
         jeu.cpp \
         labyrinthe.cpp \
+        scores.cpp \
         main.cpp
 
 HEADERS += \
@@ -14,6 +15,7 @@ HEADERS += \
     constantes.h \
     jeu.h \
     labyrinthe.h \
+    scores.h \
     mystring.h \
     myvect.h \
     type.h

@@ -1,55 +1,59 @@
-//les bibliothèques du C++ ici
-#include <iostream>
-#include <vector>
-#include <cctype>
-#include <termios.h>
-#include <unistd.h>
-#include <cstdlib>
-#include <ctime>
-#include <chrono>
-#include <thread>
+// ============================================================
+// SAE 1.01 - Point d'entrée du jeu de labyrinthe
+// Prog13 ex4 : choix du mode (aléatoire / fichier YAML)
+// ============================================================
 
-//les bibliothèques du C ici
-
-//les bibliothèques maison ici
-#include "myvect.h"
-#include "mystring.h"
-#include "affichage.h"
-#include "constantes.h"
 #include "jeu.h"
-#include "labyrinthe.h"
+
+#include <iostream>
+#include <string>
 
 using namespace std;
 
-void cinematiqueLancement () {
-    cout << "> INITIALISATION PROCTOR-7 ...";
-    afficherTexteCouleur(kVert,  "[ OK ]");
-    this_thread::sleep_for(std::chrono::seconds(2));
-    cout << "> CHARGEMENT DU REGISTRE DES ADMIS ...";
-    afficherTexteCouleur(kVert,  "[ OK ]");
-    this_thread::sleep_for(std::chrono::seconds(2));
-    cout << "> DETECTION D'UNE COPIE NON RENDUE ...";
-    afficherTexteCouleur(kRouge,  "[ !! ]");
-    this_thread::sleep_for(std::chrono::seconds(2));
-    cout << "> INJECTION DU CANDIDAT DANS LE SUJET ...";
-    afficherTexteCouleur(kVert,  "[ OK ]");
-    this_thread::sleep_for(std::chrono::seconds(2));
-    cout << "> SALLE DE TEST 01 ...";
-    afficherTexteCouleur(kVert,  "[ PRETE ]");
-    this_thread::sleep_for(std::chrono::seconds(2));
-}
-
-void afficherMenu() {
-    cout << "";
-}
-
+/**
+ * @brief Affiche le menu principal et lance la partie choisie.
+ */
 void ppal() {
-    lancerPartie();
+    bool continuer = true;
+
+    while (continuer) {
+        cout << endl;
+        cout << "===== MENU PRINCIPAL =====" << endl;
+        cout << "1. Labyrinthe aleatoire" << endl;
+        cout << "2. Charger un niveau YAML" << endl;
+        cout << "3. Quitter" << endl;
+        cout << "Votre choix : ";
+
+        int choix = 0;
+        if (!(cin >> choix)) {
+            cin.clear();
+            string junk;
+            getline(cin, junk);
+            continue;
+        }
+
+        switch (choix) {
+            case 1:
+                lancerPartie();
+                break;
+            case 2: {
+                cout << "Nom du fichier (ex: niveau1.yaml) : ";
+                string nomFichier;
+                cin >> nomFichier;
+                lancerPartieFichier(nomFichier);
+                break;
+            }
+            case 3:
+                continuer = false;
+                break;
+            default:
+                cout << "Choix invalide." << endl;
+                break;
+        }
+    }
 }
 
 int main() {
     ppal();
-    // afficherMenu();
-    // cinematiqueLancement();
     return 0;
 }
