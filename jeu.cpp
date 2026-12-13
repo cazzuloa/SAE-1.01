@@ -29,7 +29,9 @@ char getch() {
     return buf;
 }
 
-// Implémentation de chargerConfigYAML (voir jeu.h pour la documentation).
+/**
+ * @brief Charge une configuration depuis un fichier YAML simple (voir jeu.h)
+ */
 map<string, char> chargerConfigYAML (const string & nomFichier,
                                      const map<string, char> & configDefaut) {
     ifstream flux(nomFichier);
@@ -66,7 +68,9 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
     return resultat;
 }
 
-// Implémentation de initParams (voir jeu.h pour la documentation).
+/**
+ * @brief Initialise les paramètres de jeu depuis un fichier YAML (voir jeu.h)
+ */
 void initParams(parametres & params, const string & nomFichierConfig) {
     const map<string, char> config = chargerConfigYAML(nomFichierConfig,
                                                         kConfigDefaut);
@@ -92,7 +96,10 @@ void initParams(parametres & params, const string & nomFichierConfig) {
     if (it != config.end()) params.symboleDrapeau = it->second;
 }
 
-// Implémentation de initMat (voir jeu.h pour la documentation).
+/**
+ * @brief Initialise la grille de jeu (voir jeu.h)
+ * @note Prog10, ex2 / Prog13, ex3
+ */
 void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
              position & positionJoueur, position & posDrapeau,
              const parametres & params) {
@@ -110,7 +117,10 @@ void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = params.symboleDrapeau;
 }
 
-// Implémentation de bougeJeton (voir jeu.h pour la documentation).
+/**
+ * @brief Déplace le joueur d'une case (voir jeu.h)
+ * @note Prog10, ex2, ex3 / Prog13, ex3
+ */
 void bougeJeton(matrice2D & mat, char deplacement, position & pos,
                 int & nbCoup, const parametres & params) {
     // Gestion minuscules ET majuscules via tolower (Prog13 ex3)
@@ -148,8 +158,10 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
  */
 static void finDePartie(unsigned nbCoup, const string & nomNiveau) {
     string pseudo;
-    cout << "Entrez votre pseudo (sans espace) : ";
-    cin >> pseudo;
+    cout << "Entrez votre pseudo : ";
+    // Fix : Utilisation de getline à la place d'uniquement cin
+    // pour lire toute la lignes même avec espaces
+    getline(cin, pseudo);
 
     vector<score> liste = chargerScores("scores.yaml");
     score nouveau;
@@ -189,7 +201,7 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
  * @brief Lance une partie complète (labyrinthe aléatoire)
  */
 void lancerPartie() {
-    unsigned nbLignes = 9, nbColonnes = 11;
+    unsigned nbLignes = 15, nbColonnes = 30;
 
     if (nbLignes   % 2 == 0) ++nbLignes;
     if (nbColonnes % 2 == 0) ++nbColonnes;
@@ -222,4 +234,45 @@ void lancerPartieFichier(const string & nomFichier) {
     }
 
     boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier);
+}
+
+/**
+ * @brief Lance une partie en mode campagne
+ *
+ * La campagne, c'est simplement une suite de niveaux YAML : niveau1.yaml,
+ * niveau2.yaml, niveau3.yaml, etc. On les joue dans l'ordre.
+ *
+ * Pour chaque niveau, on utilise la fonction deja ecrite "lancerPartieFichier".
+ * Comme ca, on ne re-ecrit pas deux fois le meme code.
+ *
+ * Des qu'un fichier n'existe plus, on s'arrete : la campagne est finie.
+ * Les murs 3x3 s'affichent automatiquement car l'affichage est commun a tous
+ * les modes de jeu.
+ */
+void lancerPartieCampagne() {
+    // Numero du niveau qu'on est en train de jouer
+    unsigned numeroNiveau = 1;
+
+    while (true) {
+        // On fabrique le nom du fichier : "niveau1.yaml", "niveau2.yaml"...
+        string nomFichier = "niveau" + to_string(numeroNiveau) + ".yaml";
+
+        // On verifie que le fichier existe avant de lancer la partie
+        ifstream fichier(nomFichier);
+        if (!fichier.is_open()) {
+            // Pas de fichier : il n'y a plus de niveau, la campagne est terminee
+            break;
+        }
+        fichier.close();
+
+        cout << "===== Niveau " << numeroNiveau << " =====" << endl;
+
+        // On joue le niveau avec la fonction qui sait deja lire un YAML
+        lancerPartieFichier(nomFichier);
+
+        // On passe au niveau suivant
+        numeroNiveau++;
+    }
+
+    cout << "Campagne terminee ! Bravo !" << endl;
 }

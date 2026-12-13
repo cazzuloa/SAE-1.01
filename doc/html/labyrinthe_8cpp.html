@@ -128,10 +128,11 @@ Fonctions</h2></td></tr>
 <tr class="memitem:a47933e9570e85528960275a988461c91" id="r_a47933e9570e85528960275a988461c91"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a47933e9570e85528960275a988461c91">initJeuFichier</a> (const string &amp;nomFichier, <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, <a class="el" href="structposition.html">position</a> &amp;posJoueur, <a class="el" href="structposition.html">position</a> &amp;posDrapeau, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
 <tr class="memdesc:a47933e9570e85528960275a988461c91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Charge un niveau depuis un fichier YAML (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 <tr class="memitem:abac1c30c7b3538c23659f56fda991695" id="r_abac1c30c7b3538c23659f56fda991695"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abac1c30c7b3538c23659f56fda991695">initLabyFixe</a> (<a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat)</td></tr>
+<tr class="memdesc:abac1c30c7b3538c23659f56fda991695"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise une grille de labyrinthe fixe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 <tr class="memitem:a20881c9d1ff07156510a6b656882c1a6" id="r_a20881c9d1ff07156510a6b656882c1a6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a20881c9d1ff07156510a6b656882c1a6">estValide</a> (int ord, int abs, unsigned nbLignes, unsigned nbColonnes)</td></tr>
-<tr class="memdesc:a20881c9d1ff07156510a6b656882c1a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">estValide  <br /></td></tr>
+<tr class="memdesc:a20881c9d1ff07156510a6b656882c1a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 <tr class="memitem:ae913f326bb9f4c0023e2cbb392e44cc0" id="r_ae913f326bb9f4c0023e2cbb392e44cc0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae913f326bb9f4c0023e2cbb392e44cc0">genererLabyrinthe</a> (<a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, unsigned nbligne, unsigned nbColumn, <a class="el" href="structposition.html">position</a> &amp;posJoueur, <a class="el" href="structposition.html">position</a> &amp;posDrapeau, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
-<tr class="memdesc:ae913f326bb9f4c0023e2cbb392e44cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">genererLabyrinthe  <br /></td></tr>
+<tr class="memdesc:ae913f326bb9f4c0023e2cbb392e44cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Génère un labyrinthe aléatoire (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
 <a id="a20881c9d1ff07156510a6b656882c1a6" name="a20881c9d1ff07156510a6b656882c1a6"></a>
@@ -163,17 +164,19 @@ Fonctions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>estValide </p>
+<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
+<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe.</p>
+<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).</p>
 <dl class="params"><dt>Paramètres</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ord</td><td></td></tr>
-    <tr><td class="paramname">abs</td><td></td></tr>
-    <tr><td class="paramname">nbLignes</td><td></td></tr>
-    <tr><td class="paramname">nbColonnes</td><td></td></tr>
+    <tr><td class="paramname">ord</td><td>Ordonnée de la case à tester </td></tr>
+    <tr><td class="paramname">abs</td><td>Abscisse de la case à tester </td></tr>
+    <tr><td class="paramname">nbLignes</td><td>Nombre de lignes du labyrinthe </td></tr>
+    <tr><td class="paramname">nbColonnes</td><td>Nombre de colonnes du labyrinthe </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Renvoie</dt><dd></dd></dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true si la case est intérieure (hors des murs de bordure) </dd></dl>
 
 </div>
 </div>
@@ -216,7 +219,9 @@ Fonctions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>genererLabyrinthe </p>
+<p>Génère un labyrinthe aléatoire (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
+<p>genererLabyrinthe</p>
+<p>Génère un labyrinthe aléatoire (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).</p>
 <dl class="params"><dt>Paramètres</dt><dd>
   <table class="params">
     <tr><td class="paramname">mat</td><td></td></tr>
@@ -283,6 +288,8 @@ Fonctions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initialise une grille de labyrinthe fixe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
 
 </div>
 </div>

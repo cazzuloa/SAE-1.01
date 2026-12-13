@@ -24,39 +24,82 @@ void couleur (const unsigned & coul) {
 }
 
 /**
- * @brief Affiche une matrice 2D (la grille de jeu) dans le terminal
+ * @brief Affiche une matrice 2D dans le terminal
+ *
+ * Chaque case du labyrinthe est dessinee comme un petit carre de kTailleMur x kTailleMur caracteres.
+ * Un mur ('#') remplit tout le carre, alors que le joueur, le drapeau et le vide
+ * sont affichés une seule fois, au milieu du carre.
+ *
+ * La matrice de jeu ne change pas : elle garde 1 case = 1 caractere.
+ * Seul l'affichage est different (c'est plus joli sans compliquer les deplacements).
+ *
  * @param mat La grille à afficher
  * @param params Les paramètres de jeu (symboles et couleurs personnalisés)
  * @note Prog10, ex2 / Prog13, ex3
  */
 
 void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
-    // Affiche la partie haute de la grille
+    // Nombre de lignes et de colonnes de la grille "logique" (une case = un char)
+    unsigned nbLignes   = mat.size();
+    unsigned nbColonnes = mat[0].size();
+
+    // Le milieu du carre : avec 3x3 c'est la case numero 1 (entre 0 et 2)
+    // Comme on calcule kTailleMur / 2, ca marchera aussi si on passe en 5x5 plus tard
+    unsigned centre = kTailleMur / 2;
+
+    // --- 1) On dessine le bord du haut ---
+    //     1 tiret "-" par petit caractere de large (donc nbColonnes * kTailleMur)
     cout << "+";
-    for (unsigned j = 0; j < mat[0].size(); j++) cout << "-";
+    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; j++) cout << "=";
     cout << "+" << endl;
 
-    // Affiche les gauche à droite + contenu (Joueur, vide, mur)
-    for (unsigned i = 0; i < mat.size(); i++) {
-        cout << "|";
-        for (unsigned j = 0; j < mat[i].size(); j++) {
-            char c = mat[i][j];
-            if (c == params.symboleJoueur) {
-                couleur(params.couleurJoueur); cout << c; couleur(kReset);
+    // --- 2) On parcourt chaque ligne du labyrinthe ---
+    for (unsigned i = 0; i < nbLignes; i++) {
+
+        // Pour une seule ligne logique, on ecrit kTailleMur lignes a l'ecran
+        // (lig = 0 -> haut du carre, lig = 1 -> milieu, lig = 2 -> bas)
+        for (unsigned lig = 0; lig < kTailleMur; lig++) {
+
+            cout << "||"; // bordure de gauche
+
+            // On parcourt chaque colonne de la ligne
+            for (unsigned j = 0; j < nbColonnes; j++) {
+
+                char c = mat[i][j]; // le caractere stocke dans la case
+
+                if (c == params.symboleMur) {
+                    // C'est un mur : on colorie et on remplit TOUT le carre de '#'
+                    couleur(params.couleurMur);
+                    for (unsigned col = 0; col < kTailleMur; col++) cout << kMur;
+                    couleur(kReset);
+                }
+                else {
+                    // Ce n'est pas un mur :
+                    // on ne met le symbole (X, O ou vide) QU'AU CENTRE du carre,
+                    // et des espaces tout autour pour garder la meme taille
+                    for (unsigned col = 0; col < kTailleMur; col++) {
+
+                        if (lig == centre && col == centre) {
+                            // On est au milieu du carre : on affiche le symbole
+                            if (c == params.symboleJoueur) {
+                                couleur(params.couleurJoueur); cout << c; couleur(kReset);
+                            }
+                            else if (c == params.symboleDrapeau) {
+                                couleur(params.couleurDrapeau); cout << c; couleur(kReset);
+                            }
+                            else cout << c; // case vide (' ')
+                        }
+                        else cout << ' '; // le reste du carre reste vide
+                    }
+                }
             }
-            else if (c == params.symboleDrapeau) {
-                couleur(params.couleurDrapeau); cout << c; couleur(kReset);
-            }
-            else if (c == params.symboleMur) {
-                couleur(params.couleurMur); cout << c; couleur(kReset);
-            }
-            else cout << c;
+            cout << "||" << endl; // bordure de droite
         }
-        cout << "|" << endl;
     }
-    // Affiche la partie basse de la grille
+
+    // --- 3) On dessine le bord du bas (comme le haut) ---
     cout << "+";
-    for (unsigned j = 0; j < mat[0].size(); j++) cout << "-";
+    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; j++) cout << "=";
     cout << "+" << endl;
 }
 

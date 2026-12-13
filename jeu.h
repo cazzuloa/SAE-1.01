@@ -65,9 +65,19 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
                 int & nbCoup, const parametres & params);
 
 /**
- * @brief Lance une partie complète (labyrinthe aléatoire)
+ * @brief Lance une partie en mode labyrinthe aléatoire
  */
 void lancerPartie();
+
+/**
+ * @brief Lance une partie en mode campagne
+ *
+ * Joue une suite de niveaux YAML (niveau1.yaml, niveau2.yaml, ...) dans
+ * l'ordre. Chaque niveau utilise lancerPartieFichier(), donc l'affichage
+ * (y compris les murs 3x3) est identique a celui des autres modes.
+ * La campagne s'arrete des qu'un fichier de niveau n'existe plus.
+ */
+void lancerPartieCampagne();
 
 /**
  * @brief Lance une partie depuis un fichier de niveau YAML

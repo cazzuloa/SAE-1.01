@@ -1,4 +1,31 @@
 scores:
+  - pseudo: Antho
+    nbCoups: 12
+    niveau: niveau2.yaml
   - pseudo: Moi
     nbCoups: 15
+    niveau: Aleatoire 9x11
+  - pseudo: CMoiLeGoat
+    nbCoups: 16
+    niveau: niveau1.yaml
+  - pseudo: Antho
+    nbCoups: 16
+    niveau: niveau1.yaml
+  - pseudo: Antho
+    nbCoups: 18
+    niveau: niveau4.yaml
+  - pseudo: Michououuu
+    nbCoups: 19
+    niveau: Aleatoire 9x11
+  - pseudo: Antho
+    nbCoups: 20
+    niveau: niveau3.yaml
+  - pseudo: antho
+    nbCoups: 21
+    niveau: Aleatoire 9x11
+  - pseudo: Antho
+    nbCoups: 22
+    niveau: niveau5.yaml
+  - pseudo: sdftyuiopoiuhgv
+    nbCoups: 27
     niveau: Aleatoire 9x11

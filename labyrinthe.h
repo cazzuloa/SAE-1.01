@@ -38,12 +38,12 @@ bool initJeuFichier (const std::string & nomFichier,
 void initLabyFixe(matrice2D & mat);
 
 /**
- * @brief estValide
- * @param ord
- * @param abs
- * @param nbLignes
- * @param nbColonnes
- * @return
+ * @brief Vérifie qu'une case se trouve à l'intérieur du labyrinthe
+ * @param ord Ordonnée de la case à tester
+ * @param abs Abscisse de la case à tester
+ * @param nbLignes Nombre de lignes du labyrinthe
+ * @param nbColonnes Nombre de colonnes du labyrinthe
+ * @return true si la case est intérieure (hors des murs de bordure)
  */
 bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes);
 

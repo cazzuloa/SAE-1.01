@@ -25,6 +25,10 @@ const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
 
+// Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut
+// (Si on change cette valeur plus tard, le jeu s'adapte tout seul)
+const unsigned kTailleMur = 3;
+
 // Config par default
 const std::map<std::string, char> kConfigDefaut = {
     {"toucheHaut",     kToucheHautDefaut},

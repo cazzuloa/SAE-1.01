@@ -14,45 +14,40 @@ using namespace std;
  * @brief Affiche le menu principal et lance la partie choisie.
  */
 void ppal() {
-    bool continuer = true;
-
-    while (continuer) {
+    // Boucle principale du jeu
+    while (true) {
         cout << endl;
         cout << "===== MENU PRINCIPAL =====" << endl;
-        cout << "1. Labyrinthe aleatoire" << endl;
-        cout << "2. Charger un niveau YAML" << endl;
-        cout << "3. Quitter" << endl;
+        cout << "1. Campagne" << endl;
+        cout << "2. Labyrinthe aleatoire" << endl;
+        cout << "3. Charger un niveau YAML" << endl;
+        cout << "4. Quitter" << endl;
         cout << "Votre choix : ";
 
-        int choix = 0;
-        if (!(cin >> choix)) {
-            cin.clear();
-            string junk;
-            getline(cin, junk);
-            continue;
+        string choix;
+        getline(cin, choix);
+        if (choix == "1") {
+            lancerPartieCampagne();
         }
-
-        switch (choix) {
-            case 1:
-                lancerPartie();
-                break;
-            case 2: {
-                cout << "Nom du fichier (ex: niveau1.yaml) : ";
-                string nomFichier;
-                cin >> nomFichier;
-                lancerPartieFichier(nomFichier);
-                break;
-            }
-            case 3:
-                continuer = false;
-                break;
-            default:
-                cout << "Choix invalide." << endl;
-                break;
+        else if (choix == "2") {
+            lancerPartie();
+        } else if (choix == "3") {
+            cout << "Nom du fichier (ex: niveau1.yaml) : ";
+            string nomFichier;
+            getline(cin, nomFichier);
+            lancerPartieFichier(nomFichier);
+        } else if (choix == "4") {
+            return;
+        } else {
+            cout << "Choix invalide.\n";
         }
     }
 }
 
+/**
+ * @brief Point d'entrée du programme : lance le menu principal
+ * @return 0 si le programme s'est terminé normalement
+ */
 int main() {
     ppal();
     return 0;

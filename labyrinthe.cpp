@@ -150,6 +150,9 @@ bool initJeuFichier (const string & nomFichier,
 }
 
 
+/**
+ * @brief Initialise une grille de labyrinthe fixe (voir labyrinthe.h)
+ */
 void initLabyFixe(matrice2D & mat) {
     const char* rows[] = {
         "###########",
@@ -173,20 +176,16 @@ void initLabyFixe(matrice2D & mat) {
 }
 
 /**
- * @brief estValide
- * @param ord
- * @param abs
- * @param nbLignes
- * @param nbColonnes
- * @return
+ * @brief Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir labyrinthe.h)
  */
-
 bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes) {
     return ord > 0 && ord < (int)nbLignes - 1 &&
         abs > 0 && abs < (int)nbColonnes - 1;
 }
 
-// Implémentation de genererLabyrinthe (voir labyrinthe.h pour la doc).
+/**
+ * @brief Génère un labyrinthe aléatoire (voir labyrinthe.h)
+ */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
                         const parametres & params) {
