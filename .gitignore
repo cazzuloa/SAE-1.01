@@ -1,1 +1,4 @@
-Prog13
+Prog13build/
+*.o
+CTF
+.qtcreator/*.user*
