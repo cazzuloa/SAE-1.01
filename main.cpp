@@ -16,6 +16,8 @@ using namespace std;
  * @brief Affiche le menu principal et lance la partie choisie.
  */
 void ppal() {
+    // On efface tout pour avoir un écran clean
+    clearScreen();
     // Boucle principale du jeu
     while (true) {
         cout << endl;
