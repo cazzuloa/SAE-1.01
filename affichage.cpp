@@ -33,8 +33,6 @@ void couleur (const unsigned & coul) {
  * La matrice de jeu ne change pas : elle garde 1 case = 1 caractere.
  * Seul l'affichage est different (c'est plus joli sans compliquer les deplacements).
  *
- * @param mat La grille à afficher
- * @param params Les paramètres de jeu (symboles et couleurs personnalisés)
  * @note Prog10, ex2 / Prog13, ex3
  */
 

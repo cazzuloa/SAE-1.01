@@ -13,6 +13,7 @@ var constantes_8h =
     [ "kMur", "constantes_8h.html#afdb20858d1188866102ad382ab841670", null ],
     [ "kSymboleArrivee", "constantes_8h.html#a83a3143d955711b192a0bb5464e357db", null ],
     [ "kSymboleJoueur1", "constantes_8h.html#ac133304ff32b149420b818645aa3af57", null ],
+    [ "kTailleMur", "constantes_8h.html#aacab48cf7643e397230940d9164fc3a5", null ],
     [ "kToucheBasDefaut", "constantes_8h.html#a22896ba186fe03d48cd81789a7249daa", null ],
     [ "kToucheDroiteDefaut", "constantes_8h.html#a9c8a4a6573bcc3b6eda169bfa7bbe71e", null ],
     [ "kToucheGaucheDefaut", "constantes_8h.html#a9d373549f69d0b1be924fd2af3635ef4", null ],

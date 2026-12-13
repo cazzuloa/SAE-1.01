@@ -1,0 +1,23 @@
+<map id="initJeuFichier" name="initJeuFichier">
+<area shape="rect" id="Node000001" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="613,43,711,69"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="688,27,680,24,662,21,645,23,636,28,634,33,639,43,634,41,629,34,632,24,644,18,662,16,681,19,693,28"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="451,5,549,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="595,41,549,33,549,27,601,41"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#ab33cb01099fbb692acf783df45217340" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="435,80,565,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="600,70,561,82,560,77,595,71"/>
+<area shape="poly" id="edge12_Node000003_Node000003" title=" " alt="" coords="526,64,518,61,500,59,483,61,474,65,472,71,477,81,472,78,467,71,470,62,482,56,500,53,520,56,531,65"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#af54ea20d3f7e65961ccad49d285650ad" title="Lance une partie en mode campagne." alt="" coords="234,29,387,56"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="430,76,363,59,364,54,435,75"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="122,80,167,107"/>
+<area shape="poly" id="edge13_Node000003_Node000006" title=" " alt="" coords="419,96,167,96,167,91,420,91"/>
+<area shape="rect" id="Node000008" href="$jeu_8h.html#a6395a300e0a929dca8f2645fdd0905a2" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="246,131,375,157"/>
+<area shape="poly" id="edge11_Node000003_Node000008" title=" " alt="" coords="435,111,364,133,363,127,430,112"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="337,14,329,10,311,8,294,10,284,15,282,20,287,30,282,28,277,21,280,11,292,5,311,3,331,5,343,14"/>
+<area shape="rect" id="Node000005" href="$jeu_8h.html#a22053b45425127e45dfd6e0f917aa689" title="Initialise les paramètres de jeu depuis un fichier YAML." alt="" coords="103,5,186,32"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="216,30,187,27,186,22,221,29"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="247,62,169,89,167,84,252,60"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="162,64,156,61,144,59,133,61,127,65,126,71,129,80,124,79,120,71,123,62,131,56,144,53,158,56,167,64"/>
+<area shape="rect" id="Node000007" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Point d&#39;entrée du programme : lance le menu principal." alt="" coords="5,80,55,107"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="105,95,56,96,55,91,108,91"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="47,65,42,61,30,59,19,61,13,65,11,71,14,79,9,80,6,71,8,62,17,56,30,53,44,56,53,64"/>
+</map>

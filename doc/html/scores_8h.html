@@ -115,6 +115,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('scores_8h.html
 <div class="textblock"><code>#include &quot;<a class="el" href="type_8h_source.html">type.h</a>&quot;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de scores.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="scores_8h__incl.png" border="0" usemap="#ascores_8h" loading="lazy" alt=""/></div>
+<map name="ascores_8h" id="ascores_8h">
+<area shape="rect" title=" " alt="" coords="170,5,241,32"/>
+<area shape="rect" href="type_8h.html" title=" " alt="" coords="110,80,168,107"/>
+<area shape="poly" title=" " alt="" coords="192,35,163,70,159,67,196,31"/>
+<area shape="rect" title=" " alt="" coords="112,229,166,256"/>
+<area shape="poly" title=" " alt="" coords="215,30,235,60,252,98,260,141,257,162,249,183,236,200,219,214,181,232,179,227,216,209,232,196,245,180,252,161,254,141,247,100,230,62,214,35"/>
+<area shape="rect" title=" " alt="" coords="177,155,234,181"/>
+<area shape="poly" title=" " alt="" coords="207,31,208,140,203,138,204,34"/>
+<area shape="rect" href="constantes_8h.html" title=" " alt="" coords="5,155,102,181"/>
+<area shape="poly" title=" " alt="" coords="122,109,81,147,78,143,126,105"/>
+<area shape="poly" title=" " alt="" coords="141,106,141,214,136,213,137,109"/>
+<area shape="poly" title=" " alt="" coords="151,105,186,143,181,143,150,110"/>
+<area shape="rect" title=" " alt="" coords="30,229,77,256"/>
+<area shape="poly" title=" " alt="" coords="55,180,56,214,51,213,52,184"/>
+<area shape="poly" title=" " alt="" coords="69,179,115,218,110,220,67,184"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="scores_8h__dep__incl.png" border="0" usemap="#ascores_8hdep" loading="lazy" alt=""/></div>
+<map name="ascores_8hdep" id="ascores_8hdep">
+<area shape="rect" title=" " alt="" coords="51,5,122,32"/>
+<area shape="rect" href="jeu_8cpp.html" title=" " alt="" coords="5,80,69,107"/>
+<area shape="poly" title=" " alt="" coords="72,44,48,81,43,78,67,46"/>
+<area shape="rect" href="scores_8cpp.html" title=" " alt="" coords="93,80,178,107"/>
+<area shape="poly" title=" " alt="" coords="105,43,130,80,125,80,102,47"/>
+</map>
+</div>
 </div>
 <p><a href="scores_8h_source.html">Aller au code source de ce fichier.</a></p>
 <table class="memberdecls">
@@ -155,6 +188,17 @@ Fonctions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="scores_8h_a013b666f18b81a06f708724c1601cd8f_cgraph.png" border="0" usemap="#ascores_8h_a013b666f18b81a06f708724c1601cd8f_cgraph" loading="lazy" alt=""/></div>
+<map name="ascores_8h_a013b666f18b81a06f708724c1601cd8f_cgraph" id="ascores_8h_a013b666f18b81a06f708724c1601cd8f_cgraph">
+<area shape="rect" title="Ajoute un score, trie par nbCoups croissant et garde les 10 meilleurs." alt="" coords="5,29,100,56"/>
+<area shape="rect" href="scores_8cpp.html#a8a3f69f7d6deecd20b12011ecded24cd" title="Ajoute un score, trie et garde les 10 meilleurs (voir scores.h)." alt="" coords="148,29,242,56"/>
+<area shape="poly" title=" " alt="" coords="100,40,135,42,130,43,100,45"/>
+<area shape="poly" title=" " alt="" coords="170,28,166,21,169,11,179,5,195,3,212,5,223,15,217,14,210,10,195,8,180,10,173,14,171,20,175,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -184,6 +228,20 @@ Fonctions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Renvoie</dt><dd>Vecteur des scores (vide si le fichier n'existe pas) </dd></dl>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="scores_8h_ac21e09daa9369669283c2bcd3a154e11_cgraph.png" border="0" usemap="#ascores_8h_ac21e09daa9369669283c2bcd3a154e11_cgraph" loading="lazy" alt=""/></div>
+<map name="ascores_8h_ac21e09daa9369669283c2bcd3a154e11_cgraph" id="ascores_8h_ac21e09daa9369669283c2bcd3a154e11_cgraph">
+<area shape="rect" title="Charge les scores depuis un fichier YAML." alt="" coords="5,29,111,56"/>
+<area shape="rect" href="scores_8cpp.html#a0490ac0797b841ff30a29f9259702cb1" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="159,29,264,56"/>
+<area shape="poly" title=" " alt="" coords="111,40,145,42,140,43,111,45"/>
+<area shape="poly" title=" " alt="" coords="185,28,180,21,183,11,194,5,211,3,230,5,241,15,236,14,228,10,211,8,196,10,187,14,185,20,189,30"/>
+<area shape="rect" href="scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="312,29,470,56"/>
+<area shape="poly" title=" " alt="" coords="264,40,299,43,294,43,264,45"/>
+<area shape="poly" title=" " alt="" coords="360,28,355,21,359,11,371,5,391,3,413,5,426,15,420,14,411,10,391,8,373,10,363,15,360,20,365,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -215,6 +273,17 @@ Fonctions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Renvoie</dt><dd>true si l'écriture a réussi, false sinon </dd></dl>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="scores_8h_ade4f0e9e92ef0715a4b3cdc4d26a0e93_cgraph.png" border="0" usemap="#ascores_8h_ade4f0e9e92ef0715a4b3cdc4d26a0e93_cgraph" loading="lazy" alt=""/></div>
+<map name="ascores_8h_ade4f0e9e92ef0715a4b3cdc4d26a0e93_cgraph" id="ascores_8h_ade4f0e9e92ef0715a4b3cdc4d26a0e93_cgraph">
+<area shape="rect" title="Sauvegarde le classement au format YAML." alt="" coords="5,29,139,56"/>
+<area shape="rect" href="scores_8cpp.html#a489e73da3a02d8d4fa0a08ddf805bbc3" title="Sauvegarde le classement au format YAML (voir scores.h)." alt="" coords="187,29,320,56"/>
+<area shape="poly" title=" " alt="" coords="139,40,174,42,169,43,139,45"/>
+<area shape="poly" title=" " alt="" coords="222,28,217,21,221,11,233,5,253,3,275,5,288,14,283,14,273,10,253,8,235,10,224,15,222,20,227,30"/>
+</map>
+</div>
 
 </div>
 </div>

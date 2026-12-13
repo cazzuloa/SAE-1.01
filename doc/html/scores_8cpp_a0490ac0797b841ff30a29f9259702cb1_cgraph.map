@@ -1,0 +1,7 @@
+<map id="chargerScores" name="chargerScores">
+<area shape="rect" id="Node000001" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="5,29,111,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="27,29,22,21,25,11,38,5,58,3,80,5,92,14,87,14,78,10,58,8,39,10,29,15,27,20,32,29"/>
+<area shape="rect" id="Node000002" href="$scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="159,29,317,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="111,40,146,42,140,43,111,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="207,28,202,21,205,11,218,5,238,3,259,5,272,14,267,14,258,10,238,8,219,10,209,15,207,20,212,30"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="initMat" name="initMat">
+<area shape="rect" id="Node000001" title="initMat" alt="" coords="137,29,197,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="185,14,180,10,167,8,155,10,149,14,147,20,150,30,145,28,142,20,144,11,153,5,167,3,182,5,191,15"/>
+<area shape="rect" id="Node000002" href="$jeu_8h.html#a22053b45425127e45dfd6e0f917aa689" title="Initialise les paramètres de jeu depuis un fichier YAML." alt="" coords="5,29,89,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="119,43,89,45,89,40,124,42"/>
+</map>

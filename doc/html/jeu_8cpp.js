@@ -8,5 +8,6 @@ var jeu_8cpp =
     [ "initMat", "jeu_8cpp.html#a38ecb75b470724a2c064ca26636a8915", null ],
     [ "initParams", "jeu_8cpp.html#ae64de15868ef908a32d7c3cfd73db125", null ],
     [ "lancerPartie", "jeu_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de", null ],
+    [ "lancerPartieCampagne", "jeu_8cpp.html#af54ea20d3f7e65961ccad49d285650ad", null ],
     [ "lancerPartieFichier", "jeu_8cpp.html#ab33cb01099fbb692acf783df45217340", null ]
 ];

@@ -6,5 +6,6 @@ var jeu_8h =
     [ "initMat", "jeu_8h.html#a38ecb75b470724a2c064ca26636a8915", null ],
     [ "initParams", "jeu_8h.html#a22053b45425127e45dfd6e0f917aa689", null ],
     [ "lancerPartie", "jeu_8h.html#af6b1c4244851dbcd28a299ad9acf67de", null ],
+    [ "lancerPartieCampagne", "jeu_8h.html#af54ea20d3f7e65961ccad49d285650ad", null ],
     [ "lancerPartieFichier", "jeu_8h.html#a6395a300e0a929dca8f2645fdd0905a2", null ]
 ];

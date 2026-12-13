@@ -3,7 +3,9 @@
 #include <map>
 #include <string>
 
-//Constante des couleurs
+/**
+ * @brief Codes de couleurs VT100 utilises pour l'affichage dans le terminal
+ */
 const unsigned kReset   (0);
 const unsigned kNoir    (30);
 const unsigned kRouge   (31);
@@ -13,23 +15,32 @@ const unsigned kBleu    (34);
 const unsigned kMagenta (35);
 const unsigned kCyan    (36);
 
-// Config par default des touches
+/**
+ * @brief Touches de deplacement par defaut (a, z, e, s)
+ */
 const char kToucheHautDefaut    = 'z';
 const char kToucheBasDefaut     = 's';
 const char kToucheGaucheDefaut  = 'a';
 const char kToucheDroiteDefaut  = 'e';
 
-// Constante des Symbole, Joueur, Arriver, Vide, Mur
+/**
+ * @brief Symboles par defaut affiches dans la grille (joueur, drapeau, vide, mur)
+ */
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
 
-// Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut
-// (Si on change cette valeur plus tard, le jeu s'adapte tout seul)
+/**
+ * @brief Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut
+ *
+ * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
+ */
 const unsigned kTailleMur = 3;
 
-// Config par default
+/**
+ * @brief Configuration par defaut des touches et des symboles (cle : valeur)
+ */
 const std::map<std::string, char> kConfigDefaut = {
     {"toucheHaut",     kToucheHautDefaut},
     {"toucheBas",      kToucheBasDefaut},

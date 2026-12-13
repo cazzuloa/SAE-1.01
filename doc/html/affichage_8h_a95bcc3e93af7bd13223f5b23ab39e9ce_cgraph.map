@@ -1,0 +1,15 @@
+<map id="afficherTop10" name="afficherTop10">
+<area shape="rect" id="Node000001" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="5,104,104,131"/>
+<area shape="rect" id="Node000002" href="$affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="152,104,250,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,115,138,116,133,119,105,120"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="178,103,174,95,177,86,186,80,201,77,217,80,226,89,221,89,215,85,201,83,188,85,181,89,179,95,183,104"/>
+<area shape="rect" id="Node000003" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="298,29,361,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="224,101,290,65,295,63,227,106"/>
+<area shape="rect" id="Node000004" href="$constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653" title=" " alt="" coords="298,104,361,131"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="250,115,285,117,280,118,251,120"/>
+<area shape="rect" id="Node000005" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="298,179,361,205"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="226,128,295,171,290,171,225,134"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="307,28,303,21,306,11,315,5,330,3,346,5,355,14,350,14,343,10,330,8,317,10,310,14,308,20,312,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="307,103,303,95,306,86,315,80,330,77,346,80,355,89,350,88,343,85,330,83,317,85,310,89,308,95,312,105"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="307,177,303,170,306,161,315,154,330,152,346,155,355,164,350,163,343,160,330,157,317,159,310,164,308,170,312,180"/>
+</map>

@@ -12,9 +12,10 @@ var searchData=
   ['krouge_9',['kRouge',['../constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155',1,'constantes.h']]],
   ['ksymbolearrivee_10',['kSymboleArrivee',['../constantes_8h.html#a83a3143d955711b192a0bb5464e357db',1,'constantes.h']]],
   ['ksymbolejoueur1_11',['kSymboleJoueur1',['../constantes_8h.html#ac133304ff32b149420b818645aa3af57',1,'constantes.h']]],
-  ['ktouchebasdefaut_12',['kToucheBasDefaut',['../constantes_8h.html#a22896ba186fe03d48cd81789a7249daa',1,'constantes.h']]],
-  ['ktouchedroitedefaut_13',['kToucheDroiteDefaut',['../constantes_8h.html#a9c8a4a6573bcc3b6eda169bfa7bbe71e',1,'constantes.h']]],
-  ['ktouchegauchedefaut_14',['kToucheGaucheDefaut',['../constantes_8h.html#a9d373549f69d0b1be924fd2af3635ef4',1,'constantes.h']]],
-  ['ktouchehautdefaut_15',['kToucheHautDefaut',['../constantes_8h.html#af5b616a550d7124f41b38c59e0d6155d',1,'constantes.h']]],
-  ['kvert_16',['kVert',['../constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9',1,'constantes.h']]]
+  ['ktaillemur_12',['kTailleMur',['../constantes_8h.html#aacab48cf7643e397230940d9164fc3a5',1,'constantes.h']]],
+  ['ktouchebasdefaut_13',['kToucheBasDefaut',['../constantes_8h.html#a22896ba186fe03d48cd81789a7249daa',1,'constantes.h']]],
+  ['ktouchedroitedefaut_14',['kToucheDroiteDefaut',['../constantes_8h.html#a9c8a4a6573bcc3b6eda169bfa7bbe71e',1,'constantes.h']]],
+  ['ktouchegauchedefaut_15',['kToucheGaucheDefaut',['../constantes_8h.html#a9d373549f69d0b1be924fd2af3635ef4',1,'constantes.h']]],
+  ['ktouchehautdefaut_16',['kToucheHautDefaut',['../constantes_8h.html#af5b616a550d7124f41b38c59e0d6155d',1,'constantes.h']]],
+  ['kvert_17',['kVert',['../constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9',1,'constantes.h']]]
 ];

@@ -1,0 +1,12 @@
+<map id="lancerPartieCampagne" name="lancerPartieCampagne">
+<area shape="rect" id="Node000001" title="Lance une partie en mode campagne." alt="" coords="234,43,387,69"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="337,27,329,24,311,21,294,23,284,28,282,33,287,43,282,41,277,34,280,24,292,18,311,16,331,19,343,28"/>
+<area shape="rect" id="Node000002" href="$jeu_8h.html#a22053b45425127e45dfd6e0f917aa689" title="Initialise les paramètres de jeu depuis un fichier YAML." alt="" coords="103,5,186,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,39,186,31,186,25,236,38"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="122,80,167,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="236,73,168,91,167,86,231,74"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="162,64,156,61,144,59,133,61,127,65,126,71,129,81,124,78,120,71,123,62,131,56,144,53,158,56,167,65"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Point d&#39;entrée du programme : lance le menu principal." alt="" coords="5,80,55,107"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="105,95,55,96,55,91,108,91"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="47,65,42,61,30,59,19,61,13,65,11,71,14,79,9,80,6,71,8,62,17,56,30,53,44,56,53,64"/>
+</map>
