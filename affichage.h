@@ -58,4 +58,10 @@ void afficheMap (const std::map<T, U> & maMap)
  */
 void afficherTop10 (const std::vector<score> & listeScores);
 
+/**
+ * @brief Affiche le nombre de coups pendant la partie
+ * @param nbCoups Le nombre de deplacements deja effectues
+ */
+void afficherNbCoups(unsigned nbCoups);
+
 #endif // AFFICHAGE_H

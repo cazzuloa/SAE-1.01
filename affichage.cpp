@@ -137,3 +137,11 @@ void afficherTop10 (const vector<score> & listeScores) {
     }
     couleur(kReset);
 }
+
+/**
+ * @brief Affiche le nombre de coups pendant la partie
+ * @param nbCoups Le nombre de deplacements deja effectues
+ */
+void afficherNbCoups(unsigned nbCoups) {
+    cout << "Coups : " << nbCoups << endl;
+}

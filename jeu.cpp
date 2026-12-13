@@ -185,6 +185,8 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
     while (posJoueur.abscisse != posDrapeau.abscisse ||
            posJoueur.ordonnee != posDrapeau.ordonnee) {
         afficheMatrice2D(mat, params);
+        // Affiche le nombre de coup fait par le joueur pendant sa partie
+        afficherNbCoups(nbCoup);
         char c = getch();
         bougeJeton(mat, c, posJoueur, nbCoup, params);
         clearScreen();
