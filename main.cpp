@@ -3,9 +3,11 @@
 // Prog13 ex4 : choix du mode (aléatoire / fichier YAML)
 // ============================================================
 
+#include "affichage.h"
 #include "jeu.h"
 
 #include <iostream>
+#include <limits>
 #include <string>
 
 using namespace std;
@@ -21,24 +23,32 @@ void ppal() {
         cout << "1. Campagne" << endl;
         cout << "2. Labyrinthe aleatoire" << endl;
         cout << "3. Charger un niveau YAML" << endl;
-        cout << "4. Quitter" << endl;
+        cout << "4. Afficher les règles" << endl;
+        cout << "5. Quitter" << endl;
         cout << "Votre choix : ";
 
         string choix;
         getline(cin, choix);
+
         if (choix == "1") {
             lancerPartieCampagne();
         }
         else if (choix == "2") {
             lancerPartie();
-        } else if (choix == "3") {
+        }
+        else if (choix == "3") {
             cout << "Nom du fichier (ex: niveau1.yaml) : ";
             string nomFichier;
             getline(cin, nomFichier);
             lancerPartieFichier(nomFichier);
-        } else if (choix == "4") {
+        }
+        else if (choix == "4") {
+            afficherRegles();
+        }
+        else if (choix == "5") {
             return;
-        } else {
+        }
+        else {
             cout << "Choix invalide.\n";
         }
     }

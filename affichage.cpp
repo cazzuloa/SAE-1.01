@@ -3,6 +3,8 @@
 
 #include <iomanip>
 #include <iostream>
+#include <fstream>
+#include <string>
 
 using namespace std;
 
@@ -144,4 +146,32 @@ void afficherTop10 (const vector<score> & listeScores) {
  */
 void afficherNbCoups(unsigned nbCoups) {
     cout << "Coups : " << nbCoups << endl;
+}
+
+/**
+ * @brief Affiche les regles du jeu depuis le menu principal
+ */
+void afficherRegles() {
+    ifstream fichier("regle.txt");
+
+    if (!fichier) {
+        cout << "Impossible d'ouvrir regle.txt." << endl;
+        cout << "Appuyez sur Entree pour revenir au menu...";
+        cin.get();
+        return;
+    }
+
+    cout << endl;
+    couleur(kJaune);
+    cout << "===== REGLES DU JEU =====" << endl;
+    couleur(kReset);
+
+    string ligne;
+    while (getline(fichier, ligne)) {
+        cout << ligne << endl;
+    }
+
+    cout << endl;
+    cout << "Appuyez sur Entree pour revenir au menu...";
+    cin.get();
 }

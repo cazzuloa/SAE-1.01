@@ -203,7 +203,7 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
  * @brief Lance une partie complète (labyrinthe aléatoire)
  */
 void lancerPartie() {
-    unsigned nbLignes = 15, nbColonnes = 30;
+    unsigned nbLignes = 15, nbColonnes = 60;
 
     if (nbLignes   % 2 == 0) ++nbLignes;
     if (nbColonnes % 2 == 0) ++nbColonnes;

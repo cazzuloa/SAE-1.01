@@ -64,4 +64,9 @@ void afficherTop10 (const std::vector<score> & listeScores);
  */
 void afficherNbCoups(unsigned nbCoups);
 
+/**
+ * @brief Affiche les regles du jeu depuis le menu principal
+ */
+void afficherRegles();
+
 #endif // AFFICHAGE_H
