@@ -184,7 +184,7 @@ bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes) {
 }
 
 /**
- * @brief Génère un labyrinthe aléatoire (voir labyrinthe.h)
+ * @brief Génère un labyrinthe aléatoire
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,

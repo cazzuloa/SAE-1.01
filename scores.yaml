@@ -1,4 +1,10 @@
 scores:
+  - pseudo: a
+    nbCoups: 16
+    niveau: niveau1.yaml
+  - pseudo: 
+    nbCoups: 16
+    niveau: niveau1.yaml
   - pseudo: erctyhujiko
     nbCoups: 195
     niveau: Aleatoire 15x61

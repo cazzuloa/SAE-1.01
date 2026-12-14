@@ -1,5 +1,6 @@
 #include "jeu.h"
 #include "affichage.h"
+#include "chemin.h"
 #include "labyrinthe.h"
 #include "scores.h"
 #include "constantes.h"
@@ -180,6 +181,11 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
                       const string & nomNiveau) {
     int nbCoup = 0;
+
+    // Nombre de deplacements minimaux, avec BFS
+    const unsigned coupsOptimaux = distanceMinimale(mat, posJoueur,
+                                                    posDrapeau, params);
+
     clearScreen();
 
     while (posJoueur.abscisse != posDrapeau.abscisse ||
@@ -195,6 +201,11 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
     afficheMatrice2D(mat, params);
     cout << "Bravo ! Niveau " << nomNiveau
          << " termine en " << nbCoup << " deplacements." << endl;
+
+    if (coupsOptimaux == kPasDeChemin)
+        cout << "Aucun chemin optimal trouvable pour ce niveau." << endl;
+    else
+        cout << "Nombre de coups optimal : " << coupsOptimaux << endl;
 
     finDePartie(nbCoup, nomNiveau);
 }

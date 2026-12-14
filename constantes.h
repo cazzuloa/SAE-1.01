@@ -30,6 +30,9 @@ const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
+const char kCle            = '$';
+const char kPierre         = '@';
+const char KTeleporteur    = '&';
 
 /**
  * @brief Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut
@@ -37,6 +40,12 @@ const char kMur            = '#';
  * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
  */
 const unsigned kTailleMur = 3;
+
+/**
+ * @brief Valeur speciale retournee par distanceMinimale() quand aucune route
+ *        ne mene au drapeau (grille mal forme / drapeau isole).
+ */
+const unsigned kPasDeChemin = 4000000000u;
 
 /**
  * @brief Configuration par defaut des touches et des symboles (cle : valeur)
