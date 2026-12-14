@@ -119,6 +119,7 @@ void afficherTexteCouleur(const unsigned & coul, const string & str) {
  * @brief Affiche le classement des meilleurs scores (voir affichage.h).
  */
 void afficherTop10 (const vector<score> & listeScores) {
+    clearScreen();
     cout << endl;
     couleur(kJaune);
     cout << "===== TOP 10 =====" << endl;
@@ -144,8 +145,12 @@ void afficherTop10 (const vector<score> & listeScores) {
  * @brief Affiche le nombre de coups pendant la partie
  * @param nbCoups Le nombre de deplacements deja effectues
  */
+
+// faudrat modif, quand on aura un vrai hud complet
+// Affiche uniquement les coups + le reste est statique
 void afficherNbCoups(unsigned nbCoups) {
-    cout << "Coups : " << nbCoups << endl;
+    cout << "Coups : " << nbCoups << " | " <<
+         "☀️" << " | Vie : " << "❤️❤️❤️" << " | Socre : " << "0 pts looser" << endl;
 }
 
 /**
@@ -153,6 +158,7 @@ void afficherNbCoups(unsigned nbCoups) {
  */
 void afficherRegles() {
     ifstream fichier("regle.txt");
+    clearScreen();
 
     if (!fichier) {
         cout << "Impossible d'ouvrir regle.txt." << endl;
@@ -174,4 +180,17 @@ void afficherRegles() {
     cout << endl;
     cout << "Appuyez sur Entree pour revenir au menu...";
     cin.get();
+}
+/**
+ * @brief afficherBanner
+ */
+void afficherBanner() {
+    ifstream fichier("banner.txt");
+
+    string ligne;
+    while (getline(fichier, ligne)) {
+        cout << ligne << endl;
+    }
+
+    cout << endl;
 }

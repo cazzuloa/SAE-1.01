@@ -16,10 +16,14 @@ using namespace std;
  * @brief Affiche le menu principal et lance la partie choisie.
  */
 void ppal() {
-    // On efface tout pour avoir un écran clean
-    clearScreen();
     // Boucle principale du jeu
     while (true) {
+        // On efface tout pour avoir un écran clean
+        clearScreen();
+
+        // Teste pour la banniere
+        afficherBanner();
+
         cout << endl;
         cout << "===== MENU PRINCIPAL =====" << endl;
         cout << "1. Campagne" << endl;
@@ -32,26 +36,28 @@ void ppal() {
         string choix;
         getline(cin, choix);
 
-        if (choix == "1") {
-            lancerPartieCampagne();
-        }
-        else if (choix == "2") {
-            lancerPartie();
-        }
-        else if (choix == "3") {
-            cout << "Nom du fichier (ex: niveau1.yaml) : ";
-            string nomFichier;
-            getline(cin, nomFichier);
-            lancerPartieFichier(nomFichier);
-        }
-        else if (choix == "4") {
-            afficherRegles();
-        }
-        else if (choix == "5") {
-            return;
-        }
-        else {
-            cout << "Choix invalide.\n";
+        switch (choix.empty() ? '\0' : choix[0]) {
+            case '1':
+                lancerPartieCampagne();
+                break;
+            case '2':
+                lancerPartie();
+                break;
+            case '3': {
+                cout << "Nom du fichier (ex: niveau1.yaml) : ";
+                string nomFichier;
+                getline(cin, nomFichier);
+                lancerPartieFichier(nomFichier);
+                break;
+            }
+            case '4':
+                afficherRegles();
+                break;
+            case '5':
+                return;
+            default:
+                cout << "Choix invalide.\n";
+                break;
         }
     }
 }

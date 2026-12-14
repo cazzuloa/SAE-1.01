@@ -69,4 +69,9 @@ void afficherNbCoups(unsigned nbCoups);
  */
 void afficherRegles();
 
+/**
+ * @brief afficherBanner
+ */
+void afficherBanner();
+
 #endif // AFFICHAGE_H
