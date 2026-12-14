@@ -48,6 +48,16 @@ const unsigned kTailleMur = 3;
 const unsigned kPasDeChemin = 4000000000u;
 
 /**
+ * @brief Diviseur utilise pour calculer le nombre de passages en plus
+ *
+ * Apres la generation, on perce des murs au hasard pour creer des
+ * carrefours. Le nombre de murs perces est proportionnel a la taille
+ * du labyrinthe : (nbLignes * nbColonnes) / kDiviseurPassages.
+ * Plus la valeur est petite, plus il y a de passages.
+ */
+const unsigned kDiviseurPassages = 30;
+
+/**
  * @brief Configuration par defaut des touches et des symboles (cle : valeur)
  */
 const std::map<std::string, char> kConfigDefaut = {

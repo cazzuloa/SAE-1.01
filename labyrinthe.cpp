@@ -236,6 +236,20 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         if (!avance) chemin.pop_back();
     }
 
+    // Nombre de passages en plus, proportionnel a la taille du labyrinthe.
+    // On perce des murs interieurs au hasard pour creer des carrefours :
+    // ouvrir un mur ne peut jamais rendre le labyrinthe insoluble.
+    unsigned nbPassages = (nbligne * nbColumn) / kDiviseurPassages;
+
+    for (unsigned k = 0; k < nbPassages; ++k) {
+        unsigned l = 1 + rand() % (nbligne - 2);
+        unsigned c = 1 + rand() % (nbColumn - 2);
+        // On ne touche ni au joueur ni aux cases deja ouvertes
+        if (mat[l][c] == params.symboleMur) {
+            mat[l][c] = params.symboleVide;
+        }
+    }
+
     mat[0][1] = params.symboleVide;
     for (int col = (int)nbColumn - 2; col >= 1; --col) {
         if (mat[nbligne - 2][col] == params.symboleVide) {
