@@ -1,7 +1,8 @@
 var jeu_8h =
 [
-    [ "bougeJeton", "jeu_8h.html#a7cbdaa737ae155e37dbb2326817f4253", null ],
+    [ "bougeJeton", "jeu_8h.html#ab0c8bf8955578c075c606e9e2ef063c9", null ],
     [ "chargerConfigYAML", "jeu_8h.html#ae7fa2b4d975ed43cd15c76385d423e2e", null ],
+    [ "deplaceGarde", "jeu_8h.html#a28d31109fb3ff4c0ed579e219f2356fb", null ],
     [ "getch", "jeu_8h.html#af3facad10e05defa48d45b46eb9ebe7e", null ],
     [ "initMat", "jeu_8h.html#a38ecb75b470724a2c064ca26636a8915", null ],
     [ "initParams", "jeu_8h.html#a22053b45425127e45dfd6e0f917aa689", null ],

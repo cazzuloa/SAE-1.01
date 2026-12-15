@@ -1,0 +1,12 @@
+<map id="afficherBanner" name="afficherBanner">
+<area shape="rect" id="Node000001" title="afficherBanner" alt="" coords="249,43,353,69"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="325,27,317,24,301,21,286,23,278,28,276,33,280,43,275,41,271,34,274,24,284,18,301,16,319,19,330,28"/>
+<area shape="rect" id="Node000002" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="103,5,201,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="231,39,201,34,201,28,236,39"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="129,80,174,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="237,72,176,90,175,85,231,73"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="171,64,165,61,152,59,140,61,133,65,132,71,135,81,130,78,126,71,129,62,138,56,152,53,167,56,176,65"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Point d&#39;entrée du programme : lance le menu principal." alt="" coords="5,80,55,107"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="112,96,55,96,55,91,115,91"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="49,65,43,61,30,59,18,61,11,65,10,71,13,79,8,80,5,71,7,62,16,56,30,53,45,56,54,64"/>
+</map>

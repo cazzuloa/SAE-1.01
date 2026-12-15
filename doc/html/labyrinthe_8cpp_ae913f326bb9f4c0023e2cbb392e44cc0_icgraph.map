@@ -1,5 +1,5 @@
 <map id="genererLabyrinthe" name="genererLabyrinthe">
-<area shape="rect" id="Node000001" title="Génère un labyrinthe aléatoire (voir labyrinthe.h)." alt="" coords="380,43,505,69"/>
+<area shape="rect" id="Node000001" title="Génère un labyrinthe aléatoire." alt="" coords="380,43,505,69"/>
 <area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="468,27,460,24,442,21,426,23,417,28,415,33,420,43,415,41,410,34,413,24,425,18,443,16,462,19,473,28"/>
 <area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="234,5,332,32"/>
 <area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="366,39,333,33,333,27,371,38"/>

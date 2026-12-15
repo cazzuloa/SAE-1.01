@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['jeu_2ecpp_0',['jeu.cpp',['../jeu_8cpp.html',1,'']]],
-  ['jeu_2eh_1',['jeu.h',['../jeu_8h.html',1,'']]]
+  ['initjeufichier_0',['initJeuFichier',['../labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91',1,'initJeuFichier(const string &amp;nomFichier, matrice2D &amp;mat, position &amp;posJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97',1,'initJeuFichier(const std::string &amp;nomFichier, matrice2D &amp;mat, position &amp;posJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;labyrinthe.h']]],
+  ['initlabyfixe_1',['initLabyFixe',['../labyrinthe_8cpp.html#abac1c30c7b3538c23659f56fda991695',1,'initLabyFixe(matrice2D &amp;mat):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#abac1c30c7b3538c23659f56fda991695',1,'initLabyFixe(matrice2D &amp;mat):&#160;labyrinthe.cpp']]],
+  ['initmat_2',['initMat',['../jeu_8cpp.html#a38ecb75b470724a2c064ca26636a8915',1,'initMat(matrice2D &amp;mat, unsigned nbligne, unsigned nbColumn, position &amp;positionJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;jeu.cpp'],['../jeu_8h.html#a38ecb75b470724a2c064ca26636a8915',1,'initMat(matrice2D &amp;mat, unsigned nbligne, unsigned nbColumn, position &amp;positionJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;jeu.cpp']]],
+  ['initparams_3',['initParams',['../jeu_8cpp.html#ae64de15868ef908a32d7c3cfd73db125',1,'initParams(parametres &amp;params, const string &amp;nomFichierConfig):&#160;jeu.cpp'],['../jeu_8h.html#a22053b45425127e45dfd6e0f917aa689',1,'initParams(parametres &amp;params, const std::string &amp;nomFichierConfig):&#160;jeu.h']]]
 ];

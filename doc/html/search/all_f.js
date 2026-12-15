@@ -1,8 +1,11 @@
 var searchData=
 [
-  ['touchebas_0',['toucheBas',['../structparametres.html#afeae1517b8b4e8e7b860c374f3db2224',1,'parametres']]],
-  ['touchedroite_1',['toucheDroite',['../structparametres.html#aad3386eff59302169aa42e65768e6d90',1,'parametres']]],
-  ['touchegauche_2',['toucheGauche',['../structparametres.html#a01f62cb586f8a4605e4e1459373e3285',1,'parametres']]],
-  ['touchehaut_3',['toucheHaut',['../structparametres.html#aeba184aaca98be65cd8703bb746465d6',1,'parametres']]],
-  ['type_2eh_4',['type.h',['../type_8h.html',1,'']]]
+  ['sauvegarderscores_0',['sauvegarderScores',['../scores_8cpp.html#a489e73da3a02d8d4fa0a08ddf805bbc3',1,'sauvegarderScores(const string &amp;nomFichier, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp'],['../scores_8h.html#ade4f0e9e92ef0715a4b3cdc4d26a0e93',1,'sauvegarderScores(const std::string &amp;nomFichier, const std::vector&lt; score &gt; &amp;listeScores):&#160;scores.h']]],
+  ['score_1',['score',['../structscore.html',1,'']]],
+  ['scores_2ecpp_2',['scores.cpp',['../scores_8cpp.html',1,'']]],
+  ['scores_2eh_3',['scores.h',['../scores_8h.html',1,'']]],
+  ['symboledrapeau_4',['symboleDrapeau',['../structparametres.html#a2f95a6dae2920e2c97e3338af11d9d68',1,'parametres']]],
+  ['symbolejoueur_5',['symboleJoueur',['../structparametres.html#afa31b4bf3259ef7aa0e16d44c9e585b8',1,'parametres']]],
+  ['symbolemur_6',['symboleMur',['../structparametres.html#ac6afe440650dd6f266ac2a897951cc15',1,'parametres']]],
+  ['symbolevide_7',['symboleVide',['../structparametres.html#acd3e6690e6ba62d46167db0a2ee34d71',1,'parametres']]]
 ];

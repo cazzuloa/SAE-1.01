@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['findepartie_0',['finDePartie',['../jeu_8cpp.html#ad0fcf7032db62040be535dbb65bdcf5b',1,'jeu.cpp']]]
+  ['estvalide_0',['estValide',['../labyrinthe_8cpp.html#a20881c9d1ff07156510a6b656882c1a6',1,'estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#a20881c9d1ff07156510a6b656882c1a6',1,'estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes):&#160;labyrinthe.cpp']]]
 ];

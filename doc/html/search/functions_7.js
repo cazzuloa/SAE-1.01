@@ -1,11 +1,7 @@
 var searchData=
 [
-  ['kbleu_0',['kBleu',['../constantes_8h.html#a3b7c7201ab4be745110d3efee65bfc86',1,'constantes.h']]],
-  ['kcyan_1',['kCyan',['../constantes_8h.html#ab50a66fb881221cd33e64c6bf96ee62c',1,'constantes.h']]],
-  ['kjaune_2',['kJaune',['../constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653',1,'constantes.h']]],
-  ['kmagenta_3',['kMagenta',['../constantes_8h.html#a160bba536ed3c49355d02a5fbab004d4',1,'constantes.h']]],
-  ['knoir_4',['kNoir',['../constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e',1,'constantes.h']]],
-  ['kreset_5',['kReset',['../constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f',1,'constantes.h']]],
-  ['krouge_6',['kRouge',['../constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155',1,'constantes.h']]],
-  ['kvert_7',['kVert',['../constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9',1,'constantes.h']]]
+  ['initjeufichier_0',['initJeuFichier',['../labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91',1,'initJeuFichier(const string &amp;nomFichier, matrice2D &amp;mat, position &amp;posJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97',1,'initJeuFichier(const std::string &amp;nomFichier, matrice2D &amp;mat, position &amp;posJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;labyrinthe.h']]],
+  ['initlabyfixe_1',['initLabyFixe',['../labyrinthe_8cpp.html#abac1c30c7b3538c23659f56fda991695',1,'initLabyFixe(matrice2D &amp;mat):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#abac1c30c7b3538c23659f56fda991695',1,'initLabyFixe(matrice2D &amp;mat):&#160;labyrinthe.cpp']]],
+  ['initmat_2',['initMat',['../jeu_8cpp.html#a38ecb75b470724a2c064ca26636a8915',1,'initMat(matrice2D &amp;mat, unsigned nbligne, unsigned nbColumn, position &amp;positionJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;jeu.cpp'],['../jeu_8h.html#a38ecb75b470724a2c064ca26636a8915',1,'initMat(matrice2D &amp;mat, unsigned nbligne, unsigned nbColumn, position &amp;positionJoueur, position &amp;posDrapeau, const parametres &amp;params):&#160;jeu.cpp']]],
+  ['initparams_3',['initParams',['../jeu_8cpp.html#ae64de15868ef908a32d7c3cfd73db125',1,'initParams(parametres &amp;params, const string &amp;nomFichierConfig):&#160;jeu.cpp'],['../jeu_8h.html#a22053b45425127e45dfd6e0f917aa689',1,'initParams(parametres &amp;params, const std::string &amp;nomFichierConfig):&#160;jeu.h']]]
 ];

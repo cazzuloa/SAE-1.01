@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Charge un niveau depuis un fichier YAML." alt="" coords="5,141,104,168"/>
 <area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a20881c9d1ff07156510a6b656882c1a6" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe (voir labyrinthe.h)." alt="" coords="177,29,251,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,139,102,103,150,66,164,60,160,64,153,70,106,107,70,142"/>
-<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#ae913f326bb9f4c0023e2cbb392e44cc0" title="Génère un labyrinthe aléatoire (voir labyrinthe.h)." alt="" coords="152,104,276,131"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#ae913f326bb9f4c0023e2cbb392e44cc0" title="Génère un labyrinthe aléatoire." alt="" coords="152,104,276,131"/>
 <area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="103,141,141,133,137,136,105,146"/>
 <area shape="rect" id="Node000004" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="165,179,263,205"/>
 <area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="104,164,152,176,147,178,104,169"/>

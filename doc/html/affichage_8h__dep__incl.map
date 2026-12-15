@@ -1,7 +1,9 @@
 <map id="affichage.h" name="affichage.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="64,5,149,32"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="118,5,202,32"/>
 <area shape="rect" id="Node000002" href="$affichage_8cpp.html" title=" " alt="" coords="5,80,104,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,44,65,81,61,78,86,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,41,74,82,72,77,126,41"/>
 <area shape="rect" id="Node000003" href="$jeu_8cpp.html" title=" " alt="" coords="128,80,192,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,42,153,80,148,79,124,47"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,46,162,81,158,78,158,50"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html" title=" " alt="" coords="216,80,290,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,39,240,80,234,80,187,44"/>
 </map>
