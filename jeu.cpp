@@ -10,6 +10,7 @@
 #include <termios.h>
 #include <unistd.h>
 #include <cctype>
+#include <cstdlib>
 
 using namespace std;
 
@@ -175,10 +176,15 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
     const int dAbs[4] = {-1, 1, 0, 0};
     const int dOrd[4] = {0, 0, -1, 1};
 
-    // On cherche le voisin le plus proche du joueur (distance BFS)
+    // Le garde poursuit seulement si le joueur est dans son rayon de detection
+    int dist = distanceMinimale(mat, posGarde, posJoueur, params);
+    bool poursuite = (dist >= 0 && dist <= (int)kRayonDetectionGarde);
+
+    // On regarde les cases voisines franchissables
     bool trouve = false;
     position meilleure = posGarde;
     int meilleureDist = 0;
+    vector<position> libres;
 
     for (int i = 0; i < 4; ++i) {
         int na = static_cast<int>(posGarde.abscisse) + dAbs[i];
@@ -203,6 +209,12 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
         voisin.abscisse = static_cast<unsigned>(na);
         voisin.ordonnee = static_cast<unsigned>(no);
 
+        if (!poursuite) {
+            // Patrouille : on gardera un voisin au hasard
+            libres.push_back(voisin);
+            continue;
+        }
+
         int d = distanceMinimale(mat, voisin, posJoueur, params);
         if (d < 0) continue;                     // pas de chemin depuis ce voisin
 
@@ -211,6 +223,12 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
             meilleure = voisin;
             meilleureDist = d;
         }
+    }
+
+    if (!poursuite) {
+        if (libres.empty()) return false;
+        meilleure = libres[rand() % libres.size()];
+        trouve = true;
     }
 
     if (!trouve) return false;
@@ -299,8 +317,10 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
         bool contactGarde = false;
         bougeJeton(mat, c, posJoueur, nbCoup, params, aLaCle, contactGarde);
 
-        // Les gardes avancent apres chaque deplacement valide
-        if (!contactGarde && nbCoup != nbCoupAvant) {
+        // Les gardes avancent apres chaque deplacement valide,
+        // mais seulement un tour sur kCadenceGarde (le joueur est plus rapide)
+        if (!contactGarde && nbCoup != nbCoupAvant &&
+            static_cast<unsigned>(nbCoup) % kCadenceGarde == 0) {
             for (size_t i = 0; i < gardes.size(); ++i) {
                 if (deplaceGarde(mat, gardes[i], posJoueur, params)) {
                     contactGarde = true;

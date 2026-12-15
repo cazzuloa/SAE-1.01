@@ -68,11 +68,13 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
                 bool & contactGarde);
 
 /**
- * @brief Déplace un garde d'une case vers le joueur
+ * @brief Déplace un garde d'une case : poursuite dans un rayon, sinon patrouille
  *
- * Le garde essaie les 4 cases voisines et choisit celle qui minimise la
- * distance au joueur (distanceMinimale). Un mur, une porte, une clé, le
- * drapeau ou un autre garde ne sont pas franchissables.
+ * Si le joueur est dans le rayon kRayonDetectionGarde, le garde essaie les
+ * 4 cases voisines et choisit celle qui minimise la distance au joueur
+ * (distanceMinimale). Sinon il se déplace au hasard vers un voisin libre
+ * (patrouille). Un mur, une porte, une clé, le drapeau ou un autre garde
+ * ne sont pas franchissables.
  *
  * @param mat Grille de jeu (modifiée si le garde avance)
  * @param posGarde Position du garde (modifiée si le garde avance)

@@ -1,4 +1,5 @@
 #include "labyrinthe.h"
+#include "chemin.h"
 #include "constantes.h"
 
 #include <vector>
@@ -257,6 +258,80 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
             mat[nbligne - 1][col] = params.symboleDrapeau;
             posDrapeau = {(unsigned)col, nbligne - 1};
             break;
+        }
+    }
+
+    // --- Objets aleatoires : cle, porte verrouillee et gardes ---
+    // On repere les cases du plus court chemin (distance joueur + distance
+    // drapeau == distance optimale). La cle va dans la premiere moitie,
+    // la porte dans la seconde : la cle est donc toujours avant la porte.
+    int optimal = distanceMinimale(mat, posJoueur, posDrapeau, params);
+    if (optimal > 0) {
+        struct caseChemin {
+            position pos;
+            int dist;
+        };
+        vector<caseChemin> debutChemin, finChemin;
+
+        for (unsigned i = 1; i < nbligne - 1; ++i) {
+            for (unsigned j = 1; j < nbColumn - 1; ++j) {
+                if (mat[i][j] != params.symboleVide) continue;
+                position p;
+                p.abscisse = j;
+                p.ordonnee = i;
+                int dJ = distanceMinimale(mat, posJoueur, p, params);
+                if (dJ < 0) continue;
+                int dD = distanceMinimale(mat, p, posDrapeau, params);
+                if (dD < 0) continue;
+                if (dJ + dD != optimal) continue;
+
+                caseChemin cc;
+                cc.pos = p;
+                cc.dist = dJ;
+                if (dJ <= optimal / 2) debutChemin.push_back(cc);
+                else                   finChemin.push_back(cc);
+            }
+        }
+
+        if (!debutChemin.empty() && !finChemin.empty()) {
+            position posCle =
+                debutChemin[rand() % debutChemin.size()].pos;
+            position posPorte =
+                finChemin[rand() % finChemin.size()].pos;
+            mat[posCle.ordonnee][posCle.abscisse] = kCle;
+            mat[posPorte.ordonnee][posPorte.abscisse] = kPorte;
+        }
+
+        // On note les cases du plus court chemin : les gardes ne doivent
+        // pas bloquer l'itineraire direct joueur -> drapeau.
+        vector<vector<bool>> surChemin(nbligne,
+                                       vector<bool>(nbColumn, false));
+        for (const caseChemin & cc : debutChemin)
+            surChemin[cc.pos.ordonnee][cc.pos.abscisse] = true;
+        for (const caseChemin & cc : finChemin)
+            surChemin[cc.pos.ordonnee][cc.pos.abscisse] = true;
+
+        // Gardes : cases accessibles, hors chemin direct et assez eloignees
+        vector<position> candidatesGardes;
+        for (unsigned i = 1; i < nbligne - 1; ++i) {
+            for (unsigned j = 1; j < nbColumn - 1; ++j) {
+                if (mat[i][j] != params.symboleVide) continue;
+                if (surChemin[i][j]) continue;
+                position p;
+                p.abscisse = j;
+                p.ordonnee = i;
+                int dJ = distanceMinimale(mat, posJoueur, p, params);
+                if (dJ >= (int)kDistanceMinGarde)
+                    candidatesGardes.push_back(p);
+            }
+        }
+        for (unsigned g = 0; g < kGardesAleatoires &&
+                             !candidatesGardes.empty(); ++g) {
+            unsigned idx = rand() % candidatesGardes.size();
+            position p = candidatesGardes[idx];
+            mat[p.ordonnee][p.abscisse] = kGarde;
+            candidatesGardes[idx] = candidatesGardes.back();
+            candidatesGardes.pop_back();
         }
     }
 }

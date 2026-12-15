@@ -42,6 +42,26 @@ const char KTeleporteur    = '&';
 const unsigned kViesInitiales = 3;
 
 /**
+ * @brief Objets places dans les labyrinthes aleatoires
+ *
+ * Le mode aleatoire pose une cle et une porte sur le plus court chemin
+ * (la cle avant la porte), et kGardesAleatoires gardes au moins a
+ * kDistanceMinGarde cases du joueur.
+ */
+const unsigned kGardesAleatoires = 2;
+const unsigned kDistanceMinGarde = 8;
+
+/**
+ * @brief Comportement des gardes
+ *
+ * Un garde ne poursuit le joueur (BFS) que si celui-ci est a moins de
+ * kRayonDetectionGarde cases ; sinon il se deplace au hasard (patrouille).
+ * Il n'avance qu'un tour sur kCadenceGarde : le joueur est donc plus rapide.
+ */
+const unsigned kRayonDetectionGarde = 5;
+const unsigned kCadenceGarde = 2;
+
+/**
  * @brief Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut
  *
  * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
