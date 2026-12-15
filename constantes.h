@@ -30,9 +30,16 @@ const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
-const char kCle            = '$';
+const char kCle            = 'K';
+const char kPorte          = 'D';
+const char kGarde          = 'M';
 const char kPierre         = '@';
 const char KTeleporteur    = '&';
+
+/**
+ * @brief Nombre de vies au debut d'une partie
+ */
+const unsigned kViesInitiales = 3;
 
 /**
  * @brief Taille d'un bloc de mur : 3 = un mur fait 3 caracteres de large et 3 lignes de haut

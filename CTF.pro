@@ -5,6 +5,7 @@ CONFIG -= qt
 
 SOURCES += \
         affichage.cpp \
+        chemin.cpp \
         jeu.cpp \
         labyrinthe.cpp \
         scores.cpp \
@@ -12,6 +13,7 @@ SOURCES += \
 
 HEADERS += \
     affichage.h \
+    chemin.h \
     constantes.h \
     jeu.h \
     labyrinthe.h \

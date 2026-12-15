@@ -87,6 +87,15 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                             else if (c == params.symboleDrapeau) {
                                 couleur(params.couleurDrapeau); cout << c; couleur(kReset);
                             }
+                            else if (c == kCle) {
+                                couleur(kJaune); cout << c; couleur(kReset);
+                            }
+                            else if (c == kPorte) {
+                                couleur(kCyan); cout << c; couleur(kReset);
+                            }
+                            else if (c == kGarde) {
+                                couleur(kRouge); cout << c; couleur(kReset);
+                            }
                             else cout << c; // case vide (' ')
                         }
                         else cout << ' '; // le reste du carre reste vide
@@ -142,15 +151,22 @@ void afficherTop10 (const vector<score> & listeScores) {
 }
 
 /**
- * @brief Affiche le nombre de coups pendant la partie
- * @param nbCoups Le nombre de deplacements deja effectues
+ * @brief Affiche le HUD : nombre de coups, vies restantes et cle
  */
-
-// faudrat modif, quand on aura un vrai hud complet
-// Affiche uniquement les coups + le reste est statique
-void afficherNbCoups(unsigned nbCoups) {
-    cout << "Coups : " << nbCoups << " | " <<
-         "☀️" << " | Vie : " << "❤️❤️❤️" << " | Socre : " << "0 pts looser" << endl;
+void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle) {
+    cout << "Coups : " << nbCoups << " | Vies : ";
+    for (unsigned i = 0; i < kViesInitiales; ++i) {
+        if (i < nbVies) {
+            couleur(kRouge);
+            cout << "❤️";
+        }
+        else {
+            couleur(kNoir);
+            cout << "🖤";
+        }
+        couleur(kReset);
+    }
+    cout << " | Cle : " << (aLaCle ? "oui" : "non") << endl;
 }
 
 /**

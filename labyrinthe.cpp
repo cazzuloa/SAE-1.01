@@ -118,6 +118,7 @@ bool initJeuFichier (const string & nomFichier,
         for (char c : contenu) {
             if (c == '#') l.push_back(params.symboleMur);
             else if (c == ' ') l.push_back(params.symboleVide);
+            else if (c == kCle || c == kPorte || c == kGarde) l.push_back(c);
             else {
                 cerr << "Erreur : caractere inattendu dans la grille." << endl;
                 return false;

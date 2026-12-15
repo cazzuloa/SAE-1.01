@@ -59,10 +59,29 @@ void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
  * @param pos Position du joueur (modifiée si déplacement valide)
  * @param nbCoup Compteur de coups (incrémenté seulement si déplacement valide)
  * @param params Paramètres de jeu (touches et symboles personnalisés)
+ * @param aLaCle Vrai si le joueur possède la clé (mis à jour en ramassant K ou en ouvrant D)
+ * @param contactGarde Passe à true si le joueur fonce sur un garde (contact)
  * @note Prog10, ex2, ex3 / Prog13, ex3
  */
 void bougeJeton(matrice2D & mat, char deplacement, position & pos,
-                int & nbCoup, const parametres & params);
+                int & nbCoup, const parametres & params, bool & aLaCle,
+                bool & contactGarde);
+
+/**
+ * @brief Déplace un garde d'une case vers le joueur
+ *
+ * Le garde essaie les 4 cases voisines et choisit celle qui minimise la
+ * distance au joueur (distanceMinimale). Un mur, une porte, une clé, le
+ * drapeau ou un autre garde ne sont pas franchissables.
+ *
+ * @param mat Grille de jeu (modifiée si le garde avance)
+ * @param posGarde Position du garde (modifiée si le garde avance)
+ * @param posJoueur Position du joueur
+ * @param params Paramètres de jeu (symbole du mur)
+ * @return true si le garde est au contact du joueur (collision), false sinon
+ */
+bool deplaceGarde(matrice2D & mat, position & posGarde,
+                  const position & posJoueur, const parametres & params);
 
 /**
  * @brief Lance une partie en mode labyrinthe aléatoire

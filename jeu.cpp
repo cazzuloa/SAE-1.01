@@ -123,7 +123,10 @@ void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
  * @note Prog10, ex2, ex3 / Prog13, ex3
  */
 void bougeJeton(matrice2D & mat, char deplacement, position & pos,
-                int & nbCoup, const parametres & params) {
+                int & nbCoup, const parametres & params, bool & aLaCle,
+                bool & contactGarde) {
+    contactGarde = false;
+
     // Gestion minuscules ET majuscules via tolower (Prog13 ex3)
     deplacement = static_cast<char>(tolower(static_cast<unsigned char>(deplacement)));
 
@@ -140,7 +143,17 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
     if (newAbs >= static_cast<int>(mat[0].size())) return;
     if (newOrd >= static_cast<int>(mat.size())) return;
 
-    if (mat[newOrd][newAbs] == params.symboleMur) return;
+    char cible = mat[newOrd][newAbs];
+    if (cible == params.symboleMur) return;
+    if (cible == kGarde) {                      // le joueur fonce sur un garde
+        contactGarde = true;
+        return;
+    }
+    if (cible == kPorte && !aLaCle) return;      // porte verrouillee sans cle
+
+    // Interaction avec l'objet de la case d'arrivee
+    if (cible == kCle) aLaCle = true;            // on ramasse la cle
+    else if (cible == kPorte) aLaCle = false;    // la cle ouvre la porte
 
     if (mat[pos.ordonnee][pos.abscisse] != params.symboleDrapeau)
         mat[pos.ordonnee][pos.abscisse] = params.symboleVide;
@@ -152,6 +165,65 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
         mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur;
 
     nbCoup++;
+}
+
+/**
+ * @brief Déplace un garde d'une case vers le joueur (voir jeu.h)
+ */
+bool deplaceGarde(matrice2D & mat, position & posGarde,
+                  const position & posJoueur, const parametres & params) {
+    const int dAbs[4] = {-1, 1, 0, 0};
+    const int dOrd[4] = {0, 0, -1, 1};
+
+    // On cherche le voisin le plus proche du joueur (distance BFS)
+    bool trouve = false;
+    position meilleure = posGarde;
+    int meilleureDist = 0;
+
+    for (int i = 0; i < 4; ++i) {
+        int na = static_cast<int>(posGarde.abscisse) + dAbs[i];
+        int no = static_cast<int>(posGarde.ordonnee) + dOrd[i];
+
+        if (na < 0 || no < 0) continue;
+        if (na >= static_cast<int>(mat[0].size())) continue;
+        if (no >= static_cast<int>(mat.size())) continue;
+
+        // Le garde est juste a cote du joueur : contact
+        if (static_cast<unsigned>(na) == posJoueur.abscisse &&
+            static_cast<unsigned>(no) == posJoueur.ordonnee)
+            return true;
+
+        char cible = mat[no][na];
+        if (cible == params.symboleMur || cible == kPorte ||
+            cible == kCle || cible == kGarde ||
+            cible == params.symboleDrapeau)
+            continue;
+
+        position voisin;
+        voisin.abscisse = static_cast<unsigned>(na);
+        voisin.ordonnee = static_cast<unsigned>(no);
+
+        int d = distanceMinimale(mat, voisin, posJoueur, params);
+        if (d < 0) continue;                     // pas de chemin depuis ce voisin
+
+        if (!trouve || d < meilleureDist) {
+            trouve = true;
+            meilleure = voisin;
+            meilleureDist = d;
+        }
+    }
+
+    if (!trouve) return false;
+
+    // Le garde arrive sur la case du joueur : contact, il ne bouge pas
+    if (meilleure.abscisse == posJoueur.abscisse &&
+        meilleure.ordonnee == posJoueur.ordonnee)
+        return true;
+
+    mat[posGarde.ordonnee][posGarde.abscisse] = params.symboleVide;
+    posGarde = meilleure;
+    mat[posGarde.ordonnee][posGarde.abscisse] = kGarde;
+    return false;
 }
 
 /**
@@ -175,12 +247,41 @@ static void finDePartie(unsigned nbCoup, const string & nomNiveau) {
 }
 
 /**
+ * @brief Retire une vie au joueur et le replace sur sa case de depart
+ */
+static void perdreVie(matrice2D & mat, position & posJoueur,
+                      const position & posDepart, unsigned & nbVies,
+                      const parametres & params) {
+    if (nbVies > 0) --nbVies;
+    if (mat[posJoueur.ordonnee][posJoueur.abscisse] != params.symboleDrapeau)
+        mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
+    posJoueur = posDepart;
+    mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
+}
+
+/**
  * @brief Boucle de jeu commune aux deux modes (aléatoire / fichier)
  */
 static void boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
                       const string & nomNiveau) {
     int nbCoup = 0;
+
+    // Position de depart, pour replacer le joueur apres un contact
+    const position posDepart = posJoueur;
+    bool aLaCle = false;
+    unsigned nbVies = kViesInitiales;
+
+    // On repere les gardes presents dans la grille
+    vector<position> gardes;
+    for (unsigned i = 0; i < mat.size(); ++i)
+        for (unsigned j = 0; j < mat[0].size(); ++j)
+            if (mat[i][j] == kGarde) {
+                position p;
+                p.abscisse = j;
+                p.ordonnee = i;
+                gardes.push_back(p);
+            }
 
     // Nombre de deplacements minimaux, avec BFS
     const unsigned coupsOptimaux = distanceMinimale(mat, posJoueur,
@@ -191,10 +292,31 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
     while (posJoueur.abscisse != posDrapeau.abscisse ||
            posJoueur.ordonnee != posDrapeau.ordonnee) {
         afficheMatrice2D(mat, params);
-        // Affiche le nombre de coup fait par le joueur pendant sa partie
-        afficherNbCoups(nbCoup);
+        afficherHUD(static_cast<unsigned>(nbCoup), nbVies, aLaCle);
         char c = getch();
-        bougeJeton(mat, c, posJoueur, nbCoup, params);
+
+        int nbCoupAvant = nbCoup;
+        bool contactGarde = false;
+        bougeJeton(mat, c, posJoueur, nbCoup, params, aLaCle, contactGarde);
+
+        // Les gardes avancent apres chaque deplacement valide
+        if (!contactGarde && nbCoup != nbCoupAvant) {
+            for (size_t i = 0; i < gardes.size(); ++i) {
+                if (deplaceGarde(mat, gardes[i], posJoueur, params)) {
+                    contactGarde = true;
+                    break;
+                }
+            }
+        }
+
+        if (contactGarde) {
+            perdreVie(mat, posJoueur, posDepart, nbVies, params);
+            if (nbVies == 0) {
+                afficheMatrice2D(mat, params);
+                cout << "Capture par un garde ! Vous n'avez plus de vies." << endl;
+                return;
+            }
+        }
         clearScreen();
     }
 

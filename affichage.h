@@ -59,10 +59,12 @@ void afficheMap (const std::map<T, U> & maMap)
 void afficherTop10 (const std::vector<score> & listeScores);
 
 /**
- * @brief Affiche le nombre de coups pendant la partie
- * @param nbCoups Le nombre de deplacements deja effectues
+ * @brief Affiche le HUD : nombre de coups, vies restantes et cle
+ * @param nbCoups Nombre de deplacements deja effectues
+ * @param nbVies Nombre de vies restantes
+ * @param aLaCle Vrai si le joueur possede la cle
  */
-void afficherNbCoups(unsigned nbCoups);
+void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle);
 
 /**
  * @brief Affiche les regles du jeu depuis le menu principal
