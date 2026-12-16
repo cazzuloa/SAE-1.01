@@ -54,16 +54,16 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
     cout << "+" << endl;
 
     // --- 2) On parcourt chaque ligne du labyrinthe ---
-    for (unsigned i = 0; i < nbLignes; i++) {
+    for (unsigned i = 0; i < nbLignes; ++i) {
 
         // Pour une seule ligne logique, on ecrit kTailleMur lignes a l'ecran
         // (lig = 0 -> haut du carre, lig = 1 -> milieu, lig = 2 -> bas)
-        for (unsigned lig = 0; lig < kTailleMur; lig++) {
+        for (unsigned lig = 0; lig < kTailleMur; ++lig) {
 
             cout << "||"; // bordure de gauche
 
             // On parcourt chaque colonne de la ligne
-            for (unsigned j = 0; j < nbColonnes; j++) {
+            for (unsigned j = 0; j < nbColonnes; ++j) {
 
                 char c = mat[i][j]; // le caractere stocke dans la case
 
@@ -115,7 +115,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
 
     // --- 3) On dessine le bord du bas (comme le haut) ---
     cout << "+";
-    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; j++) cout << "=";
+    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
 }
 
@@ -235,7 +235,7 @@ void afficherLore(const string & nomFichier) {
         if (ligne.empty()) continue;
 
         cout << ligne << endl;
-        compteur++;
+        ++compteur;
 
         if (compteur % 3 == 0) {
             cout << endl << "Entrée pour continuer..." << endl;

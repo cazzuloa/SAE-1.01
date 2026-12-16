@@ -170,9 +170,9 @@ void initLabyFixe(matrice2D & mat) {
     int nbRows = 9;
     int nbCols = 11;
     mat.clear();
-    for (int i = 0; i < nbRows; i++) {
+    for (int i = 0; i < nbRows; ++i) {
         ligne l;
-        for (int j = 0; j < nbCols; j++) l.push_back(rows[i][j]);
+        for (int j = 0; j < nbCols; ++j) l.push_back(rows[i][j]);
         mat.push_back(l);
     }
 }
@@ -197,8 +197,8 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     // On utilise une graine aléatoire
     srand(time(nullptr));
 
-    const int sautLigne[4] = {-2, 2, 0, 0};
-    const int sautCol[4]   = {0, 0, -2, 2};
+    const vector<int> sautLigne = {-2, 2, 0, 0};
+    const vector<int> sautCol   = {0, 0, -2, 2};
 
     posJoueur = {1, 1};
     mat[1][1] = params.symboleJoueur;
@@ -209,7 +209,7 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     while (!chemin.empty()) {
         position ici = chemin.back();
 
-        int dirs[4] = {0, 1, 2, 3};
+        vector<int> dirs = {0, 1, 2, 3};
         for (int k = 3; k > 0; --k) {
             int t = rand() % (k + 1);
             int tmp = dirs[k]; dirs[k] = dirs[t]; dirs[t] = tmp;

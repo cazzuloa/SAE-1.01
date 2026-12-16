@@ -11,6 +11,7 @@
 #include <unistd.h>
 #include <cctype>
 #include <cstdlib>
+#include <vector>
 
 using namespace std;
 
@@ -173,8 +174,8 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
  */
 bool deplaceGarde(matrice2D & mat, position & posGarde,
                   const position & posJoueur, const parametres & params) {
-    const int dAbs[4] = {-1, 1, 0, 0};
-    const int dOrd[4] = {0, 0, -1, 1};
+    const vector<int> dAbs = {-1, 1, 0, 0};
+    const vector<int> dOrd = {0, 0, -1, 1};
 
     // Le garde poursuit seulement si le joueur est dans son rayon de detection
     int dist = distanceMinimale(mat, posGarde, posJoueur, params);
@@ -431,7 +432,7 @@ void lancerPartieCampagne() {
         lancerPartieFichier(nomFichier);
 
         // On passe au niveau suivant
-        numeroNiveau++;
+        ++numeroNiveau;
     }
 
     afficherLore("lore_fin.txt");
