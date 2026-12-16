@@ -76,4 +76,10 @@ void afficherRegles();
  */
 void afficherBanner();
 
+/**
+ * @brief Affiche un texte de lore, une pause toutes les 3 phrases.
+ * @param nomFichier Nom du fichier texte à lire
+ */
+void afficherLore(const std::string & nomFichier);
+
 #endif // AFFICHAGE_H

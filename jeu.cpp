@@ -40,7 +40,7 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
 
     if (!flux.is_open()) {
         cerr << "Attention : fichier " << nomFichier
-             << " introuvable -> utilisation de la configuration par defaut."
+             << " introuvable : utilisation de la configuration par defaut."
              << endl;
         return configDefaut;
     }
@@ -408,6 +408,8 @@ void lancerPartieCampagne() {
     // Numero du niveau qu'on est en train de jouer
     unsigned numeroNiveau = 1;
 
+    afficherLore("lore_prologue.txt");
+
     while (true) {
         // On fabrique le nom du fichier : "niveau1.yaml", "niveau2.yaml"...
         string nomFichier = "niveau" + to_string(numeroNiveau) + ".yaml";
@@ -420,6 +422,9 @@ void lancerPartieCampagne() {
         }
         fichier.close();
 
+        if (numeroNiveau > 1)
+            afficherLore("lore_entre" + to_string(numeroNiveau) + ".txt");
+
         cout << "===== Niveau " << numeroNiveau << " =====" << endl;
 
         // On joue le niveau avec la fonction qui sait deja lire un YAML
@@ -429,5 +434,6 @@ void lancerPartieCampagne() {
         numeroNiveau++;
     }
 
+    afficherLore("lore_fin.txt");
     cout << "Campagne terminee ! Bravo !" << endl;
 }

@@ -50,7 +50,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
     // --- 1) On dessine le bord du haut ---
     //     1 tiret "-" par petit caractere de large (donc nbColonnes * kTailleMur)
     cout << "+";
-    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; j++) cout << "=";
+    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
 
     // --- 2) On parcourt chaque ligne du labyrinthe ---
@@ -73,9 +73,19 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                     for (unsigned col = 0; col < kTailleMur; col++) cout << kMur;
                     couleur(kReset);
                 }
+                else if (c == kPorte) {
+                    // Porte fermee : on remplit tout le carre, comme un mur,
+                    // avec le symbole D au centre pour montrer la serrure.
+                    couleur(kCyan);
+                    for (unsigned col = 0; col < kTailleMur; col++) {
+                        if (lig == centre && col == centre) cout << kPorte;
+                        else cout << '|';
+                    }
+                    couleur(kReset);
+                }
                 else {
                     // Ce n'est pas un mur :
-                    // on ne met le symbole (X, O ou vide) QU'AU CENTRE du carre,
+                    // on ne met le symbole (X, O ou vide)
                     // et des espaces tout autour pour garder la meme taille
                     for (unsigned col = 0; col < kTailleMur; col++) {
 
@@ -89,9 +99,6 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                             }
                             else if (c == kCle) {
                                 couleur(kJaune); cout << c; couleur(kReset);
-                            }
-                            else if (c == kPorte) {
-                                couleur(kCyan); cout << c; couleur(kReset);
                             }
                             else if (c == kGarde) {
                                 couleur(kRouge); cout << c; couleur(kReset);
@@ -209,4 +216,37 @@ void afficherBanner() {
     }
 
     cout << endl;
+}
+
+/**
+ * @brief Affiche un texte de lore, une pause toutes les 3 phrases.
+ */
+void afficherLore(const string & nomFichier) {
+    ifstream flux(nomFichier);
+    if (!flux.is_open()) return;   // fichier absent, on joue quand meme
+
+    clearScreen();
+    cout << endl;
+
+    unsigned compteur = 0;
+    string ligne;
+
+    while (getline(flux, ligne)) {
+        if (ligne.empty()) continue;
+
+        cout << ligne << endl;
+        compteur++;
+
+        if (compteur % 3 == 0) {
+            cout << endl << "Entrée pour continuer..." << endl;
+            string reponse;
+            getline(cin, reponse);
+        }
+    }
+
+    if (compteur % 3 != 0) {
+        cout << endl << "Entrée pour continuer..." << endl;
+        string reponse;
+        getline(cin, reponse);
+    }
 }
