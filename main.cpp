@@ -36,6 +36,13 @@ void ppal() {
         string choix;
         getline(cin, choix);
 
+        // Source - https://stackoverflow.com/a/48594189
+        // Posted by Snohdo
+        // Retrieved 2026-12-16, License - CC BY-SA 3.0
+        // Y avait une erreur de bouble infini quand on faisait ctrl + D
+        // Ceci fix
+        if (cin.eof()) break;
+
         switch (choix.empty() ? '\0' : choix[0]) {
             case '1':
                 lancerPartieCampagne();
