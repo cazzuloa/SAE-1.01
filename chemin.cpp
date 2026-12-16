@@ -1,7 +1,7 @@
 #include "chemin.h"
 #include "constantes.h"
 
-#include <queue>
+#include <vector>
 
 using namespace std;
 
@@ -11,51 +11,58 @@ int distanceMinimale(const matrice2D & mat, const position & posJoueur,
     int lignes = mat.size();
     int colonnes = mat[0].size();
 
-    int dist[50][100];              // tableau fixe
-    for (int i = 0; i < lignes; ++i)
-        for (int j = 0; j < colonnes; ++j)
-            dist[i][j] = -1;         // -1 = pas encore visite
+    // dist[i][j] = nombre de pas pour aller de posJoueur a la case (i, j).
+    // -1 veut dire : pas encore visitee.
+    vector<vector<int>> dist(lignes, vector<int>(colonnes, -1));
 
-    queue<position> file;
+    // La file des cases a traiter : on ajoute a la fin, on lit au debut.
+    // On garde tout dans un vecteur et un index.
+    vector<position> file;
+    file.push_back(posJoueur);
 
-    int depL = posJoueur.ordonnee;
-    int depC = posJoueur.abscisse;
-    dist[depL][depC] = 0;
-    file.push(posJoueur);
+    size_t i = 0;   // indice de la prochaine case a traiter dans "file"
 
+    // Les 4 deplacements possibles : haut, bas, gauche, droite
     int dx[4] = {-1, 1, 0, 0};
     int dy[4] = {0, 0, -1, 1};
 
-    while (!file.empty()) {
-        position actuelle = file.front();
-        file.pop();
+    dist[posJoueur.ordonnee][posJoueur.abscisse] = 0;
+
+    while (i < file.size()) {
+        position actuelle = file[i];
+        ++i;
 
         int o = actuelle.ordonnee;
         int a = actuelle.abscisse;
         int d = dist[o][a];
 
-        for (int i = 0; i < 4; ++i) {
-            int no = o + dx[i];      // -1 reste bien -1
-            int na = a + dy[i];
+        for (int k = 0; k < 4; ++k) {
+            int no = o + dx[k];
+            int na = a + dy[k];
 
+            // On reste dans les limites de la grille
             if (no < 0 || no >= lignes || na < 0 || na >= colonnes)
                 continue;
 
+            // Un mur, ou une case deja visitee : on ignore
             if (mat[no][na] == params.symboleMur) continue;
             if (dist[no][na] != -1) continue;
 
+            // Premiere fois qu'on atteint l'arrivee ?
+            // Comme on avance par couches, c'est forcement le plus court chemin.
             if (no == (int)posArrivee.ordonnee &&
-                na == (int)posArrivee.abscisse)
+                na == (int)posArrivee.abscisse) {
                 return d + 1;
+            }
 
             dist[no][na] = d + 1;
-
             position suivante;
             suivante.ordonnee = no;
             suivante.abscisse = na;
-            file.push(suivante);
+            file.push_back(suivante);
         }
     }
 
+    // Aucun chemin trouvé
     return -1;
 }
