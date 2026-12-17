@@ -4,6 +4,45 @@
 #include <string>
 
 /**
+ * @brief Dossiers contenant les fichiers de donnees du jeu
+ */
+const std::string kTextesDir = "data/textes/";
+const std::string kYamlDir   = "data/yaml/";
+
+/**
+ * @brief Construit le chemin d'un fichier de donnees
+ *
+ * Si le nom contient deja un separateur de chemin, il est utilise tel quel :
+ * l'utilisateur peut donc taper "niveau1.yaml" ou un chemin complet comme
+ * "data/yaml/niveau1.yaml" sans double prefixe.
+ *
+ * @param dossier Dossier de donnees (kTextesDir ou kYamlDir)
+ * @param nom Nom du fichier, saisi ou construit par le jeu
+ * @return Chemin a utiliser pour ouvrir le fichier
+ */
+inline std::string cheminDonnee(const std::string & dossier,
+                                const std::string & nom) {
+    if (nom.find('/') != std::string::npos ||
+        nom.find('\\') != std::string::npos)
+        return nom;
+    return dossier + nom;
+}
+
+/**
+ * @brief Chemin d'un fichier texte (banniere, regles, lore)
+ */
+inline std::string cheminTexte(const std::string & nom) {
+    return cheminDonnee(kTextesDir, nom);
+}
+
+/**
+ * @brief Chemin d'un fichier YAML (configuration, niveaux, scores)
+ */
+inline std::string cheminYaml(const std::string & nom) {
+    return cheminDonnee(kYamlDir, nom);
+}
+
+/**
  * @brief Codes de couleurs VT100 utilises pour l'affichage dans le terminal
  */
 const unsigned kReset   (0);

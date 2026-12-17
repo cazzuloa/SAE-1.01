@@ -1,0 +1,149 @@
+================================================================================
+  ____  _____  _____        C A P T U R E   T H E   F L A G
+ / ___||_   _||  ___|
+| |      | |  | |_
+| |___   | |  |  _|
+ \____|  |_|  |_|
+================================================================================
+                        R E G L E S   D U   J E U
+================================================================================
+
+  LORE
+  Dans les souterrains d'une base ennemie, un agent doit s'emparer du
+  drapeau et rejoindre la sortie. Mais les couloirs sont gardés, les
+  portes verrouillées, et la lumière du jour cède bientôt la place à
+  la nuit... Saurez-vous vous échapper avant d'être repéré ?
+
+--------------------------------------------------------------------------------
+  BUT DU JEU
+--------------------------------------------------------------------------------
+
+  Guider votre personnage à travers un labyrinthe jusqu'au drapeau (O)
+  en un minimum de déplacements.
+
+  * Mode solo : atteindre le drapeau.
+  * Mode 2 joueurs : selon la variante, être le premier au drapeau
+    (Course) ou rapporter le drapeau adverse à sa base (Capture & Retour).
+
+  La partie est gagnée dès que l'objectif est rempli. Selon le mode, une
+  défaite survient si vous n'avez plus de vies.
+
+--------------------------------------------------------------------------------
+  SYMBOLES
+--------------------------------------------------------------------------------
+
+  +-------+-----------+------------------+-------------------------------+
+  | Symb. |  Couleur  |       Nom        |             Rôle              |
+  +-------+-----------+------------------+-------------------------------+
+  |   X   |   rouge   |  Joueur 1        |  Votre personnage             |
+  |   Y   |   cyan    |  Joueur 2        |  Rival ou allié (2 joueurs)   |
+  |   O   |   bleu    |  Drapeau         |  À atteindre / à capturer     |
+  |   #   |  magenta  |  Mur             |  Infranchissable              |
+  |   M   |  variable |  Garde / ennemi  |  Patrouille et poursuit       |
+  |   K   |   jaune   |  Clé             |  Ouvre les portes             |
+  |   D   |  variable |  Porte           |  Verrouillée sans clé         |
+  |   T   |  variable |  Téléporteur     |  Change de position           |
+  |   p   |  variable |  Case inactive   |  Infranchissable la nuit      |
+  +-------+-----------+------------------+-------------------------------+
+
+--------------------------------------------------------------------------------
+  COMMANDES
+--------------------------------------------------------------------------------
+
+  MENU PRINCIPAL
+    Choisir le mode de jeu (Campagne / Labyrinthe aléatoire / Charger un
+    niveau YAML / 2 joueurs), régler la taille de la grille, consulter le
+    Top 10, afficher les règles, puis quitter.
+
+  DÉPLACEMENTS  (clavier AZERTY, lecture instantanée sans Entrée)
+
+    Joueur 1 :   a = gauche    z = haut    e = droite    s = bas
+    Joueur 2 :   j = gauche    i = haut    l = droite    k = bas
+
+  * Les minuscules et les majuscules fonctionnent (A, Z, E, S...).
+  * À la fin d'une partie, saisissez votre pseudo pour enregistrer
+    votre score.
+
+--------------------------------------------------------------------------------
+  MODES DE JEU
+--------------------------------------------------------------------------------
+
+  CAMPAGNE
+    Enchaînement automatique d'au moins 5 niveaux YAML (niveau1.yaml,
+    niveau2.yaml, ...), avec une difficulté croissante.
+
+  LABYRINTHE ALÉATOIRE
+    Génération procédurale d'un labyrinthe parfait. La taille est
+    réglable ; les dimensions sont arrondies à des nombres impairs
+    (minimum 5 x 5) pour garder un cadre régulier.
+
+  CHARGEMENT YAML
+    Jouer un niveau fourni dans un fichier (grille de # et d'espaces,
+    avec les coordonnées de départ du joueur et du drapeau).
+
+  2 JOUEURS
+    * Course : le premier joueur à atteindre le drapeau remporte la manche.
+    * Capture & Retour : chaque joueur récupère le drapeau adverse et le
+      rapporte à sa propre base de départ.
+
+--------------------------------------------------------------------------------
+  DÉPLACEMENTS ET COLLISIONS
+--------------------------------------------------------------------------------
+
+  * On se déplace d'une seule case à la fois, en haut, bas, gauche ou
+    droite (pas de diagonale).
+  * Impossible de traverser un mur (#), une porte fermée (D), une case
+    inactive (p) ou de sortir du labyrinthe.
+  * Seul un déplacement valide compte comme un coup. Touche inconnue,
+    mur ou bord de grille ne sont pas comptés (sauf règle de pénalité
+    explicitement choisie, qui ajouterait alors +1 coup).
+
+--------------------------------------------------------------------------------
+  GARDES ET ENNEMIS
+--------------------------------------------------------------------------------
+
+  * Les gardes (M) se déplacent à chaque tour du joueur.
+  * Comportement : patrouille (aller-retour, aléatoire) ou poursuite
+    lorsqu'ils repèrent le joueur.
+  * Un contact avec un garde coûte une vie, réinitialise la position du
+    joueur, ou augmente le nombre de coups selon le mode choisi.
+
+--------------------------------------------------------------------------------
+  CYCLE JOUR / NUIT
+--------------------------------------------------------------------------------
+
+  * Tous les 10 tours, l'environnement bascule entre le jour et la nuit.
+  * De nuit, la visibilité du joueur passe d'un rayon de 3 à un rayon
+    de 1 case, et certaines cases deviennent inactives (p).
+
+--------------------------------------------------------------------------------
+  OBJETS ET BROUILLARD
+--------------------------------------------------------------------------------
+
+  * Clés (K) : ouvrent les portes verrouillées (D).
+  * Téléporteurs (T) : déplacent instantanément vers une autre case.
+  * Bonus : réduisent le compteur de pas.
+  * Brouillard de guerre : on ne distingue le labyrinthe que dans un
+    rayon de N cases autour de sa position.
+
+--------------------------------------------------------------------------------
+  SCORES ET TOP 10
+--------------------------------------------------------------------------------
+
+  * Score = nombre total de déplacements (moins il y a de coups,
+    meilleur c'est).
+  * En fin de partie, le jeu demande un pseudo et enregistre le score
+    (pseudo + nombre de coups) dans scores.yaml.
+  * Le Top 10 est trié du plus petit au plus grand nombre de coups ; il
+    est consultable depuis le menu principal et à la fin d'une partie.
+
+--------------------------------------------------------------------------------
+  FIN DE PARTIE
+--------------------------------------------------------------------------------
+
+  * Victoire : atteindre le drapeau (ou réussir la capture selon le mode).
+  * Défaite : perte de toutes les vies (ou condition propre au mode).
+
+  À vous de jouer, et que le meilleur agent s'échappe !
+
+================================================================================

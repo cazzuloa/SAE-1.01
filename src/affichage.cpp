@@ -181,7 +181,7 @@ void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle) {
  * @brief Affiche les regles du jeu depuis le menu principal
  */
 void afficherRegles() {
-    ifstream fichier("regle.txt");
+    ifstream fichier(cheminTexte("regle.txt"));
     clearScreen();
 
     if (!fichier) {
@@ -209,7 +209,7 @@ void afficherRegles() {
  * @brief afficherBanner
  */
 void afficherBanner() {
-    ifstream fichier("banner.txt");
+    ifstream fichier(cheminTexte("banner.txt"));
 
     string ligne;
     while (getline(fichier, ligne)) {
@@ -223,7 +223,7 @@ void afficherBanner() {
  * @brief Affiche un texte de lore, une pause toutes les 3 phrases.
  */
 void afficherLore(const string & nomFichier) {
-    ifstream flux(nomFichier);
+    ifstream flux(cheminTexte(nomFichier));
     if (!flux.is_open()) return;   // fichier absent, on joue quand meme
 
     clearScreen();

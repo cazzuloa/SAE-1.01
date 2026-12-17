@@ -24,7 +24,7 @@ static string valeurApresDeuxPoints(const string & ligne) {
  */
 vector<score> chargerScores (const string & nomFichier) {
     vector<score> liste;
-    ifstream ifs(nomFichier);
+    ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) return liste;  // fichier absent : vecteur vide
 
     string ligneCourante;
@@ -71,7 +71,7 @@ void ajouterScore (vector<score> & listeScores, const score & nouveauScore) {
  */
 bool sauvegarderScores (const string & nomFichier,
                         const vector<score> & listeScores) {
-    ofstream ofs(nomFichier);
+    ofstream ofs(cheminYaml(nomFichier));
     if (!ofs.is_open()) return false;
 
     ofs << "scores:" << endl;

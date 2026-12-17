@@ -8,7 +8,7 @@
 /**
  * @brief Charge un niveau depuis un fichier YAML
  *
- * Format attendu (voir niveau1.yaml) :
+ * Format attendu (voir data/yaml/niveau1.yaml) :
  *   nbLignes: 7
  *   nbColonnes: 11
  *   joueur:

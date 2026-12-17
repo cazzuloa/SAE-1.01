@@ -37,7 +37,7 @@ char getch() {
  */
 map<string, char> chargerConfigYAML (const string & nomFichier,
                                      const map<string, char> & configDefaut) {
-    ifstream flux(nomFichier);
+    ifstream flux(cheminYaml(nomFichier));
 
     if (!flux.is_open()) {
         cerr << "Attention : fichier " << nomFichier
@@ -416,7 +416,7 @@ void lancerPartieCampagne() {
         string nomFichier = "niveau" + to_string(numeroNiveau) + ".yaml";
 
         // On verifie que le fichier existe avant de lancer la partie
-        ifstream fichier(nomFichier);
+        ifstream fichier(cheminYaml(nomFichier));
         if (!fichier.is_open()) {
             // Pas de fichier : il n'y a plus de niveau, la campagne est terminee
             break;

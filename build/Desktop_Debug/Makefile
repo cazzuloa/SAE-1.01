@@ -17,7 +17,7 @@ CXX           = g++
 DEFINES       = -DQT_QML_DEBUG
 CFLAGS        = -pipe -g -Wall -Wextra $(DEFINES)
 CXXFLAGS      = -pipe -Wall -Wextra -pedantic -g -std=gnu++2a -Wall -Wextra $(DEFINES)
-INCPATH       = -I../../../SAE-1.01 -I. -I/usr/lib64/qt6/mkspecs/linux-g++
+INCPATH       = -I../../../SAE-1.01 -I. -I../../include -I/usr/lib64/qt6/mkspecs/linux-g++
 QMAKE         = /usr/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -52,12 +52,14 @@ OBJECTS_DIR   = ./
 
 ####### Files
 
-SOURCES       = ../../affichage.cpp \
-		../../jeu.cpp \
-		../../labyrinthe.cpp \
-		../../scores.cpp \
-		../../main.cpp 
+SOURCES       = ../../src/affichage.cpp \
+		../../src/chemin.cpp \
+		../../src/jeu.cpp \
+		../../src/labyrinthe.cpp \
+		../../src/scores.cpp \
+		../../src/main.cpp 
 OBJECTS       = affichage.o \
+		chemin.o \
 		jeu.o \
 		labyrinthe.o \
 		scores.o \
@@ -126,18 +128,20 @@ DIST          = /usr/lib64/qt6/mkspecs/features/spec_pre.prf \
 		/usr/lib64/qt6/mkspecs/features/exceptions.prf \
 		/usr/lib64/qt6/mkspecs/features/yacc.prf \
 		/usr/lib64/qt6/mkspecs/features/lex.prf \
-		../../../../CTF.pro affichage.h \
-		constantes.h \
-		jeu.h \
-		labyrinthe.h \
-		scores.h \
-		mystring.h \
-		myvect.h \
-		type.h ../../affichage.cpp \
-		../../jeu.cpp \
-		../../labyrinthe.cpp \
-		../../scores.cpp \
-		../../main.cpp
+		../../../../CTF.pro include/affichage.h \
+		include/chemin.h \
+		include/constantes.h \
+		include/jeu.h \
+		include/labyrinthe.h \
+		include/scores.h \
+		include/mystring.h \
+		include/myvect.h \
+		include/type.h ../../src/affichage.cpp \
+		../../src/chemin.cpp \
+		../../src/jeu.cpp \
+		../../src/labyrinthe.cpp \
+		../../src/scores.cpp \
+		../../src/main.cpp
 QMAKE_TARGET  = CTF
 DESTDIR       = 
 TARGET        = CTF
@@ -323,33 +327,42 @@ compiler_clean:
 
 ####### Compile
 
-affichage.o: ../../affichage.cpp ../../affichage.h \
-		../../type.h \
-		../../constantes.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o affichage.o ../../affichage.cpp
+affichage.o: ../../src/affichage.cpp ../../include/affichage.h \
+		../../include/type.h \
+		../../include/constantes.h \
+		../../include/jeu.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o affichage.o ../../src/affichage.cpp
 
-jeu.o: ../../jeu.cpp ../../jeu.h \
-		../../type.h \
-		../../constantes.h \
-		../../affichage.h \
-		../../labyrinthe.h \
-		../../scores.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o jeu.o ../../jeu.cpp
+chemin.o: ../../src/chemin.cpp ../../include/chemin.h \
+		../../include/type.h \
+		../../include/constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o chemin.o ../../src/chemin.cpp
 
-labyrinthe.o: ../../labyrinthe.cpp ../../labyrinthe.h \
-		../../type.h \
-		../../constantes.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o labyrinthe.o ../../labyrinthe.cpp
+jeu.o: ../../src/jeu.cpp ../../include/jeu.h \
+		../../include/type.h \
+		../../include/constantes.h \
+		../../include/affichage.h \
+		../../include/chemin.h \
+		../../include/labyrinthe.h \
+		../../include/scores.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o jeu.o ../../src/jeu.cpp
 
-scores.o: ../../scores.cpp ../../scores.h \
-		../../type.h \
-		../../constantes.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o scores.o ../../scores.cpp
+labyrinthe.o: ../../src/labyrinthe.cpp ../../include/labyrinthe.h \
+		../../include/type.h \
+		../../include/constantes.h \
+		../../include/chemin.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o labyrinthe.o ../../src/labyrinthe.cpp
 
-main.o: ../../main.cpp ../../jeu.h \
-		../../type.h \
-		../../constantes.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
+scores.o: ../../src/scores.cpp ../../include/scores.h \
+		../../include/type.h \
+		../../include/constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o scores.o ../../src/scores.cpp
+
+main.o: ../../src/main.cpp ../../include/affichage.h \
+		../../include/type.h \
+		../../include/constantes.h \
+		../../include/jeu.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../src/main.cpp
 
 ####### Install
 

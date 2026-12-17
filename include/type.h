@@ -28,7 +28,7 @@ struct position {
  * @brief Les parametres personnalisables du jeu (touches, symboles et couleurs)
  *
  * Ces valeurs sont initialisees avec les constantes de constantes.h et peuvent
- * etre modifiees par le fichier config.yaml.
+ * etre modifiees par le fichier data/yaml/config.yaml.
  */
 struct parametres {
     char toucheHaut   = kToucheHautDefaut;   // ex: 'z'

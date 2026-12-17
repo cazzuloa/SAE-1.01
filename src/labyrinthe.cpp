@@ -47,7 +47,7 @@ bool initJeuFichier (const string & nomFichier,
                      position & posJoueur,
                      position & posDrapeau,
                      const parametres & params) {
-    ifstream ifs(nomFichier);
+    ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) {
         cerr << "Erreur : fichier niveau introuvable : " << nomFichier << endl;
         return false;
