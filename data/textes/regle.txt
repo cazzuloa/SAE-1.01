@@ -9,24 +9,28 @@
 ================================================================================
 
   LORE
-  Dans les souterrains d'une base ennemie, un agent doit s'emparer du
-  drapeau et rejoindre la sortie. Mais les couloirs sont gardés, les
-  portes verrouillées, et la lumière du jour cède bientôt la place à
-  la nuit... Saurez-vous vous échapper avant d'être repéré ?
+  Sous les dalles du royaume dort le Coeur de la Terre. Six hommes y sont
+  descendus avant Aliénor : on ne les a jamais revus, mais leurs drapeaux
+  marquent encore les étages. Le roi a tiré au sort ; le villageois est parti
+  avec une torche et un foulard noué par sa soeur.
+
+  Sa soeur l'a suivi dans la faille. Là où Aliénor trouve des serrures, elle
+  sait éveiller les pierres : tant que l'un appuie, l'autre passe.
 
 --------------------------------------------------------------------------------
   BUT DU JEU
 --------------------------------------------------------------------------------
 
-  Guider votre personnage à travers un labyrinthe jusqu'au drapeau (O)
-  en un minimum de déplacements.
+  Guider Aliénor dans le labyrinthe jusqu'au drapeau (O) en un minimum de
+  déplacements. Les drapeaux des étages précédents servent de jalons ; celui
+  du fond est le vrai drapeau qu'Aliénor remporte à la cour.
 
   * Mode solo : atteindre le drapeau.
   * Mode coop (2 joueurs) : l'agent (X) atteint le drapeau pendant que le
     soutien (Y) est encore en vie. Les deux partagent un pool de 5 vies.
 
-  La partie est gagnée dès que l'objectif est rempli. Selon le mode, une
-  défaite survient si vous n'avez plus de vies.
+  La partie est gagnée dès que l'objectif est rempli. Une défaite survient si
+  vous n'avez plus de vies ; en campagne, le récit s'arrête alors là.
 
 --------------------------------------------------------------------------------
   SYMBOLES
@@ -35,16 +39,16 @@
   +-------+-----------+------------------+-------------------------------+
   | Symb. |  Couleur  |       Nom        |             Rôle              |
   +-------+-----------+------------------+-------------------------------+
-  |   X   |   rouge   |  Joueur 1        |  L'agent, votre personnage    |
-  |   Y   |   cyan    |  Joueur 2        |  Le soutien : active les pierres |
-  |   O   |   bleu    |  Drapeau         |  À atteindre                  |
-  |   @   |   jaune   |  Pierre magique  |  Ouverte tant qu'un joueur y est |
+  |   X   |   rouge   |  Aliénor         |  L'agent, votre personnage    |
+  |       |  (jaune)  |                  |  jaune s'il touche une pierre  |
+  |   Y   |   cyan    |  Sa soeur        |  Le soutien en mode coop       |
+  |       |  (jaune)  |                  |  jaune si elle touche une pierre|
+  |   O   |   bleu    |  Drapeau         |  Jalon à atteindre             |
+  |   @   |   jaune   |  Pierre magique  |  Ouverte tant qu'un joueur y est|
   |   #   |  magenta  |  Mur             |  Infranchissable              |
-  |   M   |  variable |  Garde / ennemi  |  Patrouille et poursuit       |
-  |   K   |   jaune   |  Clé             |  Ouvre les portes             |
-  |   D   |  variable |  Porte           |  Verrouillée sans clé         |
-  |   T   |  variable |  Téléporteur     |  Change de position           |
-  |   p   |  variable |  Case inactive   |  Infranchissable la nuit      |
+  |   M   |   rouge   |  Gardien du Coeur|  Explorateur mort, il rôde    |
+  |   K   |   jaune   |  Clé             |  Ouvre une porte D en solo     |
+  |   D   |   cyan    |  Porte           |  Verrouillée sans clé          |
   +-------+-----------+------------------+-------------------------------+
 
 --------------------------------------------------------------------------------
@@ -52,9 +56,15 @@
 --------------------------------------------------------------------------------
 
   MENU PRINCIPAL
-    Choisir le mode de jeu (Campagne / Labyrinthe aléatoire / Charger un
-    niveau YAML / 2 joueurs), régler la taille de la grille, consulter le
-    Top 10, afficher les règles, puis quitter.
+    Jouer / Afficher les règles / Quitter.
+
+  SOUS-MENU "Jouer"
+    1. Campagne : les niveaux de data/yaml, dans l'ordre du manifeste
+       data/yaml/campagne.yaml, avec leurs textes de lore.
+    2. Mode Aléatoire : un labyrinthe généré (15 x 61 cases).
+    3. Charger un fichier : tapez "niveau1.yaml" ou un chemin complet.
+    4. Coop 2 joueurs (pierres magiques) : le niveau data/yaml/coop.yaml.
+    5. Menu principal.
 
   DÉPLACEMENTS  (clavier AZERTY, lecture instantanée sans Entrée)
 
@@ -62,92 +72,68 @@
     Joueur 2 :   k = gauche    o = haut    m = droite    l = bas  (coop)
 
   * Les minuscules et les majuscules fonctionnent (Z, Q, S, D...).
-  * À la fin d'une partie, saisissez votre pseudo pour enregistrer
-    votre score.
-
---------------------------------------------------------------------------------
-  MODES DE JEU
---------------------------------------------------------------------------------
-
-  CAMPAGNE
-    Enchaînement automatique d'au moins 5 niveaux YAML (niveau1.yaml,
-    niveau2.yaml, ...), avec une difficulté croissante.
-
-  LABYRINTHE ALÉATOIRE
-    Génération procédurale d'un labyrinthe parfait. La taille est
-    réglable ; les dimensions sont arrondies à des nombres impairs
-    (minimum 5 x 5) pour garder un cadre régulier.
-
-  CHARGEMENT YAML
-    Jouer un niveau fourni dans un fichier (grille de # et d'espaces,
-    avec les coordonnées de départ du joueur et du drapeau).
-
-  2 JOUEURS - COOP (pierres magiques)
-    * L'agent (X) doit atteindre le drapeau O.
-    * Le soutien (Y) se tient sur une pierre @ : tant qu'il y est, les
-      portes D s'ouvrent pour l'agent. S'il quitte la pierre, les portes
-      se referment (sauf si un joueur est encore dedans).
-    * Victoire : X touche O et Y est encore en vie.
-    * Défaite : plus de vies dans le pool partagé (5).
+  * À la fin d'une partie, saisissez votre pseudo pour enregistrer le score.
 
 --------------------------------------------------------------------------------
   DÉPLACEMENTS ET COLLISIONS
 --------------------------------------------------------------------------------
 
-  * On se déplace d'une seule case à la fois, en haut, bas, gauche ou
-    droite (pas de diagonale).
-  * Impossible de traverser un mur (#), une porte fermée (D), une case
-    inactive (p) ou de sortir du labyrinthe.
-  * Seul un déplacement valide compte comme un coup. Touche inconnue,
-    mur ou bord de grille ne sont pas comptés (sauf règle de pénalité
-    explicitement choisie, qui ajouterait alors +1 coup).
+  * On se déplace d'une seule case à la fois, en haut, bas, gauche ou droite
+    (pas de diagonale).
+  * Impossible de traverser un mur (#), une porte fermée (D) ou de sortir de
+    la grille.
+  * Seul un déplacement valide compte comme un coup. Une touche inconnue, un
+    mur, un bord de grille ou un garde ne comptent pas.
+  * Heurter un garde coûte une vie et ramène au point de départ.
 
 --------------------------------------------------------------------------------
-  GARDES ET ENNEMIS
+  OBJETS
 --------------------------------------------------------------------------------
 
-  * Les gardes (M) se déplacent à chaque tour du joueur.
-  * Comportement : patrouille (aller-retour, aléatoire) ou poursuite
-    lorsqu'ils repèrent le joueur.
-  * Un contact avec un garde coûte une vie, réinitialise la position du
-    joueur, ou augmente le nombre de coups selon le mode choisi.
+  * Clés (K) : en solo, on les ramasse en marchant dessus. Une clé ouvre une
+    porte (D) et se consomme : la porte devient un passage.
+  * Pierres (@) : en coop, une pierre allumée soulève les dalles des portes.
+    Si personne ne la presse, les portes se referment, sauf sous un joueur.
+  * Il n'y a ni nuit, ni brouillage de la vision, ni téléporteur, ni bonus
+    dans ce labyrinthe : la torche d'Aliénor suffit.
 
 --------------------------------------------------------------------------------
-  CYCLE JOUR / NUIT
+  GARDIENS DU COEUR
 --------------------------------------------------------------------------------
 
-  * Tous les 10 tours, l'environnement bascule entre le jour et la nuit.
-  * De nuit, la visibilité du joueur passe d'un rayon de 3 à un rayon
-    de 1 case, et certaines cases deviennent inactives (p).
+  * Les gardiens (M) sont les explorateurs qui n'ont jamais remonté.
+  * Ils avancent tous les 2 coups valides : le joueur est plus rapide qu'eux.
+  * S'ils sont à 5 cases ou moins, ils suivent le joueur par le plus court
+    chemin ; sinon ils errent au hasard dans les couloirs.
+  * Un contact coûte une vie et replace le joueur à son point de départ.
 
 --------------------------------------------------------------------------------
-  OBJETS ET BROUILLARD
+  CYCLE DE JEU ET CAMPAGNE
 --------------------------------------------------------------------------------
 
-  * Clés (K) : ouvrent les portes verrouillées (D).
-  * Téléporteurs (T) : déplacent instantanément vers une autre case.
-  * Bonus : réduisent le compteur de pas.
-  * Brouillard de guerre : on ne distingue le labyrinthe que dans un
-    rayon de N cases autour de sa position.
+  * Solo : 3 vies. Coop : pool partagé de 5 vies.
+  * La campagne enchaîne les niveaux du manifeste. Si Aliénor perd toutes ses
+    vies, la campagne s'arrête et le texte de défaite est affiché.
+  * Si tous les niveaux sont terminés, la fin de la légende est affichée.
 
 --------------------------------------------------------------------------------
   SCORES ET TOP 10
 --------------------------------------------------------------------------------
 
-  * Score = nombre total de déplacements (moins il y a de coups,
-    meilleur c'est).
+  * Score = nombre total de déplacements (moins il y a de coups, mieux c'est).
   * En fin de partie, le jeu demande un pseudo et enregistre le score
-    (pseudo + nombre de coups) dans scores.yaml.
-  * Le Top 10 est trié du plus petit au plus grand nombre de coups ; il
-    est consultable depuis le menu principal et à la fin d'une partie.
+    (pseudo + nombre de coups + niveau) dans data/yaml/scores.yaml.
+  * Le Top 10 est trié du plus petit au plus grand nombre de coups. Il est
+    affiché à la fin de chaque partie réussie.
 
 --------------------------------------------------------------------------------
   FIN DE PARTIE
 --------------------------------------------------------------------------------
 
-  * Victoire : atteindre le drapeau ; en coop, X au drapeau et Y vivant.
-  * Défaite : perte de toutes les vies (3 en solo, 5 en coop).
+  * Victoire : atteindre le drapeau ; en coop, X au drapeau et Y vivant. Le
+    texte de coop raconte ensuite qu'Aliénor revient chercher sa soeur.
+  * Défaite : perte de toutes les vies.
 
-  À vous de jouer, et que le meilleur agent s'échappe !
+  À vous de jouer, et que le meilleur marcheur remonte à la lumière !
 
 ================================================================================
