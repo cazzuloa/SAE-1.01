@@ -335,3 +335,175 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         }
     }
 }
+
+/**
+ * @brief Verifie qu'une position du YAML est dans la grille et n'est pas un mur
+ */
+static bool caseLibre(const matrice2D & mat, const position & p,
+                      const parametres & params) {
+    if (p.ordonnee >= mat.size()) return false;
+    if (p.abscisse >= mat[0].size()) return false;
+    return mat[p.ordonnee][p.abscisse] != params.symboleMur;
+}
+
+/**
+ * @brief Charge un niveau coop : joueur2, pierres '@' et portes 'D'
+ *
+ * Le parseur distingue les blocs par leur nom (joueur, joueur2, drapeau)
+ * au lieu de compter les "ordonnee"/"abscisse" comme dans initJeuFichier().
+ * Les positions des pierres et des portes sont gardees dans etat : les
+ * cases sont ecrasees par X ou Y quand un joueur se tient dessus.
+ */
+bool initJeuCoopFichier(const string & nomFichier,
+                        matrice2D & mat,
+                        position & posJ1,
+                        position & posJ2,
+                        position & posDrapeau,
+                        etatCoop & etat,
+                        const parametres & params) {
+    ifstream ifs(cheminYaml(nomFichier));
+    if (!ifs.is_open()) {
+        cerr << "Erreur : fichier coop introuvable : " << nomFichier << endl;
+        return false;
+    }
+
+    int nbLignes = 0, nbColonnes = 0;
+    bool okLignes = false, okColonnes = false;
+    bool okJ1 = false, okJ2 = false, okDrapeau = false;
+    string section = "";      // "joueur", "joueur2" ou "drapeau"
+    bool dansGrille = false;
+
+    etat.pierres.clear();
+    etat.portes.clear();
+    etat.vies = kViesCoop;
+    etat.portesOuvertes = false;
+
+    string ligneCourante;
+    while (getline(ifs, ligneCourante)) {
+
+        // ---------- Metadonnees (avant "grille:") ----------
+        if (!dansGrille) {
+            size_t pos = ligneCourante.find(':');
+            if (pos == string::npos) continue;
+
+            string cle = ligneCourante.substr(0, pos);
+            while (!cle.empty() && (cle[0] == ' ' || cle[0] == '\t'))
+                cle.erase(0, 1);
+            while (!cle.empty() &&
+                   (cle[cle.size() - 1] == ' ' || cle[cle.size() - 1] == '\t'))
+                cle.erase(cle.size() - 1, 1);
+
+            if (cle == "nbLignes") {
+                nbLignes = lireEntierApresDeuxPoints(ligneCourante, okLignes);
+            }
+            else if (cle == "nbColonnes") {
+                nbColonnes = lireEntierApresDeuxPoints(ligneCourante, okColonnes);
+            }
+            else if (cle == "joueur") {
+                section = "joueur";
+            }
+            else if (cle == "joueur2") {
+                section = "joueur2";
+            }
+            else if (cle == "drapeau") {
+                section = "drapeau";
+            }
+            else if (cle == "grille") {
+                dansGrille = true;
+            }
+            else if (cle == "ordonnee" || cle == "abscisse") {
+                bool ok = false;
+                int valeur = lireEntierApresDeuxPoints(ligneCourante, ok);
+                if (!ok) continue;
+
+                // Selon la section, on ne remplit PAS la meme position
+                if (section == "joueur") {
+                    if (cle == "ordonnee") posJ1.ordonnee = (unsigned)valeur;
+                    else                   posJ1.abscisse  = (unsigned)valeur;
+                    okJ1 = true;
+                }
+                else if (section == "joueur2") {
+                    if (cle == "ordonnee") posJ2.ordonnee = (unsigned)valeur;
+                    else                   posJ2.abscisse  = (unsigned)valeur;
+                    okJ2 = true;
+                }
+                else if (section == "drapeau") {
+                    if (cle == "ordonnee") posDrapeau.ordonnee = (unsigned)valeur;
+                    else                   posDrapeau.abscisse  = (unsigned)valeur;
+                    okDrapeau = true;
+                }
+            }
+            continue;
+        }
+
+        // ---------- Bloc grille ----------
+        if (ligneCourante.empty()) continue;
+        if (ligneCourante.size() < 2) {
+            cerr << "Erreur : ligne de grille trop courte." << endl;
+            return false;
+        }
+
+        string contenu = ligneCourante.substr(2);   // on saute les 2 espaces
+        if ((int)contenu.size() != nbColonnes) {
+            cerr << "Erreur : nombre de colonnes incoherent." << endl;
+            return false;
+        }
+
+        ligne l;
+        for (unsigned j = 0; j < contenu.size(); ++j) {
+            char c = contenu[j];
+
+            if (c == '#') {
+                l.push_back(params.symboleMur);
+            }
+            else if (c == ' ') {
+                l.push_back(params.symboleVide);
+            }
+            else if (c == kCle || c == kPorte || c == kGarde) {
+                l.push_back(c);
+            }
+            else if (c == kPierre) {
+                l.push_back(c);
+                position p;
+                p.abscisse = j;
+                p.ordonnee = mat.size();   // la ligne n'est pas encore ajoutee
+                etat.pierres.push_back(p);
+            }
+            else {
+                cerr << "Erreur : caractere inattendu dans la grille coop." << endl;
+                return false;
+            }
+        }
+
+        // On repere les portes de cette ligne
+        for (unsigned j = 0; j < l.size(); ++j) {
+            if (l[j] == kPorte) {
+                position p;
+                p.abscisse = j;
+                p.ordonnee = mat.size();
+                etat.portes.push_back(p);
+            }
+        }
+        mat.push_back(l);
+    }
+
+    if (!okLignes || !okColonnes || nbLignes <= 0 || nbColonnes <= 0 ||
+        !okJ1 || !okJ2 || !okDrapeau ||
+        (int)mat.size() != nbLignes) {
+        cerr << "Erreur : metadonnees du niveau coop invalides." << endl;
+        return false;
+    }
+
+    if (!caseLibre(mat, posJ1, params) ||
+        !caseLibre(mat, posJ2, params) ||
+        !caseLibre(mat, posDrapeau, params)) {
+        cerr << "Erreur : joueur, soutien ou drapeau sur un mur." << endl;
+        return false;
+    }
+
+    mat[posJ1.ordonnee][posJ1.abscisse] = params.symboleJoueur;
+    mat[posJ2.ordonnee][posJ2.abscisse] = params.symboleJoueur2;
+    mat[posDrapeau.ordonnee][posDrapeau.abscisse] = params.symboleDrapeau;
+
+    return true;
+}

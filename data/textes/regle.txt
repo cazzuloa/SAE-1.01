@@ -22,8 +22,8 @@
   en un minimum de déplacements.
 
   * Mode solo : atteindre le drapeau.
-  * Mode 2 joueurs : selon la variante, être le premier au drapeau
-    (Course) ou rapporter le drapeau adverse à sa base (Capture & Retour).
+  * Mode coop (2 joueurs) : l'agent (X) atteint le drapeau pendant que le
+    soutien (Y) est encore en vie. Les deux partagent un pool de 5 vies.
 
   La partie est gagnée dès que l'objectif est rempli. Selon le mode, une
   défaite survient si vous n'avez plus de vies.
@@ -35,9 +35,10 @@
   +-------+-----------+------------------+-------------------------------+
   | Symb. |  Couleur  |       Nom        |             Rôle              |
   +-------+-----------+------------------+-------------------------------+
-  |   X   |   rouge   |  Joueur 1        |  Votre personnage             |
-  |   Y   |   cyan    |  Joueur 2        |  Rival ou allié (2 joueurs)   |
-  |   O   |   bleu    |  Drapeau         |  À atteindre / à capturer     |
+  |   X   |   rouge   |  Joueur 1        |  L'agent, votre personnage    |
+  |   Y   |   cyan    |  Joueur 2        |  Le soutien : active les pierres |
+  |   O   |   bleu    |  Drapeau         |  À atteindre                  |
+  |   @   |   jaune   |  Pierre magique  |  Ouverte tant qu'un joueur y est |
   |   #   |  magenta  |  Mur             |  Infranchissable              |
   |   M   |  variable |  Garde / ennemi  |  Patrouille et poursuit       |
   |   K   |   jaune   |  Clé             |  Ouvre les portes             |
@@ -57,10 +58,10 @@
 
   DÉPLACEMENTS  (clavier AZERTY, lecture instantanée sans Entrée)
 
-    Joueur 1 :   a = gauche    z = haut    e = droite    s = bas
-    Joueur 2 :   j = gauche    i = haut    l = droite    k = bas
+    Joueur 1 :   q = gauche    z = haut    d = droite    s = bas
+    Joueur 2 :   k = gauche    o = haut    m = droite    l = bas  (coop)
 
-  * Les minuscules et les majuscules fonctionnent (A, Z, E, S...).
+  * Les minuscules et les majuscules fonctionnent (Z, Q, S, D...).
   * À la fin d'une partie, saisissez votre pseudo pour enregistrer
     votre score.
 
@@ -81,10 +82,13 @@
     Jouer un niveau fourni dans un fichier (grille de # et d'espaces,
     avec les coordonnées de départ du joueur et du drapeau).
 
-  2 JOUEURS
-    * Course : le premier joueur à atteindre le drapeau remporte la manche.
-    * Capture & Retour : chaque joueur récupère le drapeau adverse et le
-      rapporte à sa propre base de départ.
+  2 JOUEURS - COOP (pierres magiques)
+    * L'agent (X) doit atteindre le drapeau O.
+    * Le soutien (Y) se tient sur une pierre @ : tant qu'il y est, les
+      portes D s'ouvrent pour l'agent. S'il quitte la pierre, les portes
+      se referment (sauf si un joueur est encore dedans).
+    * Victoire : X touche O et Y est encore en vie.
+    * Défaite : plus de vies dans le pool partagé (5).
 
 --------------------------------------------------------------------------------
   DÉPLACEMENTS ET COLLISIONS
@@ -141,8 +145,8 @@
   FIN DE PARTIE
 --------------------------------------------------------------------------------
 
-  * Victoire : atteindre le drapeau (ou réussir la capture selon le mode).
-  * Défaite : perte de toutes les vies (ou condition propre au mode).
+  * Victoire : atteindre le drapeau ; en coop, X au drapeau et Y vivant.
+  * Défaite : perte de toutes les vies (3 en solo, 5 en coop).
 
   À vous de jouer, et que le meilleur agent s'échappe !
 

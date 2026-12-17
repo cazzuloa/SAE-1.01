@@ -93,12 +93,21 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                         if (lig == centre && col == centre) {
                             // On est au milieu du carre : on affiche le symbole
                             if (c == params.symboleJoueur) {
+                                // Agent (rouge, ou jaune sur une pierre)
                                 couleur(params.couleurJoueur); cout << c; couleur(kReset);
+                            }
+                            else if (c == params.symboleJoueur2) {
+                                // Soutien (cyan, ou jaune sur une pierre)
+                                couleur(params.couleurJoueur2); cout << c; couleur(kReset);
                             }
                             else if (c == params.symboleDrapeau) {
                                 couleur(params.couleurDrapeau); cout << c; couleur(kReset);
                             }
                             else if (c == kCle) {
+                                couleur(kJaune); cout << c; couleur(kReset);
+                            }
+                            else if (c == kPierre) {
+                                // Pierre magique non occupee
                                 couleur(kJaune); cout << c; couleur(kReset);
                             }
                             else if (c == kGarde) {
@@ -174,6 +183,31 @@ void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle) {
         }
         couleur(kReset);
     }
+    cout << " | Cle : " << (aLaCle ? "oui" : "non") << endl;
+}
+
+/**
+ * @brief Affiche le HUD du mode coop : coups, vies partagees et portes
+ */
+void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
+                     bool portesOuvertes, bool aLaCle) {
+    cout << "Coups : " << nbCoups << " | Vies equipe : ";
+    for (unsigned i = 0; i < kViesCoop; ++i) {
+        if (i < nbVies) {
+            couleur(kRouge);
+            cout << "❤️";
+        }
+        else {
+            couleur(kNoir);
+            cout << "🖤";
+        }
+        couleur(kReset);
+    }
+    cout << " | Portes : ";
+    if (portesOuvertes) couleur(kVert);
+    else                couleur(kRouge);
+    cout << (portesOuvertes ? "OUVERTES" : "FERMEES");
+    couleur(kReset);
     cout << " | Cle : " << (aLaCle ? "oui" : "non") << endl;
 }
 
@@ -258,7 +292,8 @@ void afficherMenuJouer() {
     cout << "1. Campagne" << endl
          << "2. Mode Aléatoire" << endl
          << "3. Charger un fichier" << endl
-         << "4. Menu principale" << endl
+         << "4. Coop 2 joueurs (pierres magiques)" << endl
+         << "5. Menu principale" << endl
          << "Votre choix : ";
 
     string choix;
@@ -281,6 +316,9 @@ void afficherMenuJouer() {
         break;
     }
     case '4':
+        lancerPartieCoop();
+        break;
+    case '5':
         return;
     default:
         cout << "Choix invalide.\n";

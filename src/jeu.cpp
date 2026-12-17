@@ -92,6 +92,22 @@ void initParams(parametres & params, const string & nomFichierConfig) {
     it = config.find("toucheDroite");
     if (it != config.end()) params.toucheDroite = it->second;
 
+    // touches du joueur 2 (mode coop)
+    it = config.find("toucheHaut2");
+    if (it != config.end()) params.toucheHaut2 = it->second;
+
+    it = config.find("toucheBas2");
+    if (it != config.end()) params.toucheBas2 = it->second;
+
+    it = config.find("toucheGauche2");
+    if (it != config.end()) params.toucheGauche2 = it->second;
+
+    it = config.find("toucheDroite2");
+    if (it != config.end()) params.toucheDroite2 = it->second;
+
+    it = config.find("symboleJoueur2");
+    if (it != config.end()) params.symboleJoueur2 = it->second;
+
     it = config.find("symboleJoueur");
     if (it != config.end()) params.symboleJoueur = it->second;
 
@@ -170,18 +186,47 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
 }
 
 /**
- * @brief Déplace un garde d'une case vers le joueur (voir jeu.h)
+ * @brief Vrai si les coordonnees (abs, ord) sont celles d'un des joueurs
+ */
+static bool estUnJoueur(const vector<position> & joueurs, int abs, int ord) {
+    for (unsigned i = 0; i < joueurs.size(); ++i) {
+        if (abs == (int)joueurs[i].abscisse &&
+            ord == (int)joueurs[i].ordonnee)
+            return true;
+    }
+    return false;
+}
+
+/**
+ * @brief Déplace un garde d'une case vers le joueur le plus proche (voir jeu.h)
+ *
+ * En solo, la liste ne contient qu'un joueur : le comportement est identique
+ * a l'ancienne version. En coop, le garde choisit sa cible et évite de
+ * marcher sur l'autre joueur.
  */
 bool deplaceGarde(matrice2D & mat, position & posGarde,
-                  const position & posJoueur, const parametres & params) {
+                  const vector<position> & joueurs,
+                  const parametres & params) {
+    if (joueurs.empty()) return false;
+
     const vector<int> dAbs = {-1, 1, 0, 0};
     const vector<int> dOrd = {0, 0, -1, 1};
 
-    // Le garde poursuit seulement si le joueur est dans son rayon de detection
-    int dist = distanceMinimale(mat, posGarde, posJoueur, params);
-    bool poursuite = (dist >= 0 && dist <= (int)kRayonDetectionGarde);
+    // 1) On choisit le joueur cible : le plus proche du garde
+    position cible = joueurs[0];
+    int distCible = distanceMinimale(mat, posGarde, cible, params);
+    for (unsigned j = 1; j < joueurs.size(); ++j) {
+        int d = distanceMinimale(mat, posGarde, joueurs[j], params);
+        if (d >= 0 && (distCible < 0 || d < distCible)) {
+            cible = joueurs[j];
+            distCible = d;
+        }
+    }
 
-    // On regarde les cases voisines franchissables
+    // 2) Poursuite seulement dans le rayon de detection
+    bool poursuite = (distCible >= 0 &&
+                      distCible <= (int)kRayonDetectionGarde);
+
     bool trouve = false;
     position meilleure = posGarde;
     int meilleureDist = 0;
@@ -195,15 +240,13 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
         if (na >= static_cast<int>(mat[0].size())) continue;
         if (no >= static_cast<int>(mat.size())) continue;
 
-        // Le garde est juste a cote du joueur : contact
-        if (static_cast<unsigned>(na) == posJoueur.abscisse &&
-            static_cast<unsigned>(no) == posJoueur.ordonnee)
-            return true;
+        // Contact avec n'importe quel joueur
+        if (estUnJoueur(joueurs, na, no)) return true;
 
-        char cible = mat[no][na];
-        if (cible == params.symboleMur || cible == kPorte ||
-            cible == kCle || cible == kGarde ||
-            cible == params.symboleDrapeau)
+        char cibleCase = mat[no][na];
+        if (cibleCase == params.symboleMur || cibleCase == kPorte ||
+            cibleCase == kCle || cibleCase == kGarde ||
+            cibleCase == params.symboleDrapeau)
             continue;
 
         position voisin;
@@ -216,7 +259,7 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
             continue;
         }
 
-        int d = distanceMinimale(mat, voisin, posJoueur, params);
+        int d = distanceMinimale(mat, voisin, cible, params);
         if (d < 0) continue;                     // pas de chemin depuis ce voisin
 
         if (!trouve || d < meilleureDist) {
@@ -233,10 +276,7 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
     }
 
     if (!trouve) return false;
-
-    // Le garde arrive sur la case du joueur : contact, il ne bouge pas
-    if (meilleure.abscisse == posJoueur.abscisse &&
-        meilleure.ordonnee == posJoueur.ordonnee)
+    if (estUnJoueur(joueurs, meilleure.abscisse, meilleure.ordonnee))
         return true;
 
     mat[posGarde.ordonnee][posGarde.abscisse] = params.symboleVide;
@@ -322,8 +362,10 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
         // mais seulement un tour sur kCadenceGarde (le joueur est plus rapide)
         if (!contactGarde && nbCoup != nbCoupAvant &&
             static_cast<unsigned>(nbCoup) % kCadenceGarde == 0) {
+            vector<position> cibles;
+            cibles.push_back(posJoueur);      // un seul joueur en solo
             for (size_t i = 0; i < gardes.size(); ++i) {
-                if (deplaceGarde(mat, gardes[i], posJoueur, params)) {
+                if (deplaceGarde(mat, gardes[i], cibles, params)) {
                     contactGarde = true;
                     break;
                 }
@@ -437,4 +479,239 @@ void lancerPartieCampagne() {
 
     afficherLore("lore_fin.txt");
     cout << "Campagne terminee ! Bravo !" << endl;
+}
+
+// ============================================================
+// MODE COOP : agent + soutien, pierres magiques et portes
+// ============================================================
+
+/** @brief Compare deux positions */
+static bool memeCase(const position & a, const position & b) {
+    return a.abscisse == b.abscisse && a.ordonnee == b.ordonnee;
+}
+
+/** @brief Compare des coordonnees (int) avec une position */
+static bool memeCaseCoord(int abs, int ord, const position & p) {
+    return abs == (int)p.abscisse && ord == (int)p.ordonnee;
+}
+
+/** @brief Vrai si un joueur se tient sur une pierre magique */
+static bool estSurPierre(const position & p, const etatCoop & etat) {
+    for (unsigned i = 0; i < etat.pierres.size(); ++i)
+        if (memeCase(p, etat.pierres[i])) return true;
+    return false;
+}
+
+/**
+ * @brief Calcule la case visee par une touche (pour savoir si un joueur
+ *        essaye de marcher sur l'autre)
+ * @return true si la touche est bien une touche de deplacement
+ */
+static bool caseVisee(const position & pos, char touche,
+                      const parametres & params, int & abs, int & ord) {
+    char t = (char)tolower((unsigned char)touche);
+    abs = (int)pos.abscisse;
+    ord = (int)pos.ordonnee;
+
+    if (t == params.toucheGauche)      --abs;
+    else if (t == params.toucheHaut)   --ord;
+    else if (t == params.toucheDroite) ++abs;
+    else if (t == params.toucheBas)    ++ord;
+    else return false;
+
+    return true;
+}
+
+/** @brief Vrai si un garde est a cote d'un joueur (contact) */
+static bool gardeToucheJoueur(const vector<position> & gardes,
+                              const position & joueur) {
+    for (unsigned i = 0; i < gardes.size(); ++i) {
+        int ecart = (int)gardes[i].abscisse - (int)joueur.abscisse;
+        if (ecart < 0) ecart = -ecart;
+        if (ecart != 0) continue;
+
+        ecart = (int)gardes[i].ordonnee - (int)joueur.ordonnee;
+        if (ecart < 0) ecart = -ecart;
+        if (ecart == 1) return true;
+    }
+    return false;
+}
+
+/**
+ * @brief Recalcule l'etat des portes et remet les pierres en place
+ *
+ * Les portes sont ouvertes des qu'au moins une pierre est occupee par
+ * un joueur. Une porte ne se referme pas si un joueur est encore dessus.
+ */
+static void appliquerPierresEtPortes(matrice2D & mat, etatCoop & etat,
+                                     const position & p1, const position & p2,
+                                     const parametres & params) {
+    bool unePierreEstPressee = false;
+    for (unsigned i = 0; i < etat.pierres.size(); ++i) {
+        if (memeCase(p1, etat.pierres[i]) || memeCase(p2, etat.pierres[i]))
+            unePierreEstPressee = true;
+    }
+    etat.portesOuvertes = unePierreEstPressee;
+
+    for (unsigned i = 0; i < etat.portes.size(); ++i) {
+        const position & porte = etat.portes[i];
+        if (unePierreEstPressee) {
+            mat[porte.ordonnee][porte.abscisse] = params.symboleVide;
+        }
+        else if (!memeCaseCoord(porte.abscisse, porte.ordonnee, p1) &&
+                 !memeCaseCoord(porte.abscisse, porte.ordonnee, p2)) {
+            mat[porte.ordonnee][porte.abscisse] = kPorte;
+        }
+    }
+
+    // Apres un deplacement, la case quittee a ete remise a ' ' :
+    // on redessine les pierres qui ne sont plus occupees.
+    for (unsigned i = 0; i < etat.pierres.size(); ++i) {
+        const position & pierre = etat.pierres[i];
+        if (!memeCase(pierre, p1) && !memeCase(pierre, p2))
+            mat[pierre.ordonnee][pierre.abscisse] = kPierre;
+    }
+}
+
+/**
+ * @brief Boucle de jeu du mode coop
+ */
+static void boucleJeuCoop(matrice2D & mat, position & posJ1,
+                          position & posJ2, const position & posDrapeau,
+                          const parametres & params, etatCoop & etat,
+                          const string & nomNiveau) {
+    int nbCoup = 0;
+    unsigned tours = 0;
+    bool aLaCle = false;
+
+    const position departJ1 = posJ1;
+    const position departJ2 = posJ2;
+
+    // Le joueur 2 utilise les memes regles de deplacement, mais avec
+    // ses propres touches et son propre symbole.
+    parametres paramsJ2 = params;
+    paramsJ2.toucheHaut    = params.toucheHaut2;
+    paramsJ2.toucheBas     = params.toucheBas2;
+    paramsJ2.toucheGauche  = params.toucheGauche2;
+    paramsJ2.toucheDroite  = params.toucheDroite2;
+    paramsJ2.symboleJoueur = params.symboleJoueur2;
+
+    vector<position> gardes;
+    for (unsigned i = 0; i < mat.size(); ++i)
+        for (unsigned j = 0; j < mat[0].size(); ++j)
+            if (mat[i][j] == kGarde) {
+                position p;
+                p.abscisse = j;
+                p.ordonnee = i;
+                gardes.push_back(p);
+            }
+
+    clearScreen();
+
+    while (true) {
+        appliquerPierresEtPortes(mat, etat, posJ1, posJ2, params);
+
+        // Un joueur sur une pierre apparait en jaune : la pierre s'allume.
+        parametres affichage = params;
+        affichage.couleurJoueur  = estSurPierre(posJ1, etat) ? kJaune : kRouge;
+        affichage.couleurJoueur2 = estSurPierre(posJ2, etat) ? kJaune : kCyan;
+
+        afficheMatrice2D(mat, affichage);
+        afficherHUDCoop((unsigned)nbCoup, etat.vies,
+                        etat.portesOuvertes, aLaCle);
+
+        char c = getch();
+        int nbCoupAvant = nbCoup;
+        bool contactDeplacement = false;
+        bool aBougeJ1 = false;
+        int absVisee = 0, ordVisee = 0;
+
+        // Une seule touche suffit : on la donne au joueur concerne.
+        if (caseVisee(posJ1, c, params, absVisee, ordVisee)) {
+            aBougeJ1 = true;
+            if (!memeCaseCoord(absVisee, ordVisee, posJ2))
+                bougeJeton(mat, c, posJ1, nbCoup, params,
+                           aLaCle, contactDeplacement);
+        }
+        else if (caseVisee(posJ2, c, paramsJ2, absVisee, ordVisee)) {
+            if (!memeCaseCoord(absVisee, ordVisee, posJ1))
+                bougeJeton(mat, c, posJ2, nbCoup, paramsJ2,
+                           aLaCle, contactDeplacement);
+        }
+
+        bool contact = contactDeplacement;
+
+        // Les gardes avancent sur un compteur global de tours
+        if (!contact && nbCoup != nbCoupAvant) {
+            ++tours;
+            if (tours % kCadenceGarde == 0) {
+                vector<position> joueurs;
+                joueurs.push_back(posJ1);
+                joueurs.push_back(posJ2);
+                for (unsigned i = 0; i < gardes.size(); ++i) {
+                    if (deplaceGarde(mat, gardes[i], joueurs, params)) {
+                        contact = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (contact) {
+            if (contactDeplacement) {
+                // Le joueur a fonce sur un garde
+                if (aBougeJ1) perdreVie(mat, posJ1, departJ1, etat.vies, params);
+                else          perdreVie(mat, posJ2, departJ2, etat.vies, paramsJ2);
+            }
+            else {
+                // Un garde a attrape un des deux joueurs
+                if (gardeToucheJoueur(gardes, posJ1))
+                    perdreVie(mat, posJ1, departJ1, etat.vies, params);
+                else if (gardeToucheJoueur(gardes, posJ2))
+                    perdreVie(mat, posJ2, departJ2, etat.vies, paramsJ2);
+            }
+
+            if (etat.vies == 0) {
+                afficheMatrice2D(mat, affichage);
+                cout << "Capture ! L'equipe n'a plus de vies." << endl;
+                return;
+            }
+        }
+
+        clearScreen();
+
+        // Victoire : l'agent touche le drapeau, le soutien est encore vivant
+        if (memeCase(posJ1, posDrapeau)) break;
+    }
+
+    appliquerPierresEtPortes(mat, etat, posJ1, posJ2, params);
+    afficheMatrice2D(mat, params);
+    cout << "Bravo ! Vous avez atteint le drapeau en "
+         << nbCoup << " deplacements." << endl;
+    cout << "Le soutien a maintenu les pierres magiques : mission accomplie." << endl;
+
+    finDePartie((unsigned)nbCoup, nomNiveau);
+}
+
+/**
+ * @brief Lance le mode coop (voir jeu.h)
+ */
+void lancerPartieCoop() {
+    afficherLore("lore_coop.txt");
+
+    parametres params;
+    initParams(params, "config.yaml");
+
+    matrice2D mat;
+    position posJ1, posJ2, posDrapeau;
+    etatCoop etat;
+
+    if (!initJeuCoopFichier("coop.yaml", mat, posJ1, posJ2,
+                            posDrapeau, etat, params)) {
+        cout << "Impossible de charger coop.yaml. Retour au menu." << endl;
+        return;
+    }
+
+    boucleJeuCoop(mat, posJ1, posJ2, posDrapeau, params, etat,
+                  "Coop - coop.yaml");
 }
