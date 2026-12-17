@@ -1,4 +1,6 @@
-Prog13build/
 *.o
 CTF
-.qtcreator/*.user*
+.qtcreator/
+build/
+.qmake.stash
+Makefile.CTF
