@@ -25,13 +25,11 @@ void ppal() {
         afficherBanner();
 
         cout << endl;
-        cout << "===== MENU PRINCIPAL =====" << endl;
-        cout << "1. Campagne" << endl;
-        cout << "2. Labyrinthe aleatoire" << endl;
-        cout << "3. Charger un niveau YAML" << endl;
-        cout << "4. Afficher les règles" << endl;
-        cout << "5. Quitter" << endl;
-        cout << "Votre choix : ";
+        cout << "===== MENU PRINCIPAL =====" << endl
+             << "1. Jouer" << endl
+             << "2. Afficher les règles" << endl
+             << "3. Quitter" << endl
+             << "Votre choix : ";
 
         string choix;
         getline(cin, choix);
@@ -45,22 +43,12 @@ void ppal() {
 
         switch (choix.empty() ? '\0' : choix[0]) {
             case '1':
-                lancerPartieCampagne();
+                afficherMenuJouer();
                 break;
             case '2':
-                lancerPartie();
-                break;
-            case '3': {
-                cout << "Nom du fichier (ex: niveau1.yaml) : ";
-                string nomFichier;
-                getline(cin, nomFichier);
-                lancerPartieFichier(nomFichier);
-                break;
-            }
-            case '4':
                 afficherRegles();
                 break;
-            case '5':
+            case '3':
                 return;
             default:
                 cout << "Choix invalide.\n";

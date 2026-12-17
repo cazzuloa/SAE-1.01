@@ -1,5 +1,6 @@
 #include "affichage.h"
 #include "constantes.h"
+#include "jeu.h"
 
 #include <iomanip>
 #include <iostream>
@@ -248,5 +249,41 @@ void afficherLore(const string & nomFichier) {
         cout << endl << "Entrée pour continuer..." << endl;
         string reponse;
         getline(cin, reponse);
+    }
+}
+
+void afficherMenuJouer() {
+    clearScreen();
+    afficherBanner();
+    cout << "1. Campagne" << endl
+         << "2. Mode Aléatoire" << endl
+         << "3. Charger un fichier" << endl
+         << "4. Menu principale" << endl
+         << "Votre choix : ";
+
+    string choix;
+    getline(cin, choix);
+
+    if (cin.eof()) return;
+
+    switch (choix.empty() ? '\0' : choix[0]) {
+    case '1':
+        lancerPartieCampagne();
+        break;
+    case '2':
+        lancerPartie();
+        break;
+    case '3': {
+        cout << "Nom du fichier (ex: niveau1.yaml) : ";
+        string nomFichier;
+        getline(cin, nomFichier);
+        lancerPartieFichier(nomFichier);
+        break;
+    }
+    case '4':
+        return;
+    default:
+        cout << "Choix invalide.\n";
+        break;
     }
 }

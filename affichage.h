@@ -82,4 +82,9 @@ void afficherBanner();
  */
 void afficherLore(const std::string & nomFichier);
 
+/**
+ * @brief afficherMenuJouer
+ */
+void afficherMenuJouer();
+
 #endif // AFFICHAGE_H
