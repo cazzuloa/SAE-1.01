@@ -1,4 +1,12 @@
 <map id="sauvegarderScores" name="sauvegarderScores">
-<area shape="rect" id="Node000001" title="Sauvegarde le classement au format YAML (voir scores.h)." alt="" coords="5,29,139,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="48,28,44,21,47,11,57,5,72,3,88,5,98,14,93,14,86,10,72,8,59,10,51,14,50,20,53,29"/>
+<area shape="rect" id="Node000001" title="Sauvegarde le classement au format YAML (voir scores.h)." alt="" coords="5,67,139,93"/>
+<area shape="rect" id="Node000002" href="$constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="207,29,300,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,64,195,54,190,56,140,69"/>
+<area shape="rect" id="Node000004" href="$scores_8h.html#ade4f0e9e92ef0715a4b3cdc4d26a0e93" title="Sauvegarde le classement au format YAML." alt="" coords="187,104,320,131"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="139,91,174,100,169,101,139,96"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="224,28,219,21,223,11,234,5,253,3,274,5,286,14,281,14,272,10,253,8,236,10,227,15,224,20,229,30"/>
+<area shape="rect" id="Node000003" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="368,29,476,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,40,355,42,350,43,300,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="393,28,388,21,391,11,403,5,422,3,443,5,455,14,449,14,441,10,422,8,405,10,395,15,393,20,398,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="224,102,219,95,223,86,234,80,253,77,274,80,286,89,281,88,272,85,253,83,236,85,227,89,224,95,229,105"/>
 </map>

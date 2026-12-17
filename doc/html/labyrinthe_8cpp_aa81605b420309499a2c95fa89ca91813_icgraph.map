@@ -1,23 +1,6 @@
 <map id="lireEntierApresDeuxPoints" name="lireEntierApresDeuxPoints">
-<area shape="rect" id="Node000001" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="662,43,836,69"/>
-<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="779,27,769,24,749,21,730,23,719,28,717,33,722,43,717,41,712,34,716,24,728,18,749,16,771,19,784,28"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="515,43,614,69"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="643,56,614,59,614,53,649,56"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="590,27,582,24,564,21,548,23,539,28,537,33,541,43,536,41,532,34,535,24,546,18,565,16,584,19,596,28"/>
-<area shape="rect" id="Node000003" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="354,5,452,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="498,41,452,33,452,27,503,41"/>
-<area shape="rect" id="Node000004" href="$jeu_8cpp.html#ab33cb01099fbb692acf783df45217340" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="338,80,467,107"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="503,70,464,82,463,77,498,71"/>
-<area shape="poly" id="edge11_Node000004_Node000004" title=" " alt="" coords="429,64,420,61,403,59,386,61,377,65,375,71,379,81,375,78,370,71,373,62,384,56,403,53,422,56,434,65"/>
-<area shape="rect" id="Node000005" href="$jeu_8cpp.html#af54ea20d3f7e65961ccad49d285650ad" title="Lance une partie en mode campagne." alt="" coords="137,29,290,56"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="333,76,266,59,266,54,338,75"/>
-<area shape="rect" id="Node000007" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="24,80,70,107"/>
-<area shape="poly" id="edge12_Node000004_Node000007" title=" " alt="" coords="322,96,70,96,70,91,323,91"/>
-<area shape="rect" id="Node000009" href="$jeu_8h.html#a6395a300e0a929dca8f2645fdd0905a2" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="149,131,278,157"/>
-<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="338,111,267,133,265,127,333,112"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="240,14,232,10,213,8,196,10,187,15,185,20,190,29,184,28,180,21,183,11,195,5,213,3,233,5,245,14"/>
-<area shape="rect" id="Node000006" href="$jeu_8h.html#a22053b45425127e45dfd6e0f917aa689" title="Initialise les paramètres de jeu depuis un fichier YAML." alt="" coords="5,5,89,32"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="119,31,90,27,89,22,124,28"/>
-<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="151,64,71,89,69,84,154,59"/>
-<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="76,70,69,62,47,59,29,61,20,66,19,73,27,82,22,83,14,74,15,63,27,56,47,53,72,58,81,70"/>
+<area shape="rect" id="Node000001" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="152,29,326,56"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="269,14,259,10,239,8,220,10,209,15,207,20,212,30,207,28,202,21,206,11,218,5,239,3,261,5,274,14"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="5,29,104,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,43,104,45,104,40,139,42"/>
 </map>

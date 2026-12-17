@@ -1,6 +1,11 @@
 <map id="initLabyFixe" name="initLabyFixe">
-<area shape="rect" id="Node000001" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="152,29,243,56"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="220,14,213,10,197,8,183,10,175,14,173,20,177,30,172,28,168,21,171,11,181,5,197,3,215,5,225,15"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="5,29,104,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,43,104,45,104,40,139,42"/>
+<area shape="rect" id="Node000001" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="329,31,420,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="397,15,390,12,375,9,360,11,352,16,351,22,354,31,350,29,345,22,348,12,358,6,375,4,392,7,403,16"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="183,31,281,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="311,44,282,47,281,41,316,44"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="254,15,247,12,232,9,217,11,210,16,208,22,212,31,207,29,202,22,205,12,216,6,232,4,249,7,260,16"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,5,119,32"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="165,35,119,29,119,24,170,33"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#ab33cb01099fbb692acf783df45217340" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="165,55,136,62,135,57,170,54"/>
 </map>

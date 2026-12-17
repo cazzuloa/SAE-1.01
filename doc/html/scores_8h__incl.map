@@ -1,5 +1,5 @@
-<map id="scores.h" name="scores.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="170,5,241,32"/>
+<map id="include/scores.h" name="include/scores.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="147,5,264,32"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title=" " alt="" coords="110,80,168,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,35,163,70,159,67,196,31"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="112,229,166,256"/>

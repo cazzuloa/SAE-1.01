@@ -1,5 +1,5 @@
-<map id="labyrinthe.h" name="labyrinthe.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="161,5,250,32"/>
+<map id="include/labyrinthe.h" name="include/labyrinthe.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="139,5,272,32"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title=" " alt="" coords="144,80,201,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,30,187,67,182,64,198,35"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="112,229,166,256"/>

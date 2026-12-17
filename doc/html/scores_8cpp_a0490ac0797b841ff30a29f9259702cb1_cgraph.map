@@ -1,7 +1,15 @@
 <map id="chargerScores" name="chargerScores">
-<area shape="rect" id="Node000001" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="5,29,111,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="27,29,22,21,25,11,38,5,58,3,80,5,92,14,87,14,78,10,58,8,39,10,29,15,27,20,32,29"/>
-<area shape="rect" id="Node000002" href="$scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="159,29,317,56"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="111,40,146,42,140,43,111,45"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="207,28,202,21,205,11,218,5,238,3,259,5,272,14,267,14,258,10,238,8,219,10,209,15,207,20,212,30"/>
+<area shape="rect" id="Node000001" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="5,104,111,131"/>
+<area shape="rect" id="Node000002" href="$scores_8h.html#ac21e09daa9369669283c2bcd3a154e11" title="Charge les scores depuis un fichier YAML." alt="" coords="185,29,290,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,101,158,66,178,60,173,63,160,70,86,106"/>
+<area shape="rect" id="Node000003" href="$constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="192,104,284,131"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="111,115,178,116,174,119,112,120"/>
+<area shape="rect" id="Node000005" href="$scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="159,179,317,205"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="93,129,192,171,188,174,92,134"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="207,29,202,21,205,11,218,5,238,3,259,5,272,14,267,14,258,10,238,8,219,10,209,15,207,20,212,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="207,103,202,95,205,86,218,79,238,77,259,80,272,89,267,89,258,85,238,83,219,85,209,89,207,95,212,104"/>
+<area shape="rect" id="Node000004" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="365,104,473,131"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="284,115,352,117,347,118,285,120"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="388,103,383,95,386,86,399,79,419,77,441,80,454,89,449,88,439,85,419,83,400,85,390,89,388,95,393,104"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="207,177,202,170,205,160,218,154,238,152,259,155,272,164,267,163,258,160,238,157,219,159,209,164,207,169,212,179"/>
 </map>

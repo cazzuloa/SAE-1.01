@@ -1,0 +1,7 @@
+<map id="cheminYaml" name="cheminYaml">
+<area shape="rect" id="Node000001" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="5,29,98,56"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="25,29,21,21,24,11,35,5,52,3,70,5,80,14,75,14,68,10,51,8,36,10,28,14,26,20,31,29"/>
+<area shape="rect" id="Node000002" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="146,29,254,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,40,133,42,127,43,98,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="174,28,169,21,173,11,183,5,200,3,218,5,229,15,223,14,216,10,200,8,185,10,177,14,175,20,179,30"/>
+</map>

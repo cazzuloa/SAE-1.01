@@ -1,5 +1,5 @@
-<map id="chemin.h" name="chemin.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="102,5,176,32"/>
+<map id="include/chemin.h" name="include/chemin.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="79,5,198,32"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title=" " alt="" coords="110,80,168,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,30,141,65,136,64,138,35"/>
 <area shape="rect" id="Node000003" href="$constantes_8h.html" title=" " alt="" coords="5,155,102,181"/>

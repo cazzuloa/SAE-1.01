@@ -1,0 +1,8 @@
+<map id="chargerConfigYAML" name="chargerConfigYAML">
+<area shape="rect" id="Node000001" title="Charge une configuration depuis un fichier YAML simple." alt="" coords="191,31,328,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="289,15,280,12,259,9,240,11,230,16,227,21,232,31,227,29,222,22,226,12,239,6,259,4,282,7,295,16"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#adb198392209d076240097620e3443ae3" title="Charge une configuration depuis un fichier YAML simple (voir jeu.h)." alt="" coords="5,5,143,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="173,33,143,31,143,25,178,32"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#ae64de15868ef908a32d7c3cfd73db125" title="Initialise les paramètres de jeu depuis un fichier YAML (voir jeu.h)." alt="" coords="32,56,116,83"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="173,56,116,66,116,61,178,55"/>
+</map>

@@ -1,6 +1,11 @@
 <map id="estValide" name="estValide">
-<area shape="rect" id="Node000001" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe." alt="" coords="152,29,226,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="210,14,203,10,189,8,175,10,168,14,166,20,170,30,165,28,161,21,164,11,173,5,189,3,205,5,215,15"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="5,29,104,56"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="133,43,104,45,104,40,139,42"/>
+<area shape="rect" id="Node000001" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe." alt="" coords="329,31,403,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="387,15,381,12,366,9,353,11,345,16,344,22,347,31,342,29,338,22,341,13,351,6,366,4,383,7,393,16"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="183,31,281,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="311,44,281,47,281,41,316,44"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="253,15,246,12,232,9,218,11,211,16,209,22,213,31,208,29,204,22,207,13,216,6,232,4,248,7,258,16"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,5,119,32"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="165,35,119,29,119,24,170,33"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#ab33cb01099fbb692acf783df45217340" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="165,55,136,62,135,57,170,54"/>
 </map>

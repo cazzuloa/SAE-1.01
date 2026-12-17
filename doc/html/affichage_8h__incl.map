@@ -1,9 +1,9 @@
-<map id="affichage.h" name="affichage.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="212,5,296,32"/>
+<map id="include/affichage.h" name="include/affichage.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="189,5,319,32"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title=" " alt="" coords="157,80,215,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,31,210,70,206,67,240,34"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="45,229,92,256"/>
-<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="209,31,163,47,107,72,53,108,31,130,12,156,8,172,13,188,25,204,40,219,35,221,21,207,9,190,3,172,7,154,27,127,50,104,104,68,161,42,214,28"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="198,34,152,51,99,76,50,111,29,132,12,156,8,172,13,188,25,204,40,219,35,221,21,207,9,190,3,172,7,154,25,129,47,107,97,72,150,47,202,31"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="211,229,265,256"/>
 <area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="255,31,242,215,237,213,251,34"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="326,80,398,107"/>

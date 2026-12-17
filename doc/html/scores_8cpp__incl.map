@@ -1,9 +1,9 @@
-<map id="scores.cpp" name="scores.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="239,5,324,32"/>
+<map id="src/scores.cpp" name="src/scores.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="228,5,335,32"/>
 <area shape="rect" id="Node000002" href="$scores_8h.html" title=" " alt="" coords="112,80,184,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,34,186,74,183,70,260,31"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="5,304,59,331"/>
-<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="236,26,206,33,169,44,134,60,102,82,82,104,66,130,46,187,36,243,34,289,29,288,31,242,41,185,61,127,78,101,98,78,131,55,168,39,205,28,240,23"/>
+<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="225,28,163,46,130,61,102,82,82,104,66,130,46,187,36,243,34,289,29,288,31,242,41,185,61,127,78,101,98,78,128,57,161,41,229,24"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="215,229,273,256"/>
 <area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="280,30,272,80,250,215,246,213,267,80,277,35"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="282,80,356,107"/>

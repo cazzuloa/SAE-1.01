@@ -1,6 +1,4 @@
 <map id="chargerConfigYAML" name="chargerConfigYAML">
 <area shape="rect" id="Node000001" title="Charge une configuration depuis un fichier YAML simple." alt="" coords="5,29,143,56"/>
-<area shape="rect" id="Node000002" href="$jeu_8cpp.html#adb198392209d076240097620e3443ae3" title="Charge une configuration depuis un fichier YAML simple (voir jeu.h)." alt="" coords="191,29,328,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,40,178,42,172,43,143,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="227,28,222,21,226,11,239,5,259,3,282,5,295,14,289,14,280,10,259,8,240,10,230,15,227,20,232,30"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="50,28,46,21,49,11,58,5,74,3,91,5,101,14,96,14,89,10,74,8,60,10,53,14,51,20,55,29"/>
 </map>

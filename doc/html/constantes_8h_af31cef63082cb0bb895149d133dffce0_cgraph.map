@@ -1,0 +1,7 @@
+<map id="cheminTexte" name="cheminTexte">
+<area shape="rect" id="Node000001" title="Chemin d&#39;un fichier texte (banniere, regles, lore)." alt="" coords="5,29,101,56"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="27,29,22,21,25,11,36,5,53,3,71,5,82,14,77,14,69,10,53,8,38,10,30,14,28,20,32,29"/>
+<area shape="rect" id="Node000002" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="149,29,257,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,40,136,42,131,43,101,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="177,28,172,21,175,11,186,5,203,3,221,5,232,15,227,14,219,10,203,8,188,10,179,14,177,20,181,30"/>
+</map>
