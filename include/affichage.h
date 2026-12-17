@@ -67,6 +67,16 @@ void afficherTop10 (const std::vector<score> & listeScores);
 void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle);
 
 /**
+ * @brief Affiche le HUD du mode coop : coups, vies partagees et portes
+ * @param nbCoups Nombre total de deplacements des deux joueurs
+ * @param nbVies Vies restantes du pool partage
+ * @param portesOuvertes Etat courant des portes
+ * @param aLaCle Vrai si l'equipe possede la cle
+ */
+void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
+                     bool portesOuvertes, bool aLaCle);
+
+/**
  * @brief Affiche les regles du jeu depuis le menu principal
  */
 void afficherRegles();

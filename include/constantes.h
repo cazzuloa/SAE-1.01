@@ -55,30 +55,40 @@ const unsigned kMagenta (35);
 const unsigned kCyan    (36);
 
 /**
- * @brief Touches de deplacement par defaut (a, z, e, s)
+ * @brief Touches de deplacement par defaut du joueur 1 : z q s d
  */
 const char kToucheHautDefaut    = 'z';
+const char kToucheGaucheDefaut  = 'q';
 const char kToucheBasDefaut     = 's';
-const char kToucheGaucheDefaut  = 'a';
-const char kToucheDroiteDefaut  = 'e';
+const char kToucheDroiteDefaut  = 'd';
 
 /**
- * @brief Symboles par defaut affiches dans la grille (joueur, drapeau, vide, mur)
+ * @brief Touches de deplacement par defaut du joueur 2 (mode coop) : o k l m
+ */
+const char kToucheHaut2Defaut    = 'o';
+const char kToucheGauche2Defaut  = 'k';
+const char kToucheBas2Defaut     = 'l';
+const char kToucheDroite2Defaut  = 'm';
+
+/**
+ * @brief Symboles par defaut affiches dans la grille
  */
 const char kSymboleJoueur1 = 'X';
+const char kSymboleJoueur2 = 'Y';
 const char kSymboleArrivee = 'O';
 const char kEmpty          = ' ';
 const char kMur            = '#';
 const char kCle            = 'K';
 const char kPorte          = 'D';
 const char kGarde          = 'M';
-const char kPierre         = '@';
+const char kPierre         = '@';   // pierre magique du lore
 const char KTeleporteur    = '&';
 
 /**
- * @brief Nombre de vies au debut d'une partie
+ * @brief Nombre de vies : 3 en solo, pool partage de 5 en coop
  */
 const unsigned kViesInitiales = 3;
+const unsigned kViesCoop      = 5;
 
 /**
  * @brief Objets places dans les labyrinthes aleatoires
@@ -127,12 +137,17 @@ const unsigned kDiviseurPassages = 30;
  * @brief Configuration par defaut des touches et des symboles (cle : valeur)
  */
 const std::map<std::string, char> kConfigDefaut = {
-    {"toucheHaut",     kToucheHautDefaut},
-    {"toucheBas",      kToucheBasDefaut},
-    {"toucheGauche",   kToucheGaucheDefaut},
-    {"toucheDroite",   kToucheDroiteDefaut},
-    {"symboleJoueur",  kSymboleJoueur1},
-    {"symboleDrapeau", kSymboleArrivee}
+    {"toucheHaut",      kToucheHautDefaut},
+    {"toucheBas",       kToucheBasDefaut},
+    {"toucheGauche",    kToucheGaucheDefaut},
+    {"toucheDroite",    kToucheDroiteDefaut},
+    {"toucheHaut2",     kToucheHaut2Defaut},
+    {"toucheBas2",      kToucheBas2Defaut},
+    {"toucheGauche2",   kToucheGauche2Defaut},
+    {"toucheDroite2",   kToucheDroite2Defaut},
+    {"symboleJoueur",   kSymboleJoueur1},
+    {"symboleJoueur2",  kSymboleJoueur2},
+    {"symboleDrapeau",  kSymboleArrivee}
 };
 
 #endif // CONSTANTES_H

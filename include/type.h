@@ -31,23 +31,45 @@ struct position {
  * etre modifiees par le fichier data/yaml/config.yaml.
  */
 struct parametres {
-    char toucheHaut   = kToucheHautDefaut;   // ex: 'z'
-    char toucheBas    = kToucheBasDefaut;    // ex: 's'
-    char toucheGauche = kToucheGaucheDefaut; // ex: 'a'
-    char toucheDroite = kToucheDroiteDefaut; // ex: 'e'
+    // Joueur 1
+    char toucheHaut   = kToucheHautDefaut;   // z
+    char toucheBas    = kToucheBasDefaut;    // s
+    char toucheGauche = kToucheGaucheDefaut; // q
+    char toucheDroite = kToucheDroiteDefaut; // d
 
-    char symboleJoueur  = kSymboleJoueur1;
-    char symboleDrapeau = kSymboleArrivee;
+    // Joueur 2 (mode coop)
+    char toucheHaut2   = kToucheHaut2Defaut;   // o
+    char toucheBas2    = kToucheBas2Defaut;    // l
+    char toucheGauche2 = kToucheGauche2Defaut; // k
+    char toucheDroite2 = kToucheDroite2Defaut; // m
+
+    char symboleJoueur  = kSymboleJoueur1;  // X
+    char symboleJoueur2 = kSymboleJoueur2;  // Y
+    char symboleDrapeau = kSymboleArrivee;  // O
     char symboleMur     = kMur;
     char symboleVide    = kEmpty;
 
     unsigned couleurJoueur  = kRouge;
+    unsigned couleurJoueur2 = kCyan;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
 };
 
 /**
- * @brief Une entrée du classement (Top 10)
+ * @brief Etat du mode coop (pierres magiques, portes et vies partagees)
+ *
+ * Les positions des pierres et des portes sont stockees a part : la case
+ * est ecrasee par X ou Y quand un joueur se tient dessus.
+ */
+struct etatCoop {
+    unsigned vies = kViesCoop;              // pool partage par les 2 joueurs
+    std::vector<position> pierres;          // toutes les cases '@'
+    std::vector<position> portes;           // toutes les cases 'D'
+    bool portesOuvertes = false;            // etat courant, pour le HUD
+};
+
+/**
+ * @brief Une entree du classement (Top 10)
  */
 struct score {
     std::string pseudo;

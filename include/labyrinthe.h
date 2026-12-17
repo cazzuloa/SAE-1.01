@@ -60,4 +60,30 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
                         const parametres & params);
 
+/**
+ * @brief Charge un niveau coop : contient joueur2 et pierres magiques
+ *
+ * Format : identique a initJeuFichier(), avec en plus un bloc
+ *   joueur2:
+ *     ordonnee: 3
+ *     abscisse: 1
+ * et le caractere '@' autorise dans la grille (pierre magique).
+ *
+ * @param nomFichier Nom du fichier (ex: "coop.yaml")
+ * @param mat Grille remplie (sortie)
+ * @param posJ1 Position de l'agent (sortie)
+ * @param posJ2 Position du soutien (sortie)
+ * @param posDrapeau Position du drapeau (sortie)
+ * @param etat Positions des pierres/portes et vies (sortie)
+ * @param params Symboles personnalises
+ * @return true si le fichier est valide, false sinon
+ */
+bool initJeuCoopFichier(const std::string & nomFichier,
+                        matrice2D & mat,
+                        position & posJ1,
+                        position & posJ2,
+                        position & posDrapeau,
+                        etatCoop & etat,
+                        const parametres & params);
+
 #endif // LABYRINTHE_H
