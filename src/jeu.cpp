@@ -410,7 +410,108 @@ static void finDePartie(unsigned nbCoup, const string & nomNiveau) {
 }
 
 /**
- * @brief Retire une vie au joueur et le replace sur sa case de depart
+ * @brief Vrai si la case est vide (aucun mur, objet, garde ou joueur)
+ */
+static bool caseRespawnLibre(const matrice2D & mat, const position & p,
+                             const parametres & params) {
+    if (mat.empty() || p.ordonnee >= mat.size()) return false;
+    if (p.abscisse >= mat[p.ordonnee].size()) return false;
+    return mat[p.ordonnee][p.abscisse] == params.symboleVide;
+}
+
+/**
+ * @brief Vrai si un garde est sur une case voisine (4 directions)
+ */
+static bool gardeAdjacent(const matrice2D & mat, const position & p) {
+    if (mat.empty()) return false;
+
+    const int dAbs[4] = {-1, 1, 0, 0};
+    const int dOrd[4] = {0, 0, -1, 1};
+
+    for (int i = 0; i < 4; ++i) {
+        int a = static_cast<int>(p.abscisse) + dAbs[i];
+        int o = static_cast<int>(p.ordonnee) + dOrd[i];
+        if (a < 0 || o < 0) continue;
+        if (o >= static_cast<int>(mat.size()) ||
+            a >= static_cast<int>(mat[o].size()))
+            continue;
+        if (mat[o][a] == kGarde) return true;
+    }
+    return false;
+}
+
+/**
+ * @brief Cherche la case vide la plus proche pour reapparaitre
+ *
+ * On evite le point de depart s'il est occupe (garde, autre joueur, objet)
+ * et on prefere une case qui n'est pas adjacente a un garde, pour eviter
+ * une capture immediate au respawn. Si aucune case sure n'est trouvee,
+ * on renvoie la premiere case vide rencontree, puis le depart en dernier
+ * recours (cas pathologique).
+ */
+static position trouverRespawn(const matrice2D & mat,
+                               const position & depart,
+                               const parametres & params) {
+    if (mat.empty() || depart.ordonnee >= mat.size() ||
+        depart.abscisse >= mat[depart.ordonnee].size())
+        return depart;
+
+    if (caseRespawnLibre(mat, depart, params) && !gardeAdjacent(mat, depart))
+        return depart;
+
+    // BFS dans les cases vides, pour trouver la case libre la plus proche.
+    vector<vector<bool>> vu(mat.size());
+    for (size_t i = 0; i < mat.size(); ++i)
+        vu[i].assign(mat[i].size(), false);
+
+    vector<position> file;
+    file.push_back(depart);
+    vu[depart.ordonnee][depart.abscisse] = true;
+
+    const int dAbs[4] = {-1, 1, 0, 0};
+    const int dOrd[4] = {0, 0, -1, 1};
+
+    position secours = depart;
+    bool aSecours = false;
+
+    for (size_t i = 0; i < file.size(); ++i) {
+        position ici = file[i];
+
+        for (int k = 0; k < 4; ++k) {
+            int a = static_cast<int>(ici.abscisse) + dAbs[k];
+            int o = static_cast<int>(ici.ordonnee) + dOrd[k];
+            if (a < 0 || o < 0) continue;
+            if (o >= static_cast<int>(mat.size()) ||
+                a >= static_cast<int>(mat[o].size()))
+                continue;
+            if (vu[o][a]) continue;
+            vu[o][a] = true;
+
+            // On ne traverse et ne choisit que des cases vides.
+            if (mat[o][a] != params.symboleVide) continue;
+
+            position p;
+            p.abscisse = static_cast<unsigned>(a);
+            p.ordonnee = static_cast<unsigned>(o);
+
+            if (!aSecours) {
+                secours = p;
+                aSecours = true;
+            }
+
+            // Une case adjacente a un garde peut etre une capture immediate.
+            if (!gardeAdjacent(mat, p)) return p;
+
+            file.push_back(p);
+        }
+    }
+
+    return aSecours ? secours : depart;
+}
+
+/**
+ * @brief Retire une vie au joueur et le replace sur une case libre proche
+ *        de sa case de depart
  */
 static void perdreVie(matrice2D & mat, position & posJoueur,
                       const position & posDepart, unsigned & nbVies,
@@ -418,7 +519,7 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
     if (nbVies > 0) --nbVies;
     if (mat[posJoueur.ordonnee][posJoueur.abscisse] != params.symboleDrapeau)
         mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
-    posJoueur = posDepart;
+    posJoueur = trouverRespawn(mat, posDepart, params);
     mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
 }
 
