@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['touchebas_0',['toucheBas',['../structparametres.html#afeae1517b8b4e8e7b860c374f3db2224',1,'parametres']]],
-  ['touchedroite_1',['toucheDroite',['../structparametres.html#aad3386eff59302169aa42e65768e6d90',1,'parametres']]],
-  ['touchegauche_2',['toucheGauche',['../structparametres.html#a01f62cb586f8a4605e4e1459373e3285',1,'parametres']]],
-  ['touchehaut_3',['toucheHaut',['../structparametres.html#aeba184aaca98be65cd8703bb746465d6',1,'parametres']]]
+  ['symboledrapeau_0',['symboleDrapeau',['../structparametres.html#a2f95a6dae2920e2c97e3338af11d9d68',1,'parametres']]],
+  ['symbolejoueur_1',['symboleJoueur',['../structparametres.html#afa31b4bf3259ef7aa0e16d44c9e585b8',1,'parametres']]],
+  ['symbolejoueur2_2',['symboleJoueur2',['../structparametres.html#a3499d37c5dbb735644f7e30429321ba8',1,'parametres']]],
+  ['symbolemur_3',['symboleMur',['../structparametres.html#ac6afe440650dd6f266ac2a897951cc15',1,'parametres']]],
+  ['symbolevide_4',['symboleVide',['../structparametres.html#acd3e6690e6ba62d46167db0a2ee34d71',1,'parametres']]]
 ];

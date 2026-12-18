@@ -1,46 +1,56 @@
 <map id="afficherTop10" name="afficherTop10">
-<area shape="rect" id="Node000001" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="5,284,104,311"/>
-<area shape="rect" id="Node000002" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="152,284,250,311"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,295,138,296,134,299,105,300"/>
-<area shape="rect" id="Node000007" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="466,29,530,56"/>
-<area shape="poly" id="edge29_Node000001_Node000007" title=" " alt="" coords="71,282,150,222,221,168,297,120,377,83,454,56,449,59,379,88,299,125,224,172,153,226,75,285"/>
-<area shape="rect" id="Node000009" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="466,253,530,280"/>
-<area shape="poly" id="edge31_Node000001_Node000009" title=" " alt="" coords="74,282,109,261,151,245,233,234,316,235,391,243,454,255,449,257,391,248,316,240,234,239,152,251,111,266,78,285"/>
-<area shape="rect" id="Node000012" href="$affichage_8cpp.html#a9d7e8af417b6d543da691e9c0e2f6f9f" title="Permet d&#39;effacer l&#39;écran." alt="" coords="453,403,543,429"/>
-<area shape="poly" id="edge28_Node000001_Node000012" title=" " alt="" coords="82,309,177,353,237,376,299,395,370,407,440,415,434,415,369,412,297,400,235,381,175,358,82,314"/>
-<area shape="rect" id="Node000013" href="$constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653" title=" " alt="" coords="466,477,530,504"/>
-<area shape="poly" id="edge30_Node000001_Node000013" title=" " alt="" coords="67,308,104,347,127,368,153,386,231,423,313,450,389,470,453,484,448,484,388,475,312,456,229,428,150,390,124,372,100,351,67,314"/>
-<area shape="poly" id="edge27_Node000002_Node000002" title=" " alt="" coords="175,283,171,275,174,266,184,260,201,257,219,260,229,268,224,269,217,265,201,263,186,265,178,269,176,275,180,284"/>
-<area shape="rect" id="Node000003" href="$affichage_8cpp.html#a59d443afcf8994b808d19ab65df539b4" title="afficherBanner" alt="" coords="298,359,402,385"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,309,311,351,306,352,229,314"/>
-<area shape="rect" id="Node000006" href="$affichage_8cpp.html#afadeba2ee1f6be6c78ea761407b81990" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="304,159,397,185"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="217,281,323,194,319,198,220,285"/>
-<area shape="rect" id="Node000011" href="$affichage_8cpp.html#a57577c6761f88a9329f66cba243791b7" title="Affiche les regles du jeu depuis le menu principal." alt="" coords="298,284,402,311"/>
-<area shape="poly" id="edge18_Node000002_Node000011" title=" " alt="" coords="250,295,285,296,280,298,251,300"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="324,357,320,350,323,340,333,334,350,332,368,335,379,344,374,343,366,340,350,337,335,339,327,344,325,350,329,359"/>
-<area shape="rect" id="Node000004" href="$constantes_8h.html#af31cef63082cb0bb895149d133dffce0" title="Chemin d&#39;un fichier texte (banniere, regles, lore)." alt="" coords="450,328,546,355"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="402,359,438,354,432,355,403,364"/>
-<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="472,327,468,319,471,310,481,304,498,301,516,304,527,313,521,312,514,309,498,307,483,309,475,313,473,319,477,328"/>
-<area shape="rect" id="Node000005" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="594,328,702,355"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="546,339,581,341,576,342,547,344"/>
-<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="622,327,617,319,620,310,631,304,648,301,666,304,677,313,672,312,664,309,648,307,633,309,624,313,622,319,626,329"/>
-<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="324,158,320,150,323,140,333,134,350,132,368,135,379,143,374,144,366,140,350,137,335,139,327,144,325,150,329,159"/>
-<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="360,156,397,114,449,66,457,63,453,66,452,70,401,117,364,160"/>
-<area shape="rect" id="Node000008" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="472,104,524,131"/>
-<area shape="poly" id="edge12_Node000006_Node000008" title=" " alt="" coords="387,156,460,131,455,133,390,160"/>
-<area shape="poly" id="edge14_Node000006_Node000009" title=" " alt="" coords="374,183,404,202,466,244,461,245,401,206,374,189"/>
-<area shape="rect" id="Node000010" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="465,179,531,205"/>
-<area shape="poly" id="edge16_Node000006_Node000010" title=" " alt="" coords="397,176,452,185,447,186,398,181"/>
-<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="472,28,468,21,471,11,481,5,498,3,516,5,527,14,521,14,514,10,498,8,483,10,475,14,473,20,477,29"/>
-<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="472,103,468,95,471,86,481,80,498,77,516,80,527,89,521,89,514,85,498,83,483,85,475,89,473,95,477,104"/>
-<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="472,252,468,245,471,235,481,229,498,227,516,229,527,238,521,238,514,234,498,232,483,234,475,238,473,244,477,254"/>
-<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="472,178,468,170,471,160,481,154,498,152,516,155,527,163,521,163,514,160,498,157,483,159,475,164,473,170,477,179"/>
-<area shape="poly" id="edge20_Node000011_Node000004" title=" " alt="" coords="397,309,439,323,434,323,398,314"/>
-<area shape="poly" id="edge23_Node000011_Node000007" title=" " alt="" coords="357,282,400,196,412,159,418,128,427,99,448,66,452,66,456,63,452,70,432,101,423,130,417,161,405,198,361,285"/>
-<area shape="poly" id="edge26_Node000011_Node000009" title=" " alt="" coords="402,284,454,275,449,277,404,289"/>
-<area shape="poly" id="edge19_Node000011_Node000011" title=" " alt="" coords="324,283,320,275,323,266,333,260,350,257,368,260,379,269,374,269,366,265,350,263,335,265,327,269,325,275,329,284"/>
-<area shape="poly" id="edge21_Node000011_Node000012" title=" " alt="" coords="383,308,404,321,437,350,476,392,471,391,433,354,401,325,383,314"/>
-<area shape="poly" id="edge24_Node000011_Node000013" title=" " alt="" coords="388,309,404,321,424,351,432,379,438,408,453,440,473,467,468,465,448,443,433,409,427,380,419,353,400,324,387,314"/>
-<area shape="poly" id="edge22_Node000012_Node000012" title=" " alt="" coords="472,401,468,394,471,384,481,378,498,376,516,379,527,388,522,387,514,384,498,381,483,383,475,388,473,394,477,403"/>
-<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="472,476,468,469,471,459,481,453,498,451,516,453,527,463,522,461,514,458,498,456,483,458,475,462,473,468,477,478"/>
+<area shape="rect" id="Node000001" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="5,379,104,405"/>
+<area shape="rect" id="Node000002" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="152,379,250,405"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,390,138,390,134,394,105,394"/>
+<area shape="rect" id="Node000007" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="486,328,550,355"/>
+<area shape="poly" id="edge37_Node000001_Node000007" title=" " alt="" coords="74,376,109,356,151,340,239,326,327,323,407,326,473,334,468,335,407,331,327,328,239,331,152,345,111,361,78,380"/>
+<area shape="rect" id="Node000009" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="486,253,550,280"/>
+<area shape="poly" id="edge39_Node000001_Node000009" title=" " alt="" coords="66,377,102,341,156,294,222,248,259,229,297,215,332,206,360,204,388,207,423,215,456,227,487,244,482,245,454,232,422,220,387,212,360,209,333,211,299,220,261,234,225,253,159,298,106,345,70,380"/>
+<area shape="rect" id="Node000014" href="$affichage_8cpp.html#a9d7e8af417b6d543da691e9c0e2f6f9f" title="Permet d&#39;effacer l&#39;écran." alt="" coords="473,477,563,504"/>
+<area shape="poly" id="edge36_Node000001_Node000014" title=" " alt="" coords="80,403,175,449,235,472,299,489,333,494,360,494,422,489,460,491,455,492,422,495,360,499,332,499,297,495,234,477,173,454,80,409"/>
+<area shape="rect" id="Node000015" href="$constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653" title=" " alt="" coords="486,553,550,580"/>
+<area shape="poly" id="edge38_Node000001_Node000015" title=" " alt="" coords="67,403,103,443,127,464,153,482,194,501,237,517,324,541,406,555,473,564,468,564,405,560,323,546,235,522,192,506,150,486,123,468,99,447,66,409"/>
+<area shape="poly" id="edge35_Node000002_Node000002" title=" " alt="" coords="175,378,171,370,174,360,184,354,201,352,219,355,229,363,224,364,217,360,201,357,186,359,178,364,176,370,180,378"/>
+<area shape="rect" id="Node000003" href="$affichage_8cpp.html#a59d443afcf8994b808d19ab65df539b4" title="afficherBanner" alt="" coords="308,453,412,480"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,403,319,446,314,447,231,409"/>
+<area shape="rect" id="Node000006" href="$affichage_8cpp.html#afadeba2ee1f6be6c78ea761407b81990" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="314,253,407,280"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="218,376,332,288,328,292,221,380"/>
+<area shape="rect" id="Node000011" href="$affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="298,128,422,155"/>
+<area shape="poly" id="edge18_Node000002_Node000011" title=" " alt="" coords="206,377,242,307,296,216,335,168,339,164,300,219,247,309,211,380"/>
+<area shape="rect" id="Node000013" href="$affichage_8cpp.html#a57577c6761f88a9329f66cba243791b7" title="Affiche les regles du jeu depuis le menu principal." alt="" coords="308,379,412,405"/>
+<area shape="poly" id="edge26_Node000002_Node000013" title=" " alt="" coords="250,389,295,391,290,393,251,395"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="333,452,328,445,331,435,342,429,360,427,379,429,391,438,385,438,377,434,360,432,344,434,335,439,333,444,338,454"/>
+<area shape="rect" id="Node000004" href="$constantes_8h.html#af31cef63082cb0bb895149d133dffce0" title="Chemin d&#39;un fichier texte (banniere, regles, lore)." alt="" coords="470,403,566,429"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="403,450,457,435,462,434,405,455"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="492,401,487,394,490,384,501,378,518,376,536,379,547,388,542,387,534,384,518,381,503,383,495,388,493,393,497,403"/>
+<area shape="rect" id="Node000005" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="614,403,722,429"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="566,413,601,416,596,416,567,419"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="642,401,637,394,640,384,651,378,668,376,686,379,697,388,692,387,684,384,668,381,653,383,644,388,642,393,646,403"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="332,253,328,245,331,235,342,229,360,227,379,229,391,238,385,238,377,234,360,232,344,234,335,239,333,244,338,253"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="390,278,477,320,472,322,390,283"/>
+<area shape="rect" id="Node000008" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="492,179,544,205"/>
+<area shape="poly" id="edge12_Node000006_Node000008" title=" " alt="" coords="389,251,480,209,476,212,392,255"/>
+<area shape="poly" id="edge14_Node000006_Node000009" title=" " alt="" coords="407,264,473,266,468,268,408,269"/>
+<area shape="rect" id="Node000010" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="485,104,551,131"/>
+<area shape="poly" id="edge16_Node000006_Node000010" title=" " alt="" coords="369,251,409,200,437,169,469,141,477,137,473,141,472,145,441,173,413,203,373,255"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="492,327,487,319,490,310,501,304,518,301,536,304,547,313,542,313,534,309,518,307,503,309,495,313,493,319,497,328"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="492,178,487,170,490,160,501,154,518,152,536,155,547,163,542,164,534,160,518,157,503,159,495,164,493,169,497,179"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="492,252,487,245,490,235,501,229,518,227,536,229,547,238,542,238,534,234,518,232,503,234,495,238,493,244,497,254"/>
+<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="492,103,487,95,490,86,501,80,518,77,536,80,547,89,542,89,534,85,518,83,503,85,495,89,493,95,497,104"/>
+<area shape="poly" id="edge20_Node000011_Node000007" title=" " alt="" coords="374,152,425,216,448,254,472,290,495,318,490,317,468,294,444,256,420,219,373,158"/>
+<area shape="poly" id="edge21_Node000011_Node000008" title=" " alt="" coords="404,153,480,178,475,180,405,158"/>
+<area shape="poly" id="edge22_Node000011_Node000009" title=" " alt="" coords="392,153,424,171,496,242,491,242,421,175,392,158"/>
+<area shape="poly" id="edge23_Node000011_Node000010" title=" " alt="" coords="422,129,472,123,467,126,424,134"/>
+<area shape="poly" id="edge19_Node000011_Node000011" title=" " alt="" coords="332,127,328,119,331,110,342,104,360,101,379,104,391,112,385,113,377,109,360,107,344,109,335,113,333,119,338,128"/>
+<area shape="rect" id="Node000012" href="$constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9" title=" " alt="" coords="492,29,544,56"/>
+<area shape="poly" id="edge24_Node000011_Node000012" title=" " alt="" coords="379,125,469,66,481,61,477,65,472,70,383,130"/>
+<area shape="poly" id="edge25_Node000012_Node000012" title=" " alt="" coords="492,29,487,21,490,11,501,5,518,3,536,5,547,14,542,14,534,10,518,8,503,10,495,14,493,20,497,29"/>
+<area shape="poly" id="edge28_Node000013_Node000004" title=" " alt="" coords="413,397,458,406,452,407,413,403"/>
+<area shape="poly" id="edge31_Node000013_Node000007" title=" " alt="" coords="403,376,474,355,469,357,405,381"/>
+<area shape="poly" id="edge34_Node000013_Node000009" title=" " alt="" coords="373,376,414,336,469,290,474,290,478,287,472,294,417,340,376,380"/>
+<area shape="poly" id="edge27_Node000013_Node000013" title=" " alt="" coords="333,378,328,370,331,360,342,354,360,352,379,355,391,363,385,363,377,360,360,357,344,359,335,364,333,369,338,379"/>
+<area shape="poly" id="edge29_Node000013_Node000014" title=" " alt="" coords="399,403,424,415,460,440,493,467,488,467,457,444,421,420,399,408"/>
+<area shape="poly" id="edge32_Node000013_Node000015" title=" " alt="" coords="406,403,424,415,443,440,452,463,459,487,473,515,494,543,489,541,468,517,454,489,447,465,439,442,421,419,405,408"/>
+<area shape="poly" id="edge30_Node000014_Node000014" title=" " alt="" coords="492,476,487,469,490,459,501,453,518,451,536,453,547,463,542,462,534,458,518,456,503,458,495,462,493,468,497,478"/>
+<area shape="poly" id="edge33_Node000015_Node000015" title=" " alt="" coords="492,552,487,545,490,535,501,529,518,527,536,529,547,539,542,537,534,534,518,532,503,534,495,538,493,544,497,554"/>
 </map>

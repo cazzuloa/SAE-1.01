@@ -2,11 +2,12 @@ var jeu_8h =
 [
     [ "bougeJeton", "jeu_8h.html#ab0c8bf8955578c075c606e9e2ef063c9", null ],
     [ "chargerConfigYAML", "jeu_8h.html#ae7fa2b4d975ed43cd15c76385d423e2e", null ],
-    [ "deplaceGarde", "jeu_8h.html#a28d31109fb3ff4c0ed579e219f2356fb", null ],
+    [ "deplaceGarde", "jeu_8h.html#ad98c28d4d07de03c73c43c69b1b1c299", null ],
     [ "getch", "jeu_8h.html#af3facad10e05defa48d45b46eb9ebe7e", null ],
     [ "initMat", "jeu_8h.html#a38ecb75b470724a2c064ca26636a8915", null ],
     [ "initParams", "jeu_8h.html#a22053b45425127e45dfd6e0f917aa689", null ],
     [ "lancerPartie", "jeu_8h.html#af6b1c4244851dbcd28a299ad9acf67de", null ],
     [ "lancerPartieCampagne", "jeu_8h.html#af54ea20d3f7e65961ccad49d285650ad", null ],
-    [ "lancerPartieFichier", "jeu_8h.html#a6395a300e0a929dca8f2645fdd0905a2", null ]
+    [ "lancerPartieCoop", "jeu_8h.html#a53b4256608d572f7941029a622380790", null ],
+    [ "lancerPartieFichier", "jeu_8h.html#a1c11fde2fd4289cc5f5e6a7f5a0efb3f", null ]
 ];

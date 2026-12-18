@@ -1,5 +1,5 @@
 <map id="Graphe hiérarchique des classes" name="Graphe hiérarchique des classes">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,89,32"/>
-<area shape="rect" id="Node000001" href="$classmyVect.html" title="Classe myVect dérivant de std::vector&lt;T&gt;." alt="" coords="137,5,233,32"/>
-<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="104,16,139,18,133,19,104,21"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,85,32"/>
+<area shape="rect" id="Node000001" href="$classmyString.html" title="Classe myString dérivant de std::string." alt="" coords="133,5,206,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="100,16,135,18,129,19,101,21"/>
 </map>

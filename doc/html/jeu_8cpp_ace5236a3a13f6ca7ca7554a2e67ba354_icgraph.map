@@ -1,0 +1,6 @@
+<map id="estUnJoueur" name="estUnJoueur">
+<area shape="rect" id="Node000001" title="Vrai si les coordonnees (abs, ord) sont celles d&#39;un des joueurs." alt="" coords="155,29,250,56"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="226,14,218,10,202,8,187,10,180,14,178,20,182,30,177,28,172,21,175,11,186,5,202,3,220,5,231,15"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#ad54fcf412e29baa600ed9b445e8edba3" title="Déplace un garde d&#39;une case vers le joueur le plus proche (voir jeu.h)." alt="" coords="5,29,107,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,43,107,45,107,40,142,42"/>
+</map>

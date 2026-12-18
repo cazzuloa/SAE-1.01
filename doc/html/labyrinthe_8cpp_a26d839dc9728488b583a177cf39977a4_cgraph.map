@@ -1,0 +1,21 @@
+<map id="initJeuCoopFichier" name="initJeuCoopFichier">
+<area shape="rect" id="Node000001" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,179,135,205"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#ae8bf06cc4117de440ddd1c5b4d5747d1" title="Verifie qu&#39;une position du YAML est dans la grille et n&#39;est pas un mur." alt="" coords="235,29,312,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,177,118,123,147,92,181,66,222,50,218,54,184,70,151,96,122,126,82,180"/>
+<area shape="rect" id="Node000003" href="$constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="227,104,320,131"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="98,176,182,140,214,132,210,135,184,145,101,180"/>
+<area shape="rect" id="Node000005" href="$labyrinthe_8h.html#a012618bac33b7ff5631e537f227bca7a" title="Charge un niveau coop : contient joueur2 et pierres magiques." alt="" coords="209,179,338,205"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="134,189,195,191,191,193,136,195"/>
+<area shape="rect" id="Node000006" href="$labyrinthe_8cpp.html#aa620075e81713c56787a29cdb8777b20" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,253,364,280"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="109,203,222,246,218,249,108,209"/>
+<area shape="rect" id="Node000007" href="$labyrinthe_8cpp.html#aa81605b420309499a2c95fa89ca91813" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="186,328,360,355"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="85,203,129,244,184,290,232,320,227,320,181,294,125,248,84,208"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="240,29,235,21,239,11,252,5,273,3,296,5,310,14,305,15,295,10,273,8,253,10,242,15,240,20,245,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="240,103,235,95,239,86,252,79,273,77,296,80,310,88,305,89,295,85,273,83,253,85,242,89,240,95,245,104"/>
+<area shape="rect" id="Node000004" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="412,104,520,131"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="319,115,399,116,394,118,320,120"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="433,103,427,95,431,86,445,79,466,77,489,80,503,89,498,89,488,85,466,83,446,85,435,89,433,95,438,104"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="240,178,235,170,239,160,252,154,273,152,296,155,310,163,305,164,295,160,273,157,253,159,242,164,240,169,245,179"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="240,252,235,245,239,235,252,229,273,227,296,229,310,238,305,238,295,234,273,232,253,234,242,239,240,244,245,254"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="240,326,235,319,239,310,252,303,273,301,296,304,310,313,305,312,295,309,273,307,253,309,242,313,240,319,245,329"/>
+</map>

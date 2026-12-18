@@ -3,6 +3,7 @@ var affichage_8cpp =
     [ "afficheMatrice2D", "affichage_8cpp.html#acb2f04c108d4ef8b392131778512e06e", null ],
     [ "afficherBanner", "affichage_8cpp.html#a59d443afcf8994b808d19ab65df539b4", null ],
     [ "afficherHUD", "affichage_8cpp.html#afadeba2ee1f6be6c78ea761407b81990", null ],
+    [ "afficherHUDCoop", "affichage_8cpp.html#a868830ff76679a104700ce34c334d983", null ],
     [ "afficherLore", "affichage_8cpp.html#ae43f22944504c82069f72193265b6732", null ],
     [ "afficherMenuJouer", "affichage_8cpp.html#a5d701252befcd5f8435f19af2b61cf42", null ],
     [ "afficherRegles", "affichage_8cpp.html#a57577c6761f88a9329f66cba243791b7", null ],

@@ -1,0 +1,6 @@
+<map id="lireChaineApresDeuxPoints" name="lireChaineApresDeuxPoints">
+<area shape="rect" id="Node000001" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,29,364,56"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="307,14,296,10,273,8,252,10,241,15,238,20,243,30,239,28,233,21,237,11,251,5,273,3,298,5,312,14"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,29,135,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,43,135,45,135,40,170,42"/>
+</map>

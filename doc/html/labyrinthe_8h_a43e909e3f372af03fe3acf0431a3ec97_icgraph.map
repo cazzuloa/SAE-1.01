@@ -3,6 +3,6 @@
 <area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="258,15,250,12,232,9,215,11,206,16,204,21,209,31,204,29,199,22,202,12,214,6,232,4,251,7,263,16"/>
 <area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,5,119,32"/>
 <area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="165,35,119,29,119,24,170,33"/>
-<area shape="rect" id="Node000003" href="$jeu_8cpp.html#ab33cb01099fbb692acf783df45217340" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#a3362de0936ea84e0bb7b673b8132fd1b" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
 <area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,55,136,62,135,57,170,54"/>
 </map>

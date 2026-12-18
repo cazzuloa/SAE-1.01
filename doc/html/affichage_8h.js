@@ -4,6 +4,7 @@ var affichage_8h =
     [ "afficheMatrice2D", "affichage_8h.html#acb2f04c108d4ef8b392131778512e06e", null ],
     [ "afficherBanner", "affichage_8h.html#a59d443afcf8994b808d19ab65df539b4", null ],
     [ "afficherHUD", "affichage_8h.html#afadeba2ee1f6be6c78ea761407b81990", null ],
+    [ "afficherHUDCoop", "affichage_8h.html#a868830ff76679a104700ce34c334d983", null ],
     [ "afficherLore", "affichage_8h.html#ae9a4cc4d22060f2bff4aaf01d3811aa9", null ],
     [ "afficherMenuJouer", "affichage_8h.html#a5d701252befcd5f8435f19af2b61cf42", null ],
     [ "afficherRegles", "affichage_8h.html#a57577c6761f88a9329f66cba243791b7", null ],
