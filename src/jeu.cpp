@@ -641,10 +641,10 @@ static void appliquerPierresEtPortes(matrice2D & mat, etatCoop & etat,
     }
     etat.portesOuvertes = unePierreEstPressee;
 
-    for (unsigned i = 0; i < etat.portes.size(); ++i) {
-        const position & porte = etat.portes[i];
+    for (const position & porte : etat.portes) {
         if (unePierreEstPressee) {
-            mat[porte.ordonnee][porte.abscisse] = params.symboleVide;
+            if (!memeCase(porte, p1) && !memeCase(porte, p2))
+                mat[porte.ordonnee][porte.abscisse] = params.symboleVide;
         }
         else if (!memeCaseCoord(porte.abscisse, porte.ordonnee, p1) &&
                  !memeCaseCoord(porte.abscisse, porte.ordonnee, p2)) {
