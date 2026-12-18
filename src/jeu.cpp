@@ -71,10 +71,9 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
     return resultat;
 }
 
-// ============================================================
-// MANIFESTE DE CAMPAGNE
-// ============================================================
-
+// On met des struct et certaine fonction dans un namespace
+// Pour éviter que se soit export vers les autres .Cpp et que
+// cela fasse des problèmes de conflit
 namespace {
 
 /** @brief Un niveau du manifeste, avec son titre et son texte de lore */
@@ -350,6 +349,7 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
         char cibleCase = mat[no][na];
         if (cibleCase == params.symboleMur || cibleCase == kPorte ||
             cibleCase == kCle || cibleCase == kGarde ||
+            cibleCase == kPierre ||
             cibleCase == params.symboleDrapeau)
             continue;
 
