@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Installer Qt 6 (qmake6)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev qt6-base-dev-tools
+
+      - name: Build (mêmes flags que CTF.pro)
+        run: |
+          QMAKE="$(command -v qmake6 || command -v qmake || echo /usr/lib/qt6/bin/qmake)"
+          "$QMAKE" CTF.pro
+          make -j"$(nproc)"
+
+      - name: Test de fumée
+        run: |
+          test -x CTF
+          timeout 5 ./CTF </dev/null >/dev/null
+
+      - name: Archive
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          mkdir -p "dist/SAE-1.01-$GITHUB_REF_NAME"
+          cp CTF "dist/SAE-1.01-$GITHUB_REF_NAME/"
+          cp -r data "dist/SAE-1.01-$GITHUB_REF_NAME/"
+          rm -f "dist/SAE-1.01-$GITHUB_REF_NAME/data/yaml/scores.yaml"
+          tar -C dist -czf "SAE-1.01-$GITHUB_REF_NAME-linux-x86_64.tar.gz" \
+              "SAE-1.01-$GITHUB_REF_NAME"
+
+      - name: Release GitHub
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" \
+            "SAE-1.01-$GITHUB_REF_NAME-linux-x86_64.tar.gz" --clobber
