@@ -1,18 +1,20 @@
-nbLignes: 9
-nbColonnes: 15
+nbLignes: 11
+nbColonnes: 17
 joueur:
   ordonnee: 1
   abscisse: 1
 drapeau:
-  ordonnee: 7
-  abscisse: 13
+  ordonnee: 9
+  abscisse: 15
 grille:
-  ###############
-  #    K    D   #
-  # ##### ##### #
-  # #   #     # #
-  # # # ### # # #
-  # # #     # # #
-  # # ####### # #
-  #          M# #
-  ###############
+  #################
+  #       #       #
+  # ##### # ##### #
+  # #   # # # M # #
+  # # # # # # # # #
+  # # K   #   # # #
+  # # # # # # # # #
+  # #   # # # M # #
+  # ##### # ##### #
+  #       D       #
+  #################

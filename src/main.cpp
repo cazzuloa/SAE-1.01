@@ -1,8 +1,3 @@
-// ============================================================
-// SAE 1.01 - Point d'entrée du jeu de labyrinthe
-// Prog13 ex4 : choix du mode (aléatoire / fichier YAML)
-// ============================================================
-
 #include "affichage.h"
 #include "jeu.h"
 
