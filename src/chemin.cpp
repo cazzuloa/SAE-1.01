@@ -22,6 +22,11 @@ int distanceMinimale(const matrice2D & mat, const position & posJoueur,
 
     size_t i = 0;   // indice de la prochaine case a traiter dans "file"
 
+    // Deja sur la case visee : aucun deplacement necessaire
+    if (posJoueur.abscisse == posArrivee.abscisse &&
+        posJoueur.ordonnee == posArrivee.ordonnee)
+        return 0;
+
     // Les 4 deplacements possibles : haut, bas, gauche, droite
     const vector<int> dx = {-1, 1, 0, 0};
     const vector<int> dy = {0, 0, -1, 1};

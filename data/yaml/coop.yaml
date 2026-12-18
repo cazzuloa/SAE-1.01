@@ -1,17 +1,25 @@
-nbLignes: 5
-nbColonnes: 13
+titre: Coop - la faille de la soeur
+lore: lore_coop.txt
+loreFin: lore_coop_fin.txt
+loreDefaite: lore_defaite.txt
+nbLignes: 9
+nbColonnes: 15
 joueur:
   ordonnee: 1
   abscisse: 1
 joueur2:
-  ordonnee: 3
+  ordonnee: 7
   abscisse: 1
 drapeau:
-  ordonnee: 1
-  abscisse: 11
+  ordonnee: 4
+  abscisse: 13
 grille:
-  #############
-  #    D   D  #
-  ### #### ####
-  #  @    @ M #
-  #############
+  ###############
+  #     #    #  #
+  # @   # #  # ##
+  #  #  #    #  #
+  #     D  @ D  #
+  #  # M#    #  #
+  #     # #  # ##
+  #     #  M #  #
+  ###############

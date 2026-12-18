@@ -93,11 +93,11 @@ void lancerPartie();
 /**
  * @brief Lance une partie en mode campagne
  *
- * Joue une suite de niveaux YAML (data/yaml/niveau1.yaml,
- * data/yaml/niveau2.yaml, ...) dans
- * l'ordre. Chaque niveau utilise lancerPartieFichier(), donc l'affichage
- * (y compris les murs 3x3) est identique a celui des autres modes.
- * La campagne s'arrete des qu'un fichier de niveau n'existe plus.
+ * Joue la suite de niveaux declaree dans data/yaml/campagne.yaml. Chaque
+ * niveau utilise lancerPartieFichier(), donc l'affichage (y compris les
+ * murs 3x3) est identique a celui des autres modes. Le manifeste associe
+ * aussi chaque niveau a son texte de lore. La campagne s'arrete sur une
+ * defaite, un chargement impossible, ou a la fin de la liste.
  */
 void lancerPartieCampagne();
 
@@ -105,8 +105,10 @@ void lancerPartieCampagne();
  * @brief Lance une partie depuis un fichier de niveau YAML
  * @param nomFichier Nom du fichier (ex: "niveau1.yaml" ou
  *                   "data/yaml/niveau1.yaml")
+ * @return true si le niveau a ete gagne, false en cas de defaite ou de
+ *         chargement impossible
  */
-void lancerPartieFichier(const std::string & nomFichier);
+bool lancerPartieFichier(const std::string & nomFichier);
 
 /**
  * @brief Lance une partie en mode coop (2 joueurs, pierres magiques)

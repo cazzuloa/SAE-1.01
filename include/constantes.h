@@ -82,7 +82,6 @@ const char kCle            = 'K';
 const char kPorte          = 'D';
 const char kGarde          = 'M';
 const char kPierre         = '@';   // pierre magique du lore
-const char KTeleporteur    = '&';
 
 /**
  * @brief Nombre de vies : 3 en solo, pool partage de 5 en coop
@@ -116,12 +115,6 @@ const unsigned kCadenceGarde = 2;
  * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
  */
 const unsigned kTailleMur = 3;
-
-/**
- * @brief Valeur speciale retournee par distanceMinimale() quand aucune route
- *        ne mene au drapeau (grille mal forme / drapeau isole).
- */
-const unsigned kPasDeChemin = 4000000000u;
 
 /**
  * @brief Diviseur utilise pour calculer le nombre de passages en plus

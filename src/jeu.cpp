@@ -71,6 +71,110 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
     return resultat;
 }
 
+// ============================================================
+// MANIFESTE DE CAMPAGNE
+// ============================================================
+
+namespace {
+
+/** @brief Un niveau du manifeste, avec son titre et son texte de lore */
+struct niveauCampagne {
+    std::string fichier;
+    std::string titre;
+    std::string lore;
+};
+
+/** @brief Contenu du manifeste data/yaml/campagne.yaml */
+struct campagne {
+    std::string titre;
+    std::string loreFin;
+    std::string loreDefaite;
+    std::vector<niveauCampagne> niveaux;
+};
+
+/** @brief Nettoie une valeur YAML (espaces et guillemets eventuels) */
+std::string nettoyerValeur(std::string valeur) {
+    size_t debut = valeur.find_first_not_of(" \t");
+    if (debut == std::string::npos) return "";
+    size_t fin = valeur.find_last_not_of(" \t");
+    valeur = valeur.substr(debut, fin - debut + 1);
+
+    if (valeur.size() >= 2 &&
+        ((valeur.front() == '"'  && valeur.back() == '"') ||
+         (valeur.front() == '\'' && valeur.back() == '\'')))
+        valeur = valeur.substr(1, valeur.size() - 2);
+
+    return valeur;
+}
+
+/**
+ * @brief Charge le manifeste de campagne
+ *
+ * Si campagne.yaml est absent, on retombe sur l'ancien fonctionnement
+ * (niveau1.yaml, niveau2.yaml, ... avec lore_prologue / lore_entreN).
+ */
+campagne chargerCampagne() {
+    campagne resultat;
+    std::ifstream flux(cheminYaml("campagne.yaml"));
+
+    if (!flux.is_open()) {
+        for (unsigned n = 1; ; ++n) {
+            const std::string fichier = "niveau" + std::to_string(n) + ".yaml";
+            std::ifstream test(cheminYaml(fichier));
+            if (!test.is_open()) break;
+
+            niveauCampagne niv;
+            niv.fichier = fichier;
+            niv.titre   = "Niveau " + std::to_string(n);
+            niv.lore    = (n == 1) ? "lore_prologue.txt"
+                                   : "lore_entre" + std::to_string(n) + ".txt";
+            resultat.niveaux.push_back(niv);
+        }
+        resultat.loreFin     = "lore_fin.txt";
+        resultat.loreDefaite = "lore_defaite.txt";
+        return resultat;
+    }
+
+    niveauCampagne * courant = nullptr;
+    std::string ligne;
+    while (std::getline(flux, ligne)) {
+        if (ligne.find("- fichier:") != std::string::npos) {
+            niveauCampagne niv;
+            size_t pos = ligne.find(':');
+            if (pos != std::string::npos)
+                niv.fichier = nettoyerValeur(ligne.substr(pos + 1));
+            resultat.niveaux.push_back(niv);
+            courant = &resultat.niveaux.back();
+            continue;
+        }
+
+        size_t pos = ligne.find(':');
+        if (pos == std::string::npos) continue;
+
+        const std::string cle = nettoyerValeur(ligne.substr(0, pos));
+        const std::string valeur = nettoyerValeur(ligne.substr(pos + 1));
+
+        if (cle == "niveaux") continue;
+
+        if (courant == nullptr) {
+            if (cle == "titre")       resultat.titre = valeur;
+            else if (cle == "loreFin")     resultat.loreFin = valeur;
+            else if (cle == "loreDefaite") resultat.loreDefaite = valeur;
+        }
+        else {
+            if (cle == "fichier") courant->fichier = valeur;
+            else if (cle == "titre") courant->titre = valeur;
+            else if (cle == "lore")  courant->lore = valeur;
+        }
+    }
+
+    if (resultat.loreFin.empty())     resultat.loreFin = "lore_fin.txt";
+    if (resultat.loreDefaite.empty()) resultat.loreDefaite = "lore_defaite.txt";
+    return resultat;
+}
+
+} // namespace
+
 /**
  * @brief Initialise les paramètres de jeu depuis un fichier YAML (voir jeu.h)
  */
@@ -320,8 +424,9 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
 
 /**
  * @brief Boucle de jeu commune aux deux modes (aléatoire / fichier)
+ * @return true si le niveau est gagne, false si le joueur n'a plus de vies
  */
-static void boucleJeu(matrice2D & mat, position & posJoueur,
+static bool boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
                       const string & nomNiveau) {
     int nbCoup = 0;
@@ -342,9 +447,9 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
                 gardes.push_back(p);
             }
 
-    // Nombre de deplacements minimaux, avec BFS
-    const unsigned coupsOptimaux = distanceMinimale(mat, posJoueur,
-                                                    posDrapeau, params);
+    // Nombre de deplacements minimaux, avec BFS (-1 si aucune route)
+    const int coupsOptimaux = distanceMinimale(mat, posJoueur,
+                                               posDrapeau, params);
 
     clearScreen();
 
@@ -377,7 +482,7 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
             if (nbVies == 0) {
                 afficheMatrice2D(mat, params);
                 cout << "Capture par un garde ! Vous n'avez plus de vies." << endl;
-                return;
+                return false;
             }
         }
         clearScreen();
@@ -387,12 +492,13 @@ static void boucleJeu(matrice2D & mat, position & posJoueur,
     cout << "Bravo ! Niveau " << nomNiveau
          << " termine en " << nbCoup << " deplacements." << endl;
 
-    if (coupsOptimaux == kPasDeChemin)
+    if (coupsOptimaux < 0)
         cout << "Aucun chemin optimal trouvable pour ce niveau." << endl;
     else
         cout << "Nombre de coups optimal : " << coupsOptimaux << endl;
 
     finDePartie(nbCoup, nomNiveau);
+    return true;
 }
 
 /**
@@ -419,7 +525,7 @@ void lancerPartie() {
 /**
  * @brief Lance une partie depuis un fichier de niveau YAML
  */
-void lancerPartieFichier(const string & nomFichier) {
+bool lancerPartieFichier(const string & nomFichier) {
     parametres params;
     initParams(params, "config.yaml");
 
@@ -428,56 +534,39 @@ void lancerPartieFichier(const string & nomFichier) {
 
     if (!initJeuFichier(nomFichier, mat, posJoueur, posDrapeau, params)) {
         cout << "Impossible de charger le niveau. Retour au menu." << endl;
-        return;
+        return false;
     }
 
-    boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier);
+    return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier);
 }
 
 /**
  * @brief Lance une partie en mode campagne
  *
- * La campagne, c'est simplement une suite de niveaux YAML : niveau1.yaml,
- * niveau2.yaml, niveau3.yaml, etc. On les joue dans l'ordre.
+ * L'ordre des niveaux, leur titre et leur texte de lore sont lus dans
+ * data/yaml/campagne.yaml. Chaque niveau passe par lancerPartieFichier(),
+ * donc l'affichage est identique a celui des autres modes.
  *
- * Pour chaque niveau, on utilise la fonction deja ecrite "lancerPartieFichier".
- * Comme ca, on ne re-ecrit pas deux fois le meme code.
- *
- * Des qu'un fichier n'existe plus, on s'arrete : la campagne est finie.
- * Les murs 3x3 s'affichent automatiquement car l'affichage est commun a tous
- * les modes de jeu.
+ * La campagne s'arrete si un niveau est perdu ou ne peut pas etre charge.
+ * Le texte de fin n'est affiche que si tous les niveaux sont gagnes.
  */
 void lancerPartieCampagne() {
-    // Numero du niveau qu'on est en train de jouer
-    unsigned numeroNiveau = 1;
+    const campagne laCampagne = chargerCampagne();
 
-    afficherLore("lore_prologue.txt");
+    for (const niveauCampagne & niv : laCampagne.niveaux) {
+        if (!niv.lore.empty()) afficherLore(niv.lore);
 
-    while (true) {
-        // On fabrique le nom du fichier : "niveau1.yaml", "niveau2.yaml"...
-        string nomFichier = "niveau" + to_string(numeroNiveau) + ".yaml";
+        const string titre = niv.titre.empty() ? niv.fichier : niv.titre;
+        cout << "===== " << titre << " =====" << endl;
 
-        // On verifie que le fichier existe avant de lancer la partie
-        ifstream fichier(cheminYaml(nomFichier));
-        if (!fichier.is_open()) {
-            // Pas de fichier : il n'y a plus de niveau, la campagne est terminee
-            break;
+        if (!lancerPartieFichier(niv.fichier)) {
+            afficherLore(laCampagne.loreDefaite);
+            cout << "La légende s'arrête ici." << endl;
+            return;
         }
-        fichier.close();
-
-        if (numeroNiveau > 1)
-            afficherLore("lore_entre" + to_string(numeroNiveau) + ".txt");
-
-        cout << "===== Niveau " << numeroNiveau << " =====" << endl;
-
-        // On joue le niveau avec la fonction qui sait deja lire un YAML
-        lancerPartieFichier(nomFichier);
-
-        // On passe au niveau suivant
-        ++numeroNiveau;
     }
 
-    afficherLore("lore_fin.txt");
+    afficherLore(laCampagne.loreFin);
     cout << "Campagne terminee ! Bravo !" << endl;
 }
 
@@ -522,17 +611,16 @@ static bool caseVisee(const position & pos, char touche,
     return true;
 }
 
-/** @brief Vrai si un garde est a cote d'un joueur (contact) */
+/** @brief Vrai si un garde est sur une case voisine (4 directions) */
 static bool gardeToucheJoueur(const vector<position> & gardes,
                               const position & joueur) {
     for (unsigned i = 0; i < gardes.size(); ++i) {
-        int ecart = (int)gardes[i].abscisse - (int)joueur.abscisse;
-        if (ecart < 0) ecart = -ecart;
-        if (ecart != 0) continue;
+        int ecartAbs = (int)gardes[i].abscisse - (int)joueur.abscisse;
+        int ecartOrd = (int)gardes[i].ordonnee - (int)joueur.ordonnee;
+        if (ecartAbs < 0) ecartAbs = -ecartAbs;
+        if (ecartOrd < 0) ecartOrd = -ecartOrd;
 
-        ecart = (int)gardes[i].ordonnee - (int)joueur.ordonnee;
-        if (ecart < 0) ecart = -ecart;
-        if (ecart == 1) return true;
+        if (ecartAbs + ecartOrd == 1) return true;
     }
     return false;
 }
@@ -575,11 +663,12 @@ static void appliquerPierresEtPortes(matrice2D & mat, etatCoop & etat,
 
 /**
  * @brief Boucle de jeu du mode coop
+ * @return true si l'agent a atteint le drapeau, false si l'equipe a perdu
  */
-static void boucleJeuCoop(matrice2D & mat, position & posJ1,
+static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
                           position & posJ2, const position & posDrapeau,
                           const parametres & params, etatCoop & etat,
-                          const string & nomNiveau) {
+                          unsigned & nbCoupsTotal) {
     int nbCoup = 0;
     unsigned tours = 0;
     bool aLaCle = false;
@@ -618,7 +707,7 @@ static void boucleJeuCoop(matrice2D & mat, position & posJ1,
 
         afficheMatrice2D(mat, affichage);
         afficherHUDCoop((unsigned)nbCoup, etat.vies,
-                        etat.portesOuvertes, aLaCle);
+                        etat.portesOuvertes);
 
         char c = getch();
         int nbCoupAvant = nbCoup;
@@ -674,7 +763,7 @@ static void boucleJeuCoop(matrice2D & mat, position & posJ1,
             if (etat.vies == 0) {
                 afficheMatrice2D(mat, affichage);
                 cout << "Capture ! L'equipe n'a plus de vies." << endl;
-                return;
+                return false;
             }
         }
 
@@ -690,15 +779,14 @@ static void boucleJeuCoop(matrice2D & mat, position & posJ1,
          << nbCoup << " deplacements." << endl;
     cout << "Le soutien a maintenu les pierres magiques : mission accomplie." << endl;
 
-    finDePartie((unsigned)nbCoup, nomNiveau);
+    nbCoupsTotal = static_cast<unsigned>(nbCoup);
+    return true;
 }
 
 /**
  * @brief Lance le mode coop (voir jeu.h)
  */
 void lancerPartieCoop() {
-    afficherLore("lore_coop.txt");
-
     parametres params;
     initParams(params, "config.yaml");
 
@@ -712,6 +800,16 @@ void lancerPartieCoop() {
         return;
     }
 
-    boucleJeuCoop(mat, posJ1, posJ2, posDrapeau, params, etat,
-                  "Coop - coop.yaml");
+    afficherLore(etat.lore);
+
+    unsigned nbCoups = 0;
+    const bool victoire = boucleJeuCoop(mat, posJ1, posJ2, posDrapeau,
+                                        params, etat, nbCoups);
+    if (victoire) {
+        afficherLore(etat.loreFin);   // Aliénor revient chercher sa soeur
+        finDePartie(nbCoups, etat.titre);
+    }
+    else {
+        afficherLore(etat.loreDefaite);
+    }
 }

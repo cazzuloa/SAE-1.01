@@ -66,6 +66,12 @@ struct etatCoop {
     std::vector<position> pierres;          // toutes les cases '@'
     std::vector<position> portes;           // toutes les cases 'D'
     bool portesOuvertes = false;            // etat courant, pour le HUD
+
+    // Textes et titre lus dans coop.yaml (valeurs par defaut incluses)
+    std::string titre       = "Coop";
+    std::string lore        = "lore_coop.txt";
+    std::string loreFin     = "lore_coop_fin.txt";
+    std::string loreDefaite = "lore_defaite.txt";
 };
 
 /**

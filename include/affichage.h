@@ -71,10 +71,9 @@ void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle);
  * @param nbCoups Nombre total de deplacements des deux joueurs
  * @param nbVies Vies restantes du pool partage
  * @param portesOuvertes Etat courant des portes
- * @param aLaCle Vrai si l'equipe possede la cle
  */
 void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
-                     bool portesOuvertes, bool aLaCle);
+                     bool portesOuvertes);
 
 /**
  * @brief Affiche les regles du jeu depuis le menu principal

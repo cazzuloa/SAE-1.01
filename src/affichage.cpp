@@ -190,7 +190,7 @@ void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle) {
  * @brief Affiche le HUD du mode coop : coups, vies partagees et portes
  */
 void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
-                     bool portesOuvertes, bool aLaCle) {
+                     bool portesOuvertes) {
     cout << "Coups : " << nbCoups << " | Vies equipe : ";
     for (unsigned i = 0; i < kViesCoop; ++i) {
         if (i < nbVies) {
@@ -208,7 +208,7 @@ void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
     else                couleur(kRouge);
     cout << (portesOuvertes ? "OUVERTES" : "FERMEES");
     couleur(kReset);
-    cout << " | Cle : " << (aLaCle ? "oui" : "non") << endl;
+    cout << endl;
 }
 
 /**

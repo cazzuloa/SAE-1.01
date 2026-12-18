@@ -1,0 +1,19 @@
+titre: La légende d'Aliénor
+loreDefaite: lore_defaite.txt
+loreFin: lore_fin.txt
+niveaux:
+  - fichier: niveau1.yaml
+    titre: "Niveau 1 - Le seuil"
+    lore: lore_prologue.txt
+  - fichier: niveau2.yaml
+    titre: "Niveau 2 - L'inscription"
+    lore: lore_entre2.txt
+  - fichier: niveau3.yaml
+    titre: "Niveau 3 - Les silhouettes"
+    lore: lore_entre3.txt
+  - fichier: niveau4.yaml
+    titre: "Niveau 4 - Les morts"
+    lore: lore_entre4.txt
+  - fichier: niveau5.yaml
+    titre: "Niveau 5 - Le coeur du donjon"
+    lore: lore_entre5.txt

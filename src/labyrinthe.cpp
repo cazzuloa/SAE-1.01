@@ -40,6 +40,28 @@ static int lireEntierApresDeuxPoints(const string & ligne, bool & ok) {
 }
 
 /**
+ * @brief Extrait la chaine situee apres le ':' d'une ligne YAML.
+ * @param ligne Ligne a analyser (ex: "  titre: La faille")
+ * @return La valeur nettoyee (espaces et guillemets enleves)
+ */
+static string lireChaineApresDeuxPoints(const string & ligne) {
+    size_t pos = ligne.find(':');
+    if (pos == string::npos) return "";
+
+    size_t debut = ligne.find_first_not_of(" \t", pos + 1);
+    if (debut == string::npos) return "";
+    size_t fin = ligne.find_last_not_of(" \t");
+
+    string valeur = ligne.substr(debut, fin - debut + 1);
+    if (valeur.size() >= 2 &&
+        ((valeur.front() == '"'  && valeur.back() == '"') ||
+         (valeur.front() == '\'' && valeur.back() == '\'')))
+        valeur = valeur.substr(1, valeur.size() - 2);
+
+    return valeur;
+}
+
+/**
  * @brief Charge un niveau depuis un fichier YAML (voir labyrinthe.h).
  */
 bool initJeuFichier (const string & nomFichier,
@@ -398,6 +420,18 @@ bool initJeuCoopFichier(const string & nomFichier,
             }
             else if (cle == "nbColonnes") {
                 nbColonnes = lireEntierApresDeuxPoints(ligneCourante, okColonnes);
+            }
+            else if (cle == "titre") {
+                etat.titre = lireChaineApresDeuxPoints(ligneCourante);
+            }
+            else if (cle == "lore") {
+                etat.lore = lireChaineApresDeuxPoints(ligneCourante);
+            }
+            else if (cle == "loreFin") {
+                etat.loreFin = lireChaineApresDeuxPoints(ligneCourante);
+            }
+            else if (cle == "loreDefaite") {
+                etat.loreDefaite = lireChaineApresDeuxPoints(ligneCourante);
             }
             else if (cle == "joueur") {
                 section = "joueur";
