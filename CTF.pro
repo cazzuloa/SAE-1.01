@@ -20,8 +20,6 @@ HEADERS += \
     include/jeu.h \
     include/labyrinthe.h \
     include/scores.h \
-    include/mystring.h \
-    include/myvect.h \
     include/type.h
 
 QMAKE_CXXFLAGS += -Wall -Wextra -pedantic
