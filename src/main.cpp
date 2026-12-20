@@ -2,7 +2,6 @@
 #include "jeu.h"
 
 #include <iostream>
-#include <limits>
 #include <string>
 
 using namespace std;
@@ -32,7 +31,7 @@ void ppal() {
         // Source - https://stackoverflow.com/a/48594189
         // Posted by Snohdo
         // Retrieved 2026-12-16, License - CC BY-SA 3.0
-        // Y avait une erreur de bouble infini quand on faisait ctrl + D
+        // Y avait une erreur de boucle infini quand on faisait ctrl + D
         // Ceci est fix
         if (cin.eof()) break;
 
