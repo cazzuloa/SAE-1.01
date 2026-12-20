@@ -147,9 +147,7 @@ void afficherTexteCouleur(const unsigned & coul, const string & str) {
 void afficherTop10 (const vector<score> & listeScores) {
     clearScreen();
     cout << endl;
-    couleur(kJaune);
-    cout << "===== TOP 10 =====" << endl;
-    couleur(kReset);
+    afficherTexteCouleur(kJaune, "===== TOP 10 =====");
 
     if (listeScores.empty()) {
         cout << "Aucun score enregistre." << endl;
@@ -226,9 +224,7 @@ void afficherRegles() {
     }
 
     cout << endl;
-    couleur(kJaune);
-    cout << "===== REGLES DU JEU =====" << endl;
-    couleur(kReset);
+    afficherTexteCouleur(kJaune, "===== REGLES DU JEU =====");
 
     string ligne;
     while (getline(fichier, ligne)) {

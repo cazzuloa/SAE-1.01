@@ -34,22 +34,6 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params);
 void afficherTexteCouleur(const unsigned & coul, const std::string & str);
 
 /**
- * @brief Affiche toutes les paires cle : valeur d'une map (fonction générique)
- *
- * Les clés apparaissent dans l'ordre alphabétique car std::map maintient
- * ses éléments triés selon la clé.
- *
- * @param maMap La map à afficher (non modifiée)
- */
-template <typename T, typename U>
-void afficheMap (const std::map<T, U> & maMap)
-{
-    for (const std::pair<const T, U> & paire : maMap) {
-        std::cout << paire.first << " : " << paire.second << std::endl;
-    }
-}
-
-/**
  * @brief Affiche le classement des meilleurs scores (Top 10)
  *
  * Le premier est affiché en jaune/or, les suivants en blanc.

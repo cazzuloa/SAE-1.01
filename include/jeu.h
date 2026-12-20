@@ -9,6 +9,7 @@
 /**
  * @brief getch
  * @return la touche frappée (lecture brute, sans echo)
+ * @author Alain Casali
  */
 char getch();
 
@@ -37,20 +38,6 @@ std::map<std::string, char> chargerConfigYAML (
  * @param nomFichierConfig Nom du fichier de configuration
  */
 void initParams (parametres & params, const std::string & nomFichierConfig);
-
-/**
- * @brief initMat
- * @param mat Grille à initialiser
- * @param nbligne Nombre de lignes
- * @param nbColumn Nombre de colonnes
- * @param positionJoueur Position du joueur (sortie)
- * @param posDrapeau Position du drapeau (sortie)
- * @param params Paramètres de jeu (symboles personnalisés)
- * @note Prog10, ex2 / Prog13, ex3
- */
-void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
-             position & positionJoueur, position & posDrapeau,
-             const parametres & params);
 
 /**
  * @brief bougeJeton

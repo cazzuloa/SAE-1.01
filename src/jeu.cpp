@@ -85,7 +85,6 @@ struct niveauCampagne {
 
 /** @brief Contenu du manifeste data/yaml/campagne.yaml */
 struct campagne {
-    std::string titre;
     std::string loreFin;
     std::string loreDefaite;
     std::vector<niveauCampagne> niveaux;
@@ -156,8 +155,7 @@ campagne chargerCampagne() {
         if (cle == "niveaux") continue;
 
         if (courant == nullptr) {
-            if (cle == "titre")       resultat.titre = valeur;
-            else if (cle == "loreFin")     resultat.loreFin = valeur;
+            if (cle == "loreFin")          resultat.loreFin = valeur;
             else if (cle == "loreDefaite") resultat.loreDefaite = valeur;
         }
         else {
@@ -216,27 +214,6 @@ void initParams(parametres & params, const string & nomFichierConfig) {
 
     it = config.find("symboleDrapeau");
     if (it != config.end()) params.symboleDrapeau = it->second;
-}
-
-/**
- * @brief Initialise la grille de jeu (voir jeu.h)
- * @note Prog10, ex2 / Prog13, ex3
- */
-void initMat(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
-             position & positionJoueur, position & posDrapeau,
-             const parametres & params) {
-    mat.clear();
-    for (unsigned i = 0; i < nbligne; ++i) {
-        ligne l;
-        for (unsigned j = 0; j < nbColumn; ++j) l.push_back(params.symboleVide);
-        mat.push_back(l);
-    }
-    positionJoueur.abscisse = nbColumn - 1;
-    positionJoueur.ordonnee = 0;
-    posDrapeau.abscisse = 0;
-    posDrapeau.ordonnee = nbligne - 1;
-    mat[positionJoueur.ordonnee][positionJoueur.abscisse] = params.symboleJoueur;
-    mat[posDrapeau.ordonnee][posDrapeau.abscisse] = params.symboleDrapeau;
 }
 
 /**
