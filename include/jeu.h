@@ -9,6 +9,7 @@
 /**
  * @brief getch
  * @return la touche frappée (lecture brute, sans echo)
+ * @author Alain Casali
  */
 char getch();
 

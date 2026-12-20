@@ -18,9 +18,6 @@
  *     ordonnee: 5
  *     abscisse: 9
  *   grille:
- *     ###########
- *     #   #     #
- *     ...
  *
  * @param nomFichier Nom du fichier YAML à lire
  * @param mat Grille remplie (sortie)
@@ -55,6 +52,7 @@ bool estValide(int ord, int abs, unsigned nbLignes, unsigned nbColonnes);
  * @param posJoueur
  * @param posDrapeau
  * @param params Paramètres de jeu (symboles personnalisés)
+ * @author Gemini (Fournie dans le Sujet)
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
