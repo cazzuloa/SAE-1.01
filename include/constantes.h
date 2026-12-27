@@ -43,6 +43,22 @@ inline std::string cheminYaml(const std::string & nom) {
 }
 
 /**
+ * @brief Lit un entier positif dans une chaine, sans exception
+ * @param texte Chaine a lire
+ * @param defaut Valeur renvoyee si la chaine est vide ou contient autre chose que des chiffres
+ * @return L'entier lu ou defaut
+ */
+inline unsigned lireEntier(const std::string & texte, unsigned defaut) {
+    if (texte.empty()) return defaut;
+    unsigned valeur = 0;
+    for (char c : texte) {
+        if (c < '0' || c > '9') return defaut;
+        valeur = valeur * 10 + static_cast<unsigned>(c - '0');
+    }
+    return valeur;
+}
+
+/**
  * @brief Codes de couleurs VT100 utilises pour l'affichage dans le terminal
  */
 const unsigned kReset   (0);
@@ -115,6 +131,11 @@ const unsigned kCadenceGarde = 2;
  * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
  */
 const unsigned kTailleMur = 3;
+
+/**
+ * @brief Dimension minimale impaire d'un labyrinthe gen
+ */
+const unsigned kDimensionMinimale = 5;
 
 /**
  * @brief Largeur interne du cadre des menus (en caracteres, entre les '||')

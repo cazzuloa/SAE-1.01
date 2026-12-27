@@ -29,14 +29,14 @@ static int lireEntierApresDeuxPoints(const string & ligne, bool & ok) {
     while (fin < ligne.size() && ligne[fin] >= '0' && ligne[fin] <= '9') ++fin;
     if (fin == i) return 0;
 
-    try {
-        int valeur = stoi(ligne.substr(i, fin - i));
-        ok = true;
-        return valeur;
+    // Tous les caracteres entre i et fin sont des chiffres : on calcule
+    // l'entier a la main, sans exception
+    int valeur = 0;
+    for (size_t k = i; k < fin; ++k) {
+        valeur = valeur * 10 + (ligne[k] - '0');
     }
-    catch (...) {
-        return 0;
-    }
+    ok = true;
+    return valeur;
 }
 
 /**
@@ -180,6 +180,12 @@ bool initJeuFichier (const string & nomFichier,
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
                         const parametres & params) {
+    // Pour ajouster automatique : au moins 5x5 et toujours impair
+    if (nbligne < kDimensionMinimale) nbligne  = kDimensionMinimale;
+    if (nbColumn < kDimensionMinimale) nbColumn = kDimensionMinimale;
+    if (nbligne  % 2 == 0) ++nbligne;
+    if (nbColumn % 2 == 0) ++nbColumn;
+
     // On met des murs partout
     mat.assign(nbligne, ligne(nbColumn, params.symboleMur));
 
