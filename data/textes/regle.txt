@@ -52,10 +52,14 @@
   MENU PRINCIPAL
     Jouer / Afficher les règles / Afficher le Top 10 / Quitter.
 
+  NAVIGATION DES MENUS
+    z / s : déplacer la sélection, Entrée : valider,
+    1 à 4 / 1 à 5 : accès direct, Échap : revenir / quitter.
+
   SOUS-MENU "Jouer"
     1. Campagne : les niveaux de data/yaml, dans l'ordre du manifeste
        data/yaml/campagne.yaml, avec leurs textes de lore.
-    2. Mode Aléatoire : un labyrinthe généré (15 x 61 cases).
+    2. Mode Aléatoire : un labyrinthe généré (15 x 61 cases max, dimensions au choix).
     3. Charger un fichier : tapez "niveau1.yaml" ou un chemin complet.
     4. Coop 2 joueurs (pierres magiques) : le niveau data/yaml/coop.yaml.
     5. Menu principal.

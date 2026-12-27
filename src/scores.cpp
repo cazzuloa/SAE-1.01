@@ -40,8 +40,7 @@ vector<score> chargerScores (const string & nomFichier) {
         }
         else if (enCours && ligneCourante.find("nbCoups:") != string::npos) {
             string v = valeurApresDeuxPoints(ligneCourante);
-            try { courant.nbCoups = static_cast<unsigned>(stoul(v)); }
-            catch (...) { courant.nbCoups = 0; }
+            courant.nbCoups = lireEntier(v, 0);
         }
         else if (enCours && ligneCourante.find("niveau:") != string::npos) {
             courant.niveau = valeurApresDeuxPoints(ligneCourante);

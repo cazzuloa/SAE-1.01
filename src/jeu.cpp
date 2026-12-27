@@ -33,6 +33,13 @@ char getch() {
 }
 
 /**
+ * @brief Vide le buffer clavier avant une saisie avec getline
+ */
+void viderEntree() {
+    tcflush(STDIN_FILENO, TCIFLUSH);
+}
+
+/**
  * @brief Charge une configuration depuis un fichier YAML simple (voir jeu.h)
  */
 map<string, char> chargerConfigYAML (const string & nomFichier,
@@ -125,7 +132,7 @@ campagne chargerCampagne() {
             niv.fichier = fichier;
             niv.titre   = "Niveau " + std::to_string(n);
             niv.lore    = (n == 1) ? "lore_prologue.txt"
-                                   : "lore_entre" + std::to_string(n) + ".txt";
+                                : "lore_entre" + std::to_string(n) + ".txt";
             resultat.niveaux.push_back(niv);
         }
         resultat.loreFin     = "lore_fin.txt";
@@ -243,7 +250,7 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
 
     char cible = mat[newOrd][newAbs];
     if (cible == params.symboleMur) return;
-    if (cible == kGarde) {                      // le joueur fonce sur un garde
+    if (cible == kGarde) { // le joueur fonce sur un garde
         contactGarde = true;
         return;
     }
@@ -583,10 +590,18 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
  * @brief Lance une partie complète (labyrinthe aléatoire)
  */
 void lancerPartie() {
-    unsigned nbLignes = 15, nbColonnes = 60;
+    viderEntree();          // l'Entree eventuelle apres le chiffre du menu
 
-    if (nbLignes   % 2 == 0) ++nbLignes;
-    if (nbColonnes % 2 == 0) ++nbColonnes;
+    unsigned nbLignes = 15, nbColonnes = 60;
+    string saisie;
+
+    cout << "Nombre de lignes (impaire, 5 a 15, Entree = 15) : ";
+    getline(cin, saisie);
+    nbLignes = lireEntier(saisie, 15);
+
+    cout << "Nombre de colonnes (impaire, 5 a 61, Entree = 60) : ";
+    getline(cin, saisie);
+    nbColonnes = lireEntier(saisie, 60);
 
     parametres params;
     initParams(params, "config.yaml");
@@ -596,8 +611,9 @@ void lancerPartie() {
     genererLabyrinthe(mat, nbLignes, nbColonnes, posJoueur, posDrapeau,
                       params);
 
+    // Dimensions reellement utilisees apres ajustement
     boucleJeu(mat, posJoueur, posDrapeau, params,
-              "Aleatoire " + to_string(nbLignes) + "x" + to_string(nbColonnes));
+              "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()));
 }
 
 /**

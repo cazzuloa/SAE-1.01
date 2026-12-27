@@ -2,6 +2,7 @@
 #include "constantes.h"
 #include "jeu.h"
 
+#include <cctype>
 #include <iomanip>
 #include <iostream>
 #include <fstream>
@@ -93,11 +94,9 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                         if (lig == centre && col == centre) {
                             // On est au milieu du carre : on affiche le symbole
                             if (c == params.symboleJoueur) {
-                                // Agent (rouge, ou jaune sur une pierre)
                                 couleur(params.couleurJoueur); cout << c; couleur(kReset);
                             }
                             else if (c == params.symboleJoueur2) {
-                                // Soutien (cyan, ou jaune sur une pierre)
                                 couleur(params.couleurJoueur2); cout << c; couleur(kReset);
                             }
                             else if (c == params.symboleDrapeau) {
@@ -123,7 +122,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
         }
     }
 
-    // --- 3) On dessine le bord du bas (comme le haut) ---
+    // On dessine le bord du bas
     cout << "+";
     for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
@@ -155,7 +154,7 @@ void afficherTop10 (const vector<score> & listeScores) {
     }
 
     for (size_t i = 0; i < listeScores.size(); ++i) {
-        if (i == 0) couleur(kJaune);  // 1er en jaune/or
+        if (i == 0) couleur(kJaune);  // 1er en jaune/or, c'est juste le goat
         else couleur(kReset);
         cout << setw(2) << (i + 1) << ". "
              << setw(12) << listeScores[i].pseudo
@@ -210,6 +209,15 @@ void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
 }
 
 /**
+ * @brief Affiche une pause simple : une touche pour continuer
+ */
+void attendreEntree() {
+    cout << endl << "Appuyez sur une touche pour continuer...";
+    getch();
+    cout << endl;
+}
+
+/**
  * @brief Affiche les regles du jeu depuis le menu principal
  */
 void afficherRegles() {
@@ -218,8 +226,7 @@ void afficherRegles() {
 
     if (!fichier) {
         cout << "Impossible d'ouvrir regle.txt." << endl;
-        cout << "Appuyez sur Entree pour revenir au menu...";
-        cin.get();
+        attendreEntree();
         return;
     }
 
@@ -231,9 +238,7 @@ void afficherRegles() {
         cout << ligne << endl;
     }
 
-    cout << endl;
-    cout << "Appuyez sur Entree pour revenir au menu...";
-    cin.get();
+    attendreEntree();
 }
 /**
  * @brief afficherBanner
@@ -282,42 +287,148 @@ void afficherLore(const string & nomFichier) {
     }
 }
 
-void afficherMenuJouer() {
+/**
+ * @brief Affiche la ligne de bordure du cadre des menus
+ */
+static void afficherBordMenu() {
+    couleur(kMagenta);
+    cout << "+";
+    for (unsigned i = 0; i < kLargeurMenu + 2; ++i) cout << "=";
+    cout << "+" << endl;
+    couleur(kReset);
+}
+
+/**
+ * @brief Affiche un cadre de menu avec le choix selectionne en cyan
+ * @param titre Titre centre en haut du cadre
+ * @param items Liste des choix proposes
+ * @param selection Index du choix surligne
+ */
+void afficherCadre(const string & titre,
+                   const vector<string> & items,
+                   unsigned selection) {
+    afficherBordMenu();
+
+    // Titre centre
+    size_t marge = (kLargeurMenu > titre.size())
+                   ? (kLargeurMenu - titre.size()) / 2 : 0;
+    couleur(kMagenta); cout << "||"; couleur(kReset);
+    cout << string(marge, ' ') << titre
+         << string(kLargeurMenu - marge - titre.size(), ' ');
+    couleur(kMagenta); cout << "||" << endl; couleur(kReset);
+
+    // Ligne vide pour aerer
+    couleur(kMagenta); cout << "||"; couleur(kReset);
+    cout << string(kLargeurMenu, ' ');
+    couleur(kMagenta); cout << "||" << endl; couleur(kReset);
+
+    for (unsigned i = 0; i < items.size(); ++i) {
+        couleur(kMagenta); cout << "||"; couleur(kReset);
+        cout << "  ";
+        if (i == selection) couleur(kCyan);
+        cout << (i == selection ? "> " : "  ")
+             << (i + 1) << ". " << items[i];
+        if (i == selection) couleur(kReset);
+        size_t utilise = 7 + items[i].size();
+        if (utilise < kLargeurMenu)
+            cout << string(kLargeurMenu - utilise, ' ');
+        couleur(kMagenta); cout << "||" << endl; couleur(kReset);
+    }
+
+    // Ligne vide, pied de page et bordure basse
+    couleur(kMagenta); cout << "||"; couleur(kReset);
+    cout << string(kLargeurMenu, ' ');
+    couleur(kMagenta); cout << "||" << endl; couleur(kReset);
+    afficherBordMenu();
+
+    string aide = "  z/s : naviguer | Entree : valider | 1-"
+                  + to_string(items.size()) + " : acces direct";
+    couleur(kMagenta); cout << "||"; couleur(kReset);
+    cout << aide
+         << string(kLargeurMenu > aide.size() ? kLargeurMenu - aide.size() : 0, ' ');
+    couleur(kMagenta); cout << "||" << endl; couleur(kReset);
+    afficherBordMenu();
+}
+
+/**
+ * @brief Boucle de navigation commune aux deux menus
+ * @param titre Titre du cadre
+ * @param items Liste des choix
+ * @return Numero du choix (1 a items.size()), 0 si Echap ou Ctrl+D
+ */
+static int menuInteractif(const string & titre,
+                          const vector<string> & items) {
+    unsigned selection = 0;
+    while (true) {
+        clearScreen(); // Pour fixe le problème d'affichage, voir issu 26
+        afficherBanner(); // On remet la banniere
+        afficherCadre(titre, items, selection);
+        char touche = static_cast<char>(
+            tolower(static_cast<unsigned char>(getch())));
+
+        if (touche == 0) return 0;                  // fin de flux (Ctrl+D)
+        if (touche == 4) return 0;                  // Ctrl+D en mode brut
+        if (touche == '\033') return 0;             // Echap
+        if (touche == '\n' || touche == '\r')
+            return static_cast<int>(selection + 1);
+        if (touche == 'z')
+            selection = (selection + items.size() - 1) % items.size();
+        else if (touche == 's')
+            selection = (selection + 1) % items.size();
+        else if (touche >= '1' &&
+                 touche < static_cast<char>('1' + items.size())) {
+            viderEntree();
+            return touche - '0';
+        }
+    }
+}
+
+/**
+ * @brief Affiche le menu principal et renvoie le choix (0 = quitter)
+ */
+int afficherMenuPrincipal() {
+    vector<string> items = {"Jouer", "Afficher les règles",
+                            "Afficher le Top 10", "Quitter"};
     clearScreen();
     afficherBanner();
-    cout << "1. Campagne" << endl
-         << "2. Mode Aléatoire" << endl
-         << "3. Charger un fichier" << endl
-         << "4. Coop 2 joueurs (pierres magiques)" << endl
-         << "5. Menu principale" << endl
-         << "Votre choix : ";
+    return menuInteractif("MENU PRINCIPAL", items);
+}
 
-    string choix;
-    getline(cin, choix);
+/**
+ * @brief Affiche le sous-menu "Jouer" et renvoie le choix (0 = retour)
+ */
+int afficherMenuJouer() {
+    vector<string> items = {"Campagne", "Mode Aléatoire",
+                            "Charger un fichier",
+                            "Coop 2 joueurs (pierres magiques)",
+                            "Menu principal"};
+    clearScreen();
+    afficherBanner();
+    int choix = menuInteractif("MENU JOUER", items);
+    if (choix == 0) return 5;   // Echap ou Ctrl+D : retour au menu principal
 
-    if (cin.eof()) return;
-
-    switch (choix.empty() ? '\0' : choix[0]) {
-    case '1':
+    switch (choix) {
+    case 1:
         lancerPartieCampagne();
         break;
-    case '2':
+    case 2:
         lancerPartie();
         break;
-    case '3': {
+    case 3: {
+        viderEntree();          // l'Entree eventuelle apres le chiffre
         cout << "Nom du fichier (ex: niveau1.yaml) : ";
         string nomFichier;
         getline(cin, nomFichier);
         lancerPartieFichier(nomFichier);
         break;
     }
-    case '4':
+    case 4:
         lancerPartieCoop();
         break;
-    case '5':
-        return;
+    case 5:
+        break;
     default:
-        cout << "Choix invalide.\n";
         break;
     }
+    return choix;
 }
