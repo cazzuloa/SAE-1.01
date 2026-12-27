@@ -81,7 +81,7 @@ const char kMur            = '#';
 const char kCle            = 'K';
 const char kPorte          = 'D';
 const char kGarde          = 'M';
-const char kPierre         = '@';   // pierre magique du lore
+const char kPierre         = '@';
 
 /**
  * @brief Nombre de vies : 3 en solo, pool partage de 5 en coop
@@ -115,6 +115,11 @@ const unsigned kCadenceGarde = 2;
  * Si on change cette valeur plus tard, le jeu s'adapte tout seul.
  */
 const unsigned kTailleMur = 3;
+
+/**
+ * @brief Largeur interne du cadre des menus (en caracteres, entre les '||')
+ */
+const unsigned kLargeurMenu = 60;
 
 /**
  * @brief Diviseur utilise pour calculer le nombre de passages en plus

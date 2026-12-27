@@ -33,6 +33,13 @@ char getch() {
 }
 
 /**
+ * @brief Vide le buffer clavier avant une saisie avec getline
+ */
+void viderEntree() {
+    tcflush(STDIN_FILENO, TCIFLUSH);
+}
+
+/**
  * @brief Charge une configuration depuis un fichier YAML simple (voir jeu.h)
  */
 map<string, char> chargerConfigYAML (const string & nomFichier,
