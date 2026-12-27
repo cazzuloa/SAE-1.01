@@ -50,7 +50,7 @@
 --------------------------------------------------------------------------------
 
   MENU PRINCIPAL
-    Jouer / Afficher les règles / Quitter.
+    Jouer / Afficher les règles / Afficher le Top 10 / Quitter.
 
   SOUS-MENU "Jouer"
     1. Campagne : les niveaux de data/yaml, dans l'ordre du manifeste
@@ -118,7 +118,8 @@
   * En fin de partie, le jeu demande un pseudo et enregistre le score
     (pseudo + nombre de coups + niveau) dans data/yaml/scores.yaml.
   * Le Top 10 est trié du plus petit au plus grand nombre de coups. Il est
-    affiché à la fin de chaque partie réussie.
+    consultable depuis le menu principal et affiché à la fin de chaque partie
+    réussie.
 
 --------------------------------------------------------------------------------
   FIN DE PARTIE

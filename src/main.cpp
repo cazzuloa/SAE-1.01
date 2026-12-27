@@ -1,5 +1,6 @@
 #include "affichage.h"
 #include "jeu.h"
+#include "scores.h"
 
 #include <iostream>
 #include <string>
@@ -22,7 +23,8 @@ void ppal() {
         cout << "===== MENU PRINCIPAL =====" << endl
              << "1. Jouer" << endl
              << "2. Afficher les règles" << endl
-             << "3. Quitter" << endl
+             << "3. Afficher le Top 10" << endl
+             << "4. Quitter" << endl
              << "Votre choix : ";
 
         string choix;
@@ -43,6 +45,14 @@ void ppal() {
                 afficherRegles();
                 break;
             case '3':
+                // Le classement est charge depuis scores.yaml, puis on laisse
+                // le temps de lire avant de revenir au menu (afficherTop10 efface l'ecran)
+                afficherTop10(chargerScores("scores.yaml"));
+                cout << endl << "Appuyez sur Entree pour revenir au menu...";
+                getline(cin, choix);
+                if (cin.eof()) return;
+                break;
+            case '4':
                 return;
             default:
                 cout << "Choix invalide.\n";
