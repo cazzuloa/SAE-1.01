@@ -60,8 +60,8 @@ void ajouterScore (vector<score> & listeScores, const score & nouveauScore) {
          [](const score & a, const score & b) {
              return a.nbCoups < b.nbCoups;
          });
-    if (listeScores.size() > 10)
-        listeScores.resize(10);
+    if (listeScores.size() > kTailleTop10)
+        listeScores.resize(kTailleTop10);
 }
 
 /**

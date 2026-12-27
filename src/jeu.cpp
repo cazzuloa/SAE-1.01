@@ -296,9 +296,6 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
                   const parametres & params) {
     if (joueurs.empty()) return false;
 
-    const vector<int> dAbs = {-1, 1, 0, 0};
-    const vector<int> dOrd = {0, 0, -1, 1};
-
     // 1) On choisit le joueur cible : le plus proche du garde
     position cible = joueurs[0];
     int distCible = distanceMinimale(mat, posGarde, cible, params);
@@ -319,9 +316,9 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
     int meilleureDist = 0;
     vector<position> libres;
 
-    for (int i = 0; i < 4; ++i) {
-        int na = static_cast<int>(posGarde.abscisse) + dAbs[i];
-        int no = static_cast<int>(posGarde.ordonnee) + dOrd[i];
+    for (unsigned i = 0; i < kNbDirections; ++i) {
+        int na = static_cast<int>(posGarde.abscisse) + kDirAbs[i];
+        int no = static_cast<int>(posGarde.ordonnee) + kDirOrd[i];
 
         if (na < 0 || no < 0) continue;
         if (na >= static_cast<int>(mat[0].size())) continue;
@@ -383,13 +380,13 @@ static void finDePartie(unsigned nbCoup, const string & nomNiveau) {
     // pour lire toute la lignes même avec espaces
     getline(cin, pseudo);
 
-    vector<score> liste = chargerScores("scores.yaml");
+    vector<score> liste = chargerScores(kFichierScores);
     score nouveau;
     nouveau.pseudo = pseudo;
     nouveau.nbCoups = nbCoup;
     nouveau.niveau = nomNiveau;
     ajouterScore(liste, nouveau);
-    sauvegarderScores("scores.yaml", liste);
+    sauvegarderScores(kFichierScores, liste);
     afficherTop10(liste);
 }
 
@@ -409,12 +406,9 @@ static bool caseRespawnLibre(const matrice2D & mat, const position & p,
 static bool gardeAdjacent(const matrice2D & mat, const position & p) {
     if (mat.empty()) return false;
 
-    const int dAbs[4] = {-1, 1, 0, 0};
-    const int dOrd[4] = {0, 0, -1, 1};
-
-    for (int i = 0; i < 4; ++i) {
-        int a = static_cast<int>(p.abscisse) + dAbs[i];
-        int o = static_cast<int>(p.ordonnee) + dOrd[i];
+    for (unsigned i = 0; i < kNbDirections; ++i) {
+        int a = static_cast<int>(p.abscisse) + kDirAbs[i];
+        int o = static_cast<int>(p.ordonnee) + kDirOrd[i];
         if (a < 0 || o < 0) continue;
         if (o >= static_cast<int>(mat.size()) ||
             a >= static_cast<int>(mat[o].size()))
@@ -452,18 +446,15 @@ static position trouverRespawn(const matrice2D & mat,
     file.push_back(depart);
     vu[depart.ordonnee][depart.abscisse] = true;
 
-    const int dAbs[4] = {-1, 1, 0, 0};
-    const int dOrd[4] = {0, 0, -1, 1};
-
     position secours = depart;
     bool aSecours = false;
 
     for (size_t i = 0; i < file.size(); ++i) {
         position ici = file[i];
 
-        for (int k = 0; k < 4; ++k) {
-            int a = static_cast<int>(ici.abscisse) + dAbs[k];
-            int o = static_cast<int>(ici.ordonnee) + dOrd[k];
+        for (unsigned k = 0; k < kNbDirections; ++k) {
+            int a = static_cast<int>(ici.abscisse) + kDirAbs[k];
+            int o = static_cast<int>(ici.ordonnee) + kDirOrd[k];
             if (a < 0 || o < 0) continue;
             if (o >= static_cast<int>(mat.size()) ||
                 a >= static_cast<int>(mat[o].size()))
@@ -592,16 +583,18 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
 void lancerPartie() {
     viderEntree();          // l'Entree eventuelle apres le chiffre du menu
 
-    unsigned nbLignes = 15, nbColonnes = 60;
+    unsigned nbLignes = kNbLignesDefaut, nbColonnes = kNbColonnesDefaut;
     string saisie;
 
-    cout << "Nombre de lignes (impaire, 5 a 15, Entree = 15) : ";
+    cout << "Nombre de lignes (impaire, " << kDimensionMinimale << " a 15, Entree = "
+         << kNbLignesDefaut << ") : ";
     getline(cin, saisie);
-    nbLignes = lireEntier(saisie, 15);
+    nbLignes = lireEntier(saisie, kNbLignesDefaut);
 
-    cout << "Nombre de colonnes (impaire, 5 a 61, Entree = 60) : ";
+    cout << "Nombre de colonnes (impaire, " << kDimensionMinimale << " a 61, Entree = "
+         << kNbColonnesDefaut << ") : ";
     getline(cin, saisie);
-    nbColonnes = lireEntier(saisie, 60);
+    nbColonnes = lireEntier(saisie, kNbColonnesDefaut);
 
     parametres params;
     initParams(params, "config.yaml");
@@ -714,7 +707,7 @@ static bool gardeToucheJoueur(const vector<position> & gardes,
         if (ecartAbs < 0) ecartAbs = -ecartAbs;
         if (ecartOrd < 0) ecartOrd = -ecartOrd;
 
-        if (ecartAbs + ecartOrd == 1) return true;
+        if (ecartAbs + ecartOrd == kDistanceContact) return true;
     }
     return false;
 }

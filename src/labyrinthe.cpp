@@ -149,8 +149,8 @@ bool initJeuFichier (const string & nomFichier,
 
         ligne l;
         for (char c : contenu) {
-            if (c == '#') l.push_back(params.symboleMur);
-            else if (c == ' ') l.push_back(params.symboleVide);
+            if (c == params.symboleMur) l.push_back(params.symboleMur);
+            else if (c == params.symboleVide) l.push_back(params.symboleVide);
             else if (c == kCle || c == kPorte || c == kGarde) l.push_back(c);
             else {
                 cerr << "Erreur : caractere inattendu dans la grille." << endl;
@@ -455,10 +455,10 @@ bool initJeuCoopFichier(const string & nomFichier,
         for (unsigned j = 0; j < contenu.size(); ++j) {
             char c = contenu[j];
 
-            if (c == '#') {
+            if (c == params.symboleMur) {
                 l.push_back(params.symboleMur);
             }
-            else if (c == ' ') {
+            else if (c == params.symboleVide) {
                 l.push_back(params.symboleVide);
             }
             else if (c == kCle || c == kPorte || c == kGarde) {
