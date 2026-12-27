@@ -183,6 +183,8 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     // Pour ajouster automatique : au moins 5x5 et toujours impair
     if (nbligne < kDimensionMinimale) nbligne  = kDimensionMinimale;
     if (nbColumn < kDimensionMinimale) nbColumn = kDimensionMinimale;
+    if (nbligne > 15) nbligne  = 15;
+    if (nbColumn > 61) nbColumn = 61;
     if (nbligne  % 2 == 0) ++nbligne;
     if (nbColumn % 2 == 0) ++nbColumn;
 

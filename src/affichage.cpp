@@ -376,8 +376,10 @@ static int menuInteractif(const string & titre,
         else if (touche == 's')
             selection = (selection + 1) % items.size();
         else if (touche >= '1' &&
-                 touche < static_cast<char>('1' + items.size()))
+                 touche < static_cast<char>('1' + items.size())) {
+            viderEntree();
             return touche - '0';
+        }
     }
 }
 

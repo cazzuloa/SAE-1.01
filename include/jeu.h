@@ -15,7 +15,6 @@ char getch();
 
 /**
  * @brief Vide le buffer clavier avant une saisie avec getline
- * @author Alain Casali
  */
 void viderEntree();
 

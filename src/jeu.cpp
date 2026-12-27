@@ -595,11 +595,11 @@ void lancerPartie() {
     unsigned nbLignes = 15, nbColonnes = 60;
     string saisie;
 
-    cout << "Nombre de lignes (impaire, >= 5, Entree = 15) : ";
+    cout << "Nombre de lignes (impaire, 5 a 15, Entree = 15) : ";
     getline(cin, saisie);
     nbLignes = lireEntier(saisie, 15);
 
-    cout << "Nombre de colonnes (impaire, >= 5, Entree = 60) : ";
+    cout << "Nombre de colonnes (impaire, 5 a 61, Entree = 60) : ";
     getline(cin, saisie);
     nbColonnes = lireEntier(saisie, 60);
 
