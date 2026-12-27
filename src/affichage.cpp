@@ -94,11 +94,9 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                         if (lig == centre && col == centre) {
                             // On est au milieu du carre : on affiche le symbole
                             if (c == params.symboleJoueur) {
-                                // Agent (rouge, ou jaune sur une pierre)
                                 couleur(params.couleurJoueur); cout << c; couleur(kReset);
                             }
                             else if (c == params.symboleJoueur2) {
-                                // Soutien (cyan, ou jaune sur une pierre)
                                 couleur(params.couleurJoueur2); cout << c; couleur(kReset);
                             }
                             else if (c == params.symboleDrapeau) {
@@ -124,7 +122,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
         }
     }
 
-    // --- 3) On dessine le bord du bas (comme le haut) ---
+    // On dessine le bord du bas
     cout << "+";
     for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
@@ -156,7 +154,7 @@ void afficherTop10 (const vector<score> & listeScores) {
     }
 
     for (size_t i = 0; i < listeScores.size(); ++i) {
-        if (i == 0) couleur(kJaune);  // 1er en jaune/or
+        if (i == 0) couleur(kJaune);  // 1er en jaune/or, c'est juste le goat
         else couleur(kReset);
         cout << setw(2) << (i + 1) << ". "
              << setw(12) << listeScores[i].pseudo
@@ -362,6 +360,8 @@ static int menuInteractif(const string & titre,
                           const vector<string> & items) {
     unsigned selection = 0;
     while (true) {
+        clearScreen(); // Pour fixe le problème d'affichage, voir issu 26
+        afficherBanner(); // On remet la banniere
         afficherCadre(titre, items, selection);
         char touche = static_cast<char>(
             tolower(static_cast<unsigned char>(getch())));
