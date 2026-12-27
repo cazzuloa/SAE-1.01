@@ -143,6 +143,11 @@ const unsigned kDimensionMinimale = 5;
 const unsigned kLargeurMenu = 60;
 
 /**
+ * @brief Saisie autorisee dans les menus (navigation, validation, acces direct)
+ */
+const std::string kSaisieAutorisee = "zs12345\n\r\033\004";
+
+/**
  * @brief Diviseur utilise pour calculer le nombre de passages en plus
  *
  * Apres la generation, on perce des murs au hasard pour creer des

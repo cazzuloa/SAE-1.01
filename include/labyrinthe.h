@@ -6,6 +6,16 @@
 #include <string>
 
 /**
+ * @brief Vérifie qu'une position est dans la grille et n'est pas un mur
+ * @param mat Grille du labyrinthe
+ * @param p Position a tester
+ * @param params Parametres (symbole du mur)
+ * @return true si la position est jouable, false sinon
+ */
+bool estValide(const matrice2D & mat, const position & p,
+               const parametres & params);
+
+/**
  * @brief Charge un niveau depuis un fichier YAML
  *
  * Format attendu (voir data/yaml/niveau1.yaml) :

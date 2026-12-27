@@ -367,6 +367,8 @@ static int menuInteractif(const string & titre,
             tolower(static_cast<unsigned char>(getch())));
 
         if (touche == 0) return 0;                  // fin de flux (Ctrl+D)
+        if (kSaisieAutorisee.find(touche) == std::string::npos)
+            continue;                               // saisie non autorisee
         if (touche == 4) return 0;                  // Ctrl+D en mode brut
         if (touche == '\033') return 0;             // Echap
         if (touche == '\n' || touche == '\r')

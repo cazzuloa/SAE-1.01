@@ -29,14 +29,14 @@ static int lireEntierApresDeuxPoints(const string & ligne, bool & ok) {
     while (fin < ligne.size() && ligne[fin] >= '0' && ligne[fin] <= '9') ++fin;
     if (fin == i) return 0;
 
-    // Tous les caracteres entre i et fin sont des chiffres : on calcule
-    // l'entier a la main, sans exception
-    int valeur = 0;
-    for (size_t k = i; k < fin; ++k) {
-        valeur = valeur * 10 + (ligne[k] - '0');
+    try {
+        int valeur = stoi(ligne.substr(i, fin - i));
+        ok = true;
+        return valeur;
     }
-    ok = true;
-    return valeur;
+    catch (...) {
+        return 0;
+    }
 }
 
 /**
@@ -59,6 +59,16 @@ static string lireChaineApresDeuxPoints(const string & ligne) {
         valeur = valeur.substr(1, valeur.size() - 2);
 
     return valeur;
+}
+
+/**
+ * @brief Vérifie qu'une position est dans la grille et n'est pas un mur (voir labyrinthe.h).
+ */
+bool estValide(const matrice2D & mat, const position & p,
+               const parametres & params) {
+    return p.ordonnee < mat.size() &&
+           p.abscisse < mat[0].size() &&
+           mat[p.ordonnee][p.abscisse] != params.symboleMur;
 }
 
 /**
@@ -158,12 +168,7 @@ bool initJeuFichier (const string & nomFichier,
     }
 
     // Vérification des positions (bornes et cases non-mur)
-    auto positionValide = [&](const position & p) -> bool {
-        return p.ordonnee < mat.size() &&
-               p.abscisse < mat[0].size() &&
-               mat[p.ordonnee][p.abscisse] != params.symboleMur;
-    };
-    if (!positionValide(posJoueur) || !positionValide(posDrapeau)) {
+    if (!estValide(mat, posJoueur, params) || !estValide(mat, posDrapeau, params)) {
         cerr << "Erreur : joueur ou drapeau hors limites ou sur un mur." << endl;
         return false;
     }
@@ -183,9 +188,7 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     // Pour ajouster automatique : au moins 5x5 et toujours impair
     if (nbligne < kDimensionMinimale) nbligne  = kDimensionMinimale;
     if (nbColumn < kDimensionMinimale) nbColumn = kDimensionMinimale;
-    if (nbligne > 15) nbligne  = 15;
-    if (nbColumn > 61) nbColumn = 61;
-    if (nbligne  % 2 == 0) ++nbligne;
+    if (nbligne % 2 == 0) ++nbligne;
     if (nbColumn % 2 == 0) ++nbColumn;
 
     // On met des murs partout
@@ -331,16 +334,6 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
             candidatesGardes.pop_back();
         }
     }
-}
-
-/**
- * @brief Verifie qu'une position du YAML est dans la grille et n'est pas un mur
- */
-static bool caseLibre(const matrice2D & mat, const position & p,
-                      const parametres & params) {
-    if (p.ordonnee >= mat.size()) return false;
-    if (p.abscisse >= mat[0].size()) return false;
-    return mat[p.ordonnee][p.abscisse] != params.symboleMur;
 }
 
 /**
@@ -503,9 +496,9 @@ bool initJeuCoopFichier(const string & nomFichier,
         return false;
     }
 
-    if (!caseLibre(mat, posJ1, params) ||
-        !caseLibre(mat, posJ2, params) ||
-        !caseLibre(mat, posDrapeau, params)) {
+    if (!estValide(mat, posJ1, params) ||
+        !estValide(mat, posJ2, params) ||
+        !estValide(mat, posDrapeau, params)) {
         cerr << "Erreur : joueur, soutien ou drapeau sur un mur." << endl;
         return false;
     }
