@@ -97,10 +97,12 @@ void lancerPartieCampagne();
  * @brief Lance une partie depuis un fichier de niveau YAML
  * @param nomFichier Nom du fichier (ex: "niveau1.yaml" ou
  *                   "data/yaml/niveau1.yaml")
+ * @param pseudo Pseudo du joueur ; vide si la partie n'a pas encore de pseudo
  * @return true si le niveau a ete gagne, false en cas de defaite ou de
  *         chargement impossible
  */
-bool lancerPartieFichier(const std::string & nomFichier);
+bool lancerPartieFichier(const std::string & nomFichier,
+                         const std::string & pseudo = "");
 
 /**
  * @brief Lance une partie en mode coop (2 joueurs, pierres magiques)
