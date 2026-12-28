@@ -276,12 +276,21 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     }
 
     mat[0][1] = params.symboleVide;
+    bool drapeauPlace = false;
     for (int col = (int)nbColumn - 2; col >= 1; --col) {
         if (mat[nbligne - 2][col] == params.symboleVide) {
             mat[nbligne - 1][col] = params.symboleDrapeau;
-            posDrapeau = {(unsigned)col, nbligne - 1};
+            posDrapeau.abscisse = col;
+            posDrapeau.ordonnee = nbligne - 1;
+            drapeauPlace = true;
             break;
         }
+    }
+    if (!drapeauPlace) {
+        // Cas pathologique : aucune case libre sur l'avant-derniere ligne
+        mat[nbligne - 1][1] = params.symboleDrapeau;
+        posDrapeau.abscisse = 1;
+        posDrapeau.ordonnee = nbligne - 1;
     }
 
     // --- Objets aleatoires : cle, porte verrouillee et gardes ---
