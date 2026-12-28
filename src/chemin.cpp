@@ -7,9 +7,12 @@ using namespace std;
 
 int distanceMinimale(const matrice2D & mat, const position & posJoueur,
                     const position & posArrivee, const parametres & params) {
+    if (mat.empty() || mat[0].empty()) return -1;
 
     int lignes = mat.size();
     int colonnes = mat[0].size();
+    int arriveeO = posArrivee.ordonnee;
+    int arriveeA = posArrivee.abscisse;
 
     // dist[i][j] = nombre de pas pour aller de posJoueur a la case (i, j).
     // -1 veut dire : pas encore visitee.
@@ -22,14 +25,15 @@ int distanceMinimale(const matrice2D & mat, const position & posJoueur,
 
     size_t i = 0;   // indice de la prochaine case a traiter dans "file"
 
+    int joueurO = posJoueur.ordonnee;
+    int joueurA = posJoueur.abscisse;
+    if (joueurO >= lignes || joueurA >= colonnes)
+        return -1;
+
     // Deja sur la case visee : aucun deplacement necessaire
     if (posJoueur.abscisse == posArrivee.abscisse &&
         posJoueur.ordonnee == posArrivee.ordonnee)
         return 0;
-
-    // Les 4 deplacements possibles : haut, bas, gauche, droite
-    const vector<int> dx = {-1, 1, 0, 0};
-    const vector<int> dy = {0, 0, -1, 1};
 
     dist[posJoueur.ordonnee][posJoueur.abscisse] = 0;
 
@@ -41,9 +45,9 @@ int distanceMinimale(const matrice2D & mat, const position & posJoueur,
         int a = actuelle.abscisse;
         int d = dist[o][a];
 
-        for (int k = 0; k < 4; ++k) {
-            int no = o + dx[k];
-            int na = a + dy[k];
+        for (unsigned k = 0; k < kNbDirections; ++k) {
+            int no = o + kDirOrd[k];
+            int na = a + kDirAbs[k];
 
             // On reste dans les limites de la grille
             if (no < 0 || no >= lignes || na < 0 || na >= colonnes)
@@ -55,8 +59,7 @@ int distanceMinimale(const matrice2D & mat, const position & posJoueur,
 
             // Premiere fois qu'on atteint l'arrivee ?
             // Comme on avance par couches, c'est forcement le plus court chemin.
-            if (no == (int)posArrivee.ordonnee &&
-                na == (int)posArrivee.abscisse) {
+            if (no == arriveeO && na == arriveeA) {
                 return d + 1;
             }
 

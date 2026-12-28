@@ -20,8 +20,8 @@ typedef std::vector<ligne> matrice2D;
  * @brief Une position dans la grille (abscisse = colonne, ordonnee = ligne)
  */
 struct position {
-    unsigned abscisse;
-    unsigned ordonnee;
+    unsigned abscisse = 0;
+    unsigned ordonnee = 0;
 };
 
 /**

@@ -296,9 +296,6 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
                   const parametres & params) {
     if (joueurs.empty()) return false;
 
-    const vector<int> dAbs = {-1, 1, 0, 0};
-    const vector<int> dOrd = {0, 0, -1, 1};
-
     // 1) On choisit le joueur cible : le plus proche du garde
     position cible = joueurs[0];
     int distCible = distanceMinimale(mat, posGarde, cible, params);
@@ -319,9 +316,9 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
     int meilleureDist = 0;
     vector<position> libres;
 
-    for (int i = 0; i < 4; ++i) {
-        int na = static_cast<int>(posGarde.abscisse) + dAbs[i];
-        int no = static_cast<int>(posGarde.ordonnee) + dOrd[i];
+    for (unsigned i = 0; i < kNbDirections; ++i) {
+        int na = static_cast<int>(posGarde.abscisse) + kDirAbs[i];
+        int no = static_cast<int>(posGarde.ordonnee) + kDirOrd[i];
 
         if (na < 0 || no < 0) continue;
         if (na >= static_cast<int>(mat[0].size())) continue;
@@ -374,22 +371,42 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
 }
 
 /**
+ * @brief Vrai si le pseudo est utilisable : ni vide, ni avec des espaces
+ */
+static bool pseudoValide(const string & pseudo) {
+    if (pseudo.empty()) return false;
+    for (char c : pseudo) {
+        if (c == ' ' || c == '\t') return false;
+    }
+    return true;
+}
+
+/**
+ * @brief Demande un pseudo valide au debut de la partie
+ */
+static string demanderPseudo() {
+    viderEntree();
+    string pseudo;
+    while (true) {
+        cout << "Entrez votre pseudo (sans espace) : ";
+        if (!getline(cin, pseudo)) return "";
+        if (pseudoValide(pseudo)) return pseudo;
+        cout << "Pseudo invalide, reessayez." << endl;
+    }
+}
+
+/**
  * @brief Enregistre le score du joueur et affiche le classement (exo5)
  */
-static void finDePartie(unsigned nbCoup, const string & nomNiveau) {
-    string pseudo;
-    cout << "Entrez votre pseudo : ";
-    // Fix : Utilisation de getline à la place d'uniquement cin
-    // pour lire toute la lignes même avec espaces
-    getline(cin, pseudo);
-
-    vector<score> liste = chargerScores("scores.yaml");
+static void finDePartie(unsigned nbCoup, const string & nomNiveau,
+                        const string & pseudo) {
+    vector<score> liste = chargerScores(kFichierScores);
     score nouveau;
     nouveau.pseudo = pseudo;
     nouveau.nbCoups = nbCoup;
     nouveau.niveau = nomNiveau;
     ajouterScore(liste, nouveau);
-    sauvegarderScores("scores.yaml", liste);
+    sauvegarderScores(kFichierScores, liste);
     afficherTop10(liste);
 }
 
@@ -409,12 +426,9 @@ static bool caseRespawnLibre(const matrice2D & mat, const position & p,
 static bool gardeAdjacent(const matrice2D & mat, const position & p) {
     if (mat.empty()) return false;
 
-    const int dAbs[4] = {-1, 1, 0, 0};
-    const int dOrd[4] = {0, 0, -1, 1};
-
-    for (int i = 0; i < 4; ++i) {
-        int a = static_cast<int>(p.abscisse) + dAbs[i];
-        int o = static_cast<int>(p.ordonnee) + dOrd[i];
+    for (unsigned i = 0; i < kNbDirections; ++i) {
+        int a = static_cast<int>(p.abscisse) + kDirAbs[i];
+        int o = static_cast<int>(p.ordonnee) + kDirOrd[i];
         if (a < 0 || o < 0) continue;
         if (o >= static_cast<int>(mat.size()) ||
             a >= static_cast<int>(mat[o].size()))
@@ -452,18 +466,15 @@ static position trouverRespawn(const matrice2D & mat,
     file.push_back(depart);
     vu[depart.ordonnee][depart.abscisse] = true;
 
-    const int dAbs[4] = {-1, 1, 0, 0};
-    const int dOrd[4] = {0, 0, -1, 1};
-
     position secours = depart;
     bool aSecours = false;
 
     for (size_t i = 0; i < file.size(); ++i) {
         position ici = file[i];
 
-        for (int k = 0; k < 4; ++k) {
-            int a = static_cast<int>(ici.abscisse) + dAbs[k];
-            int o = static_cast<int>(ici.ordonnee) + dOrd[k];
+        for (unsigned k = 0; k < kNbDirections; ++k) {
+            int a = static_cast<int>(ici.abscisse) + kDirAbs[k];
+            int o = static_cast<int>(ici.ordonnee) + kDirOrd[k];
             if (a < 0 || o < 0) continue;
             if (o >= static_cast<int>(mat.size()) ||
                 a >= static_cast<int>(mat[o].size()))
@@ -513,7 +524,7 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
  */
 static bool boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
-                      const string & nomNiveau) {
+                      const string & nomNiveau, const string & pseudo) {
     int nbCoup = 0;
 
     // Position de depart, pour replacer le joueur apres un contact
@@ -582,7 +593,7 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
     else
         cout << "Nombre de coups optimal : " << coupsOptimaux << endl;
 
-    finDePartie(nbCoup, nomNiveau);
+    finDePartie(nbCoup, nomNiveau, pseudo);
     return true;
 }
 
@@ -591,17 +602,20 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
  */
 void lancerPartie() {
     viderEntree();          // l'Entree eventuelle apres le chiffre du menu
+    const string pseudo = demanderPseudo();
 
-    unsigned nbLignes = 15, nbColonnes = 60;
+    unsigned nbLignes = kNbLignesDefaut, nbColonnes = kNbColonnesDefaut;
     string saisie;
 
-    cout << "Nombre de lignes (impaire, 5 a 15, Entree = 15) : ";
+    cout << "Nombre de lignes (impaire, " << kDimensionMinimale << " a 15, Entree = "
+         << kNbLignesDefaut << ") : ";
     getline(cin, saisie);
-    nbLignes = lireEntier(saisie, 15);
+    nbLignes = lireEntier(saisie, kNbLignesDefaut);
 
-    cout << "Nombre de colonnes (impaire, 5 a 61, Entree = 60) : ";
+    cout << "Nombre de colonnes (impaire, " << kDimensionMinimale << " a 61, Entree = "
+         << kNbColonnesDefaut << ") : ";
     getline(cin, saisie);
-    nbColonnes = lireEntier(saisie, 60);
+    nbColonnes = lireEntier(saisie, kNbColonnesDefaut);
 
     parametres params;
     initParams(params, "config.yaml");
@@ -613,13 +627,16 @@ void lancerPartie() {
 
     // Dimensions reellement utilisees apres ajustement
     boucleJeu(mat, posJoueur, posDrapeau, params,
-              "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()));
+              "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()),
+              pseudo);
 }
 
 /**
  * @brief Lance une partie depuis un fichier de niveau YAML
  */
-bool lancerPartieFichier(const string & nomFichier) {
+bool lancerPartieFichier(const string & nomFichier, const string & pseudo) {
+    const string pseudoPartie = pseudo.empty() ? demanderPseudo() : pseudo;
+
     parametres params;
     initParams(params, "config.yaml");
 
@@ -631,7 +648,7 @@ bool lancerPartieFichier(const string & nomFichier) {
         return false;
     }
 
-    return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier);
+    return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier, pseudoPartie);
 }
 
 /**
@@ -646,6 +663,7 @@ bool lancerPartieFichier(const string & nomFichier) {
  */
 void lancerPartieCampagne() {
     const campagne laCampagne = chargerCampagne();
+    const string pseudo = demanderPseudo();
 
     for (const niveauCampagne & niv : laCampagne.niveaux) {
         if (!niv.lore.empty()) afficherLore(niv.lore);
@@ -653,7 +671,7 @@ void lancerPartieCampagne() {
         const string titre = niv.titre.empty() ? niv.fichier : niv.titre;
         cout << "===== " << titre << " =====" << endl;
 
-        if (!lancerPartieFichier(niv.fichier)) {
+        if (!lancerPartieFichier(niv.fichier, pseudo)) {
             afficherLore(laCampagne.loreDefaite);
             cout << "La légende s'arrête ici." << endl;
             return;
@@ -714,7 +732,7 @@ static bool gardeToucheJoueur(const vector<position> & gardes,
         if (ecartAbs < 0) ecartAbs = -ecartAbs;
         if (ecartOrd < 0) ecartOrd = -ecartOrd;
 
-        if (ecartAbs + ecartOrd == 1) return true;
+        if (ecartAbs + ecartOrd == kDistanceContact) return true;
     }
     return false;
 }
@@ -881,6 +899,7 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
  * @brief Lance le mode coop (voir jeu.h)
  */
 void lancerPartieCoop() {
+    const string pseudo = demanderPseudo();
     parametres params;
     initParams(params, "config.yaml");
 
@@ -901,7 +920,7 @@ void lancerPartieCoop() {
                                         params, etat, nbCoups);
     if (victoire) {
         afficherLore(etat.loreFin);   // Aliénor revient chercher sa soeur
-        finDePartie(nbCoups, etat.titre);
+        finDePartie(nbCoups, etat.titre, pseudo);
     }
     else {
         afficherLore(etat.loreDefaite);

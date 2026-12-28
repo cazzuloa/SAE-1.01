@@ -1,7 +1,4 @@
 scores:
-  - pseudo: 
-    nbCoups: 12
-    niveau: niveau2.yaml
   - pseudo: fghj
     nbCoups: 12
     niveau: niveau2.yaml
@@ -11,19 +8,7 @@ scores:
   - pseudo: yvuhijokp
     nbCoups: 12
     niveau: niveau2.yaml
-  - pseudo: 
-    nbCoups: 12
-    niveau: niveau2.yaml
-  - pseudo: 
-    nbCoups: 12
-    niveau: niveau2.yaml
-  - pseudo: 
-    nbCoups: 12
-    niveau: niveau2.yaml
   - pseudo: a
-    nbCoups: 16
-    niveau: niveau1.yaml
-  - pseudo: 
     nbCoups: 16
     niveau: niveau1.yaml
   - pseudo: a

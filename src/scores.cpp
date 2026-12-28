@@ -33,20 +33,25 @@ vector<score> chargerScores (const string & nomFichier) {
     while (getline(ifs, ligneCourante)) {
         size_t tiret = ligneCourante.find("- pseudo:");
         if (tiret != string::npos) {
-            if (enCours) liste.push_back(courant);
+            if (enCours && !courant.pseudo.empty()) liste.push_back(courant);
             courant = score();
             courant.pseudo = valeurApresDeuxPoints(ligneCourante.substr(tiret + 1));
+            if (courant.pseudo.empty() ||
+                courant.pseudo.find(' ') != string::npos)
+                courant.pseudo.clear();
             enCours = true;
         }
         else if (enCours && ligneCourante.find("nbCoups:") != string::npos) {
+            if (courant.pseudo.empty()) continue;
             string v = valeurApresDeuxPoints(ligneCourante);
             courant.nbCoups = lireEntier(v, 0);
         }
         else if (enCours && ligneCourante.find("niveau:") != string::npos) {
+            if (courant.pseudo.empty()) continue;
             courant.niveau = valeurApresDeuxPoints(ligneCourante);
         }
     }
-    if (enCours) liste.push_back(courant);
+    if (enCours && !courant.pseudo.empty()) liste.push_back(courant);
 
     return liste;
 }
@@ -60,8 +65,8 @@ void ajouterScore (vector<score> & listeScores, const score & nouveauScore) {
          [](const score & a, const score & b) {
              return a.nbCoups < b.nbCoups;
          });
-    if (listeScores.size() > 10)
-        listeScores.resize(10);
+    if (listeScores.size() > kTailleTop10)
+        listeScores.resize(kTailleTop10);
 }
 
 /**

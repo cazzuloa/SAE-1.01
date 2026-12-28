@@ -14,7 +14,7 @@ using namespace std;
  * @brief Permet d'effacer l'écran
  */
 void clearScreen () {
-    cout << "\033[H\033[2J";
+    cout << kVt100Clear;
 }
 
 /**
@@ -24,7 +24,7 @@ void clearScreen () {
  */
 
 void couleur (const unsigned & coul) {
-    cout << "\033[" << coul << "m";
+    cout << kVt100Prefixe << coul << "m";
 }
 
 /**
@@ -134,10 +134,10 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
  * @param str Texte à afficher
  */
 void afficherTexteCouleur(const unsigned & coul, const string & str) {
-    cout << "\033[" << coul << "m";
+    cout << kVt100Prefixe << coul << "m";
     cout << str << endl;
     // Pour reset la couleur
-    cout << "\033[0m";
+    cout << kVt100Reset;
 }
 
 /**
@@ -273,14 +273,14 @@ void afficherLore(const string & nomFichier) {
         cout << ligne << endl;
         ++compteur;
 
-        if (compteur % 3 == 0) {
+        if (compteur % kLignesParPauseLore == 0) {
             cout << endl << "Entrée pour continuer..." << endl;
             string reponse;
             getline(cin, reponse);
         }
     }
 
-    if (compteur % 3 != 0) {
+    if (compteur % kLignesParPauseLore != 0) {
         cout << endl << "Entrée pour continuer..." << endl;
         string reponse;
         getline(cin, reponse);
@@ -366,17 +366,19 @@ static int menuInteractif(const string & titre,
         char touche = static_cast<char>(
             tolower(static_cast<unsigned char>(getch())));
 
-        if (touche == 0) return 0;                  // fin de flux (Ctrl+D)
-        if (touche == 4) return 0;                  // Ctrl+D en mode brut
-        if (touche == '\033') return 0;             // Echap
+        if (touche == kToucheFinFlux) return 0;    // fin de flux (Ctrl+D)
+        if (kSaisieAutorisee.find(touche) == std::string::npos)
+            continue;                               // saisie non autorisee
+        if (touche == kToucheMenuCtrlD) return 0;  // Ctrl+D en mode brut
+        if (touche == kToucheMenuEchap) return 0;  // Echap
         if (touche == '\n' || touche == '\r')
             return static_cast<int>(selection + 1);
-        if (touche == 'z')
+        if (touche == kToucheMenuHaut)
             selection = (selection + items.size() - 1) % items.size();
-        else if (touche == 's')
+        else if (touche == kToucheMenuBas)
             selection = (selection + 1) % items.size();
-        else if (touche >= '1' &&
-                 touche < static_cast<char>('1' + items.size())) {
+        else if (touche >= kTouchePremierChoix &&
+                 touche < static_cast<char>(kTouchePremierChoix + items.size())) {
             viderEntree();
             return touche - '0';
         }

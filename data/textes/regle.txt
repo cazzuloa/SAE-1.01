@@ -70,7 +70,9 @@
     Joueur 2 :   k = gauche    o = haut    m = droite    l = bas  (coop)
 
   * Les minuscules et les majuscules fonctionnent (Z, Q, S, D...).
-  * À la fin d'une partie, saisissez votre pseudo pour enregistrer le score.
+  * Au début d'une partie, saisissez votre pseudo (sans espace) pour
+    enregistrer vos scores ; il n'est demandé qu'une seule fois, même en
+    campagne.
 
 --------------------------------------------------------------------------------
   DÉPLACEMENTS ET COLLISIONS

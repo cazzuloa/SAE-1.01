@@ -59,6 +59,13 @@ inline unsigned lireEntier(const std::string & texte, unsigned defaut) {
 }
 
 /**
+ * @brief Sequences VT100 utilisees pour le terminal
+ */
+const std::string kVt100Clear   = "\033[H\033[2J";
+const std::string kVt100Prefixe = "\033[";
+const std::string kVt100Reset   = "\033[0m";
+
+/**
  * @brief Codes de couleurs VT100 utilises pour l'affichage dans le terminal
  */
 const unsigned kReset   (0);
@@ -141,6 +148,55 @@ const unsigned kDimensionMinimale = 5;
  * @brief Largeur interne du cadre des menus (en caracteres, entre les '||')
  */
 const unsigned kLargeurMenu = 60;
+
+/**
+ * @brief Saisie autorisee dans les menus (navigation, validation, acces direct)
+ */
+const std::string kSaisieAutorisee = "zs12345\n\r\033\004";
+
+/**
+ * @brief Touches et choix du menu interactif
+ */
+const char kToucheMenuHaut     = 'z';
+const char kToucheMenuBas      = 's';
+const char kToucheMenuEchap    = '\033';
+const char kToucheMenuCtrlD    = 4;
+const char kToucheFinFlux      = 0;
+const char kTouchePremierChoix = '1';
+const int  kChoixQuitter       = 4;
+
+/**
+ * @brief Dimensions par defaut d'un labyrinthe aleatoire
+ */
+const unsigned kNbLignesDefaut   = 15;
+const unsigned kNbColonnesDefaut = 60;
+
+/**
+ * @brief Directions cardinales (gauche, droite, haut, bas)
+ */
+const unsigned kNbDirections = 4;
+const int kDirAbs[kNbDirections] = {-1, 1, 0, 0};
+const int kDirOrd[kNbDirections] = {0, 0, -1, 1};
+
+/**
+ * @brief Distance de Manhattan d'un contact direct garde/joueur
+ */
+const int kDistanceContact = 1;
+
+/**
+ * @brief Nombre maximal de scores conserves dans le classement
+ */
+const unsigned kTailleTop10 = 10;
+
+/**
+ * @brief Nombre de lignes de lore affichees avant une pause
+ */
+const unsigned kLignesParPauseLore = 3;
+
+/**
+ * @brief Nom du fichier de sauvegarde des scores
+ */
+const std::string kFichierScores = "scores.yaml";
 
 /**
  * @brief Diviseur utilise pour calculer le nombre de passages en plus
