@@ -7,14 +7,14 @@
 <area shape="rect" id="Node000003" href="$jeu_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="698,113,819,140"/>
 <area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="849,127,820,129,819,124,854,126"/>
 <area shape="poly" id="edge15_Node000003_Node000003" title=" " alt="" coords="785,98,776,94,758,92,741,94,732,99,730,104,735,114,730,112,725,105,728,95,740,89,758,87,778,89,790,98"/>
-<area shape="rect" id="Node000004" href="$affichage_8cpp.html#a5d701252befcd5f8435f19af2b61cf42" title="afficherMenuJouer" alt="" coords="344,113,471,140"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="344,113,471,140"/>
 <area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="680,127,472,129,471,124,685,126"/>
-<area shape="rect" id="Node000015" href="$jeu_8h.html#a1c11fde2fd4289cc5f5e6a7f5a0efb3f" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="520,201,650,228"/>
+<area shape="rect" id="Node000015" href="$jeu_8h.html#a93231633eb7d5add0e6d60185fa53d51" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="520,201,650,228"/>
 <area shape="poly" id="edge16_Node000003_Node000015" title=" " alt="" coords="719,147,614,203,612,198,714,148"/>
 <area shape="poly" id="edge12_Node000004_Node000004" title=" " alt="" coords="433,98,425,94,408,92,392,94,383,99,381,104,385,114,380,112,376,105,379,95,390,89,408,87,427,89,438,98"/>
 <area shape="rect" id="Node000005" href="$affichage_8h.html#ae9a4cc4d22060f2bff4aaf01d3811aa9" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="207,29,295,56"/>
 <area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="365,106,277,59,278,54,370,105"/>
-<area shape="rect" id="Node000013" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="228,155,274,181"/>
+<area shape="rect" id="Node000013" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="228,155,274,181"/>
 <area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="337,146,275,165,273,160,342,144"/>
 <area shape="poly" id="edge11_Node000005_Node000003" title=" " alt="" coords="310,49,473,75,650,105,700,116,695,116,649,111,472,80,311,54"/>
 <area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="276,14,268,10,251,8,235,10,226,15,224,20,229,29,223,29,219,21,222,11,233,5,251,3,270,5,281,14"/>
@@ -26,6 +26,6 @@
 <area shape="poly" id="edge17_Node000015_Node000004" title=" " alt="" coords="540,194,436,143,437,138,545,194"/>
 <area shape="poly" id="edge18_Node000015_Node000007" title=" " alt="" coords="502,224,439,230,363,228,283,217,206,196,170,177,139,154,94,110,95,105,142,150,173,173,208,191,284,212,363,222,439,224,507,224"/>
 <area shape="poly" id="edge19_Node000015_Node000015" title=" " alt="" coords="613,186,604,182,585,180,567,182,557,187,555,192,560,202,555,200,550,193,554,183,566,177,585,175,606,177,618,187"/>
-<area shape="rect" id="Node000011" href="$jeu_8cpp.html#a3362de0936ea84e0bb7b673b8132fd1b" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="343,256,472,283"/>
+<area shape="rect" id="Node000011" href="$jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="343,256,472,283"/>
 <area shape="poly" id="edge20_Node000015_Node000011" title=" " alt="" coords="528,233,454,258,453,253,522,233"/>
 </map>

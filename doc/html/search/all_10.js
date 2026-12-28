@@ -9,5 +9,6 @@ var searchData=
   ['touchegauche2_6',['toucheGauche2',['../structparametres.html#a3406e1ccb2df26e327993bee2ac91d08',1,'parametres']]],
   ['touchehaut_7',['toucheHaut',['../structparametres.html#aeba184aaca98be65cd8703bb746465d6',1,'parametres']]],
   ['touchehaut2_8',['toucheHaut2',['../structparametres.html#a25ffa71e0899714b06b40bb3f2714c3d',1,'parametres']]],
-  ['type_2eh_9',['type.h',['../type_8h.html',1,'']]]
+  ['trouverrespawn_9',['trouverRespawn',['../jeu_8cpp.html#a7f015442bdb8e1f215fbede418f5eb6b',1,'jeu.cpp']]],
+  ['type_2eh_10',['type.h',['../type_8h.html',1,'']]]
 ];

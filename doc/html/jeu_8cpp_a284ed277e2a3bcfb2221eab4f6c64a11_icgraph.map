@@ -1,0 +1,21 @@
+<map id="gardeAdjacent" name="gardeAdjacent">
+<area shape="rect" id="Node000001" title="Vrai si un garde est sur une case voisine (4 directions)." alt="" coords="631,92,735,119"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="708,76,700,73,683,71,667,73,658,77,656,83,660,93,655,90,651,83,654,74,665,68,683,65,702,68,713,77"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#a7f015442bdb8e1f215fbede418f5eb6b" title="Cherche la case vide la plus proche pour reapparaitre." alt="" coords="466,92,583,119"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="612,105,583,108,583,103,618,105"/>
+<area shape="poly" id="edge12_Node000002_Node000002" title=" " alt="" coords="547,76,540,73,524,71,510,73,502,77,500,83,504,93,499,90,495,83,498,74,508,68,525,65,542,68,553,77"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#a18b6b216cddeb1e47a7008f829900c0d" title="Retire une vie au joueur et le replace sur une case libre proche de sa case de depart." alt="" coords="342,92,418,119"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="448,106,419,108,419,103,454,105"/>
+<area shape="poly" id="edge11_Node000003_Node000003" title=" " alt="" coords="403,76,396,73,380,71,366,73,358,77,356,83,360,93,355,90,351,83,354,74,364,68,380,65,398,68,408,77"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#acbb3c7651d522797e33396b809bf8bba" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="198,55,278,81"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="324,92,279,81,279,76,330,91"/>
+<area shape="rect" id="Node000011" href="$jeu_8cpp.html#a85cefbdd9c78d671ec2d5483aa99f777" title="Boucle de jeu du mode coop." alt="" coords="183,129,294,156"/>
+<area shape="poly" id="edge9_Node000003_Node000011" title=" " alt="" coords="330,119,292,131,291,126,324,120"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="261,39,254,36,238,33,224,35,216,40,214,46,218,55,213,53,209,46,212,36,222,30,238,28,256,31,266,40"/>
+<area shape="rect" id="Node000005" href="$jeu_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie en mode labyrinthe aléatoire." alt="" coords="25,29,115,56"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="181,61,116,52,115,47,185,58"/>
+<area shape="rect" id="Node000014" href="$jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,80,135,107"/>
+<area shape="poly" id="edge8_Node000004_Node000014" title=" " alt="" coords="181,77,136,86,134,81,185,75"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="97,15,89,10,70,8,53,10,43,15,41,20,46,28,41,29,36,21,39,11,51,5,70,3,90,5,102,13"/>
+<area shape="poly" id="edge10_Node000011_Node000011" title=" " alt="" coords="261,114,254,110,238,108,224,110,216,114,214,120,218,130,213,128,209,121,212,111,222,105,238,103,256,105,266,115"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="attendreEntree" name="attendreEntree">
+<area shape="rect" id="Node000001" title="Affiche une pause simple : une touche pour continuer." alt="" coords="5,29,112,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="36,29,32,21,35,11,44,5,59,3,74,5,84,14,78,14,72,10,58,8,46,10,39,14,37,20,41,29"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e" title="getch" alt="" coords="160,29,213,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="112,40,147,42,141,43,112,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="164,28,160,21,162,11,172,5,186,3,202,5,212,15,206,14,200,10,186,8,174,10,167,14,165,20,168,30"/>
+</map>

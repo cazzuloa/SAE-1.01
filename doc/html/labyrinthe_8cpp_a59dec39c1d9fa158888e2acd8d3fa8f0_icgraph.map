@@ -1,0 +1,8 @@
+<map id="lireCle" name="lireCle">
+<area shape="rect" id="Node000001" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="183,31,241,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="234,15,227,12,212,9,197,11,190,16,188,22,192,31,187,29,183,22,186,12,196,6,212,4,229,7,240,16"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,5,135,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,37,135,33,135,28,170,36"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,56,119,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,52,120,63,119,58,170,51"/>
+</map>

@@ -115,7 +115,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('scores_8cpp.ht
 <div class="textblock"><code>#include &quot;<a class="el" href="scores_8h_source.html">scores.h</a>&quot;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
-<code>#include &lt;sstream&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -123,23 +122,21 @@ Graphe des dépendances par inclusion de scores.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="scores_8cpp__incl.png" border="0" usemap="#asrc_2scores_8cpp" loading="lazy" alt=""/></div>
 <map name="asrc_2scores_8cpp" id="asrc_2scores_8cpp">
-<area shape="rect" title=" " alt="" coords="228,5,335,32"/>
-<area shape="rect" href="scores_8h.html" title=" " alt="" coords="112,80,184,107"/>
-<area shape="poly" title=" " alt="" coords="256,34,186,74,183,70,260,31"/>
+<area shape="rect" title=" " alt="" coords="190,5,298,32"/>
+<area shape="rect" href="scores_8h.html" title=" " alt="" coords="114,80,185,107"/>
+<area shape="poly" title=" " alt="" coords="226,35,180,72,176,68,229,31"/>
 <area shape="rect" title=" " alt="" coords="5,304,59,331"/>
-<area shape="poly" title=" " alt="" coords="225,28,163,46,130,61,102,82,82,104,66,130,46,187,36,243,34,289,29,288,31,242,41,185,61,127,78,101,98,78,128,57,161,41,229,24"/>
+<area shape="poly" title=" " alt="" coords="188,34,145,53,123,66,103,82,84,105,68,131,48,188,38,244,34,289,29,288,32,243,42,186,64,128,79,102,99,78,120,62,143,48,192,31"/>
 <area shape="rect" title=" " alt="" coords="215,229,273,256"/>
-<area shape="poly" title=" " alt="" coords="280,30,272,80,250,215,246,213,267,80,277,35"/>
+<area shape="poly" title=" " alt="" coords="246,31,247,215,241,214,242,34"/>
 <area shape="rect" title=" " alt="" coords="282,80,356,107"/>
-<area shape="poly" title=" " alt="" coords="288,30,308,67,303,66,287,35"/>
+<area shape="poly" title=" " alt="" coords="257,30,298,69,292,70,257,35"/>
 <area shape="rect" title=" " alt="" coords="379,80,445,107"/>
-<area shape="poly" title=" " alt="" coords="304,30,378,71,373,73,304,35"/>
-<area shape="rect" title=" " alt="" coords="468,80,537,107"/>
-<area shape="poly" title=" " alt="" coords="320,30,456,75,451,77,320,35"/>
+<area shape="poly" title=" " alt="" coords="273,30,371,73,366,74,273,35"/>
 <area shape="rect" href="type_8h.html" title=" " alt="" coords="98,155,155,181"/>
-<area shape="poly" title=" " alt="" coords="145,105,137,141,132,139,143,110"/>
-<area shape="poly" title=" " alt="" coords="130,109,110,130,89,156,71,190,57,226,40,290,35,288,52,224,66,188,84,153,106,126,133,105"/>
-<area shape="poly" title=" " alt="" coords="157,105,230,216,225,217,155,110"/>
+<area shape="poly" title=" " alt="" coords="147,105,138,141,133,139,144,110"/>
+<area shape="poly" title=" " alt="" coords="131,109,111,130,89,156,71,190,57,226,40,289,35,288,52,224,66,188,84,153,107,126,134,105"/>
+<area shape="poly" title=" " alt="" coords="159,105,230,216,225,216,156,110"/>
 <area shape="rect" href="constantes_8h.html" title=" " alt="" coords="94,229,191,256"/>
 <area shape="poly" title=" " alt="" coords="130,179,139,215,134,214,128,184"/>
 <area shape="poly" title=" " alt="" coords="118,180,85,231,48,292,44,289,80,228,115,184"/>
@@ -217,19 +214,22 @@ Voici le graphe d'appel pour cette fonction :</div>
 <div class="dyncontent">
 <div class="center"><img src="scores_8cpp_a0490ac0797b841ff30a29f9259702cb1_cgraph.png" border="0" usemap="#ascores_8cpp_a0490ac0797b841ff30a29f9259702cb1_cgraph" loading="lazy" alt=""/></div>
 <map name="ascores_8cpp_a0490ac0797b841ff30a29f9259702cb1_cgraph" id="ascores_8cpp_a0490ac0797b841ff30a29f9259702cb1_cgraph">
-<area shape="rect" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="5,104,111,131"/>
+<area shape="rect" title="Charge les scores depuis un fichier YAML (voir scores.h)." alt="" coords="5,141,111,168"/>
 <area shape="rect" href="scores_8h.html#ac21e09daa9369669283c2bcd3a154e11" title="Charge les scores depuis un fichier YAML." alt="" coords="185,29,290,56"/>
-<area shape="poly" title=" " alt="" coords="83,101,158,66,178,60,173,63,160,70,86,106"/>
+<area shape="poly" title=" " alt="" coords="69,139,107,103,157,66,172,60,168,64,160,70,110,107,74,143"/>
 <area shape="rect" href="constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="192,104,284,131"/>
-<area shape="poly" title=" " alt="" coords="111,115,178,116,174,119,112,120"/>
-<area shape="rect" href="scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="159,179,317,205"/>
-<area shape="poly" title=" " alt="" coords="93,129,192,171,188,174,92,134"/>
-<area shape="poly" title=" " alt="" coords="207,29,202,21,205,11,218,5,238,3,259,5,272,14,267,14,258,10,238,8,219,10,209,15,207,20,212,29"/>
+<area shape="poly" title=" " alt="" coords="110,141,178,128,174,132,112,146"/>
+<area shape="rect" href="constantes_8h.html#abf1e9919899620d783d9cf20dc282138" title="Lit un entier positif dans une chaine, sans exception." alt="" coords="202,179,274,205"/>
+<area shape="poly" title=" " alt="" coords="111,163,189,180,184,183,111,168"/>
+<area shape="rect" href="scores_8cpp.html#a0c70f8d42e39c5e8233e0d14023b1147" title="Extrait la valeur (après &quot;cle:&quot;) d&#39;une ligne YAML." alt="" coords="159,253,317,280"/>
+<area shape="poly" title=" " alt="" coords="82,166,204,243,200,246,81,171"/>
+<area shape="poly" title=" " alt="" coords="207,29,202,21,205,11,218,5,238,3,259,5,272,14,267,15,258,10,238,8,219,10,209,15,207,20,212,29"/>
 <area shape="poly" title=" " alt="" coords="207,103,202,95,205,86,218,79,238,77,259,80,272,89,267,89,258,85,238,83,219,85,209,89,207,95,212,104"/>
 <area shape="rect" href="constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="365,104,473,131"/>
-<area shape="poly" title=" " alt="" coords="284,115,352,117,347,118,285,120"/>
-<area shape="poly" title=" " alt="" coords="388,103,383,95,386,86,399,79,419,77,441,80,454,89,449,88,439,85,419,83,400,85,390,89,388,95,393,104"/>
-<area shape="poly" title=" " alt="" coords="207,177,202,170,205,160,218,154,238,152,259,155,272,164,267,163,258,160,238,157,219,159,209,164,207,169,212,179"/>
+<area shape="poly" title=" " alt="" coords="284,115,352,116,347,118,285,120"/>
+<area shape="poly" title=" " alt="" coords="388,103,383,95,386,86,399,79,419,77,441,80,454,89,449,89,439,85,419,83,400,85,390,89,388,95,393,104"/>
+<area shape="poly" title=" " alt="" coords="207,178,202,170,205,160,218,154,238,152,259,155,272,163,267,163,258,160,238,157,219,159,209,164,207,169,212,179"/>
+<area shape="poly" title=" " alt="" coords="207,252,202,245,205,235,218,229,238,227,259,229,272,238,267,238,258,234,238,232,219,234,209,239,207,244,212,254"/>
 </map>
 </div>
 

@@ -1,4 +1,7 @@
 <map id="lireChaineApresDeuxPoints" name="lireChaineApresDeuxPoints">
 <area shape="rect" id="Node000001" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="5,29,187,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="65,28,59,21,63,11,76,5,96,3,118,5,131,14,125,14,116,10,96,8,77,10,67,15,65,20,70,29"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="63,28,58,21,62,11,75,5,96,3,119,5,132,14,127,14,117,10,96,8,76,10,66,15,63,20,69,29"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="235,29,334,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="187,40,222,43,216,43,187,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="252,28,246,21,250,11,263,5,284,3,307,5,320,14,315,14,305,10,284,8,265,10,254,15,252,20,257,30"/>
 </map>

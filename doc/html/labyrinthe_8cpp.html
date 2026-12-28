@@ -160,35 +160,32 @@ Graphe des dépendances par inclusion de labyrinthe.cpp:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Fonctions</h2></td></tr>
-<tr class="memitem:aa81605b420309499a2c95fa89ca91813" id="r_aa81605b420309499a2c95fa89ca91813"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aa81605b420309499a2c95fa89ca91813">lireEntierApresDeuxPoints</a> (const string &amp;ligne<a class="el" href="type_8h.html#ad8fddd09ea2a6e2cc763ea29c804d1a9">ligne</a>, bool &amp;ok)</td></tr>
-<tr class="memdesc:aa81605b420309499a2c95fa89ca91813"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrait l'entier situé après le ':' d'une ligne YAML.  <br /></td></tr>
+<tr class="memitem:a014d33c3da2c25c01502d204ec8f0538" id="r_a014d33c3da2c25c01502d204ec8f0538"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a014d33c3da2c25c01502d204ec8f0538">nettoyerLigne</a> (const string &amp;ligne<a class="el" href="type_8h.html#ad8fddd09ea2a6e2cc763ea29c804d1a9">ligne</a>)</td></tr>
+<tr class="memdesc:a014d33c3da2c25c01502d204ec8f0538"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retire les espaces et tabulations en debut et en fin de chaine.  <br /></td></tr>
+<tr class="memitem:a59dec39c1d9fa158888e2acd8d3fa8f0" id="r_a59dec39c1d9fa158888e2acd8d3fa8f0"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a59dec39c1d9fa158888e2acd8d3fa8f0">lireCle</a> (const string &amp;ligne<a class="el" href="type_8h.html#ad8fddd09ea2a6e2cc763ea29c804d1a9">ligne</a>)</td></tr>
+<tr class="memdesc:a59dec39c1d9fa158888e2acd8d3fa8f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrait la cle (avant le ':') d'une ligne YAML.  <br /></td></tr>
+<tr class="memitem:ad9bae92ec21390e0a924f48ead87a631" id="r_ad9bae92ec21390e0a924f48ead87a631"><td class="memItemLeft">static unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ad9bae92ec21390e0a924f48ead87a631">lireEntierApresDeuxPoints</a> (const string &amp;ligne<a class="el" href="type_8h.html#ad8fddd09ea2a6e2cc763ea29c804d1a9">ligne</a>, bool &amp;ok)</td></tr>
+<tr class="memdesc:ad9bae92ec21390e0a924f48ead87a631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrait l'entier situe apres le ':' d'une ligne YAML.  <br /></td></tr>
 <tr class="memitem:aa620075e81713c56787a29cdb8777b20" id="r_aa620075e81713c56787a29cdb8777b20"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#aa620075e81713c56787a29cdb8777b20">lireChaineApresDeuxPoints</a> (const string &amp;ligne<a class="el" href="type_8h.html#ad8fddd09ea2a6e2cc763ea29c804d1a9">ligne</a>)</td></tr>
 <tr class="memdesc:aa620075e81713c56787a29cdb8777b20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrait la chaine situee apres le ':' d'une ligne YAML.  <br /></td></tr>
+<tr class="memitem:aee16a9ff81045ea9051c81bd84fb46b5" id="r_aee16a9ff81045ea9051c81bd84fb46b5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aee16a9ff81045ea9051c81bd84fb46b5">estValide</a> (const <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, const <a class="el" href="structposition.html">position</a> &amp;p, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
+<tr class="memdesc:aee16a9ff81045ea9051c81bd84fb46b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vérifie qu'une position est dans la grille et n'est pas un mur (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 <tr class="memitem:a47933e9570e85528960275a988461c91" id="r_a47933e9570e85528960275a988461c91"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a47933e9570e85528960275a988461c91">initJeuFichier</a> (const string &amp;nomFichier, <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, <a class="el" href="structposition.html">position</a> &amp;posJoueur, <a class="el" href="structposition.html">position</a> &amp;posDrapeau, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
 <tr class="memdesc:a47933e9570e85528960275a988461c91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Charge un niveau depuis un fichier YAML (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
-<tr class="memitem:abac1c30c7b3538c23659f56fda991695" id="r_abac1c30c7b3538c23659f56fda991695"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abac1c30c7b3538c23659f56fda991695">initLabyFixe</a> (<a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat)</td></tr>
-<tr class="memdesc:abac1c30c7b3538c23659f56fda991695"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise une grille de labyrinthe fixe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
-<tr class="memitem:a20881c9d1ff07156510a6b656882c1a6" id="r_a20881c9d1ff07156510a6b656882c1a6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a20881c9d1ff07156510a6b656882c1a6">estValide</a> (int ord, int abs, unsigned nbLignes, unsigned nbColonnes)</td></tr>
-<tr class="memdesc:a20881c9d1ff07156510a6b656882c1a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).  <br /></td></tr>
 <tr class="memitem:ae913f326bb9f4c0023e2cbb392e44cc0" id="r_ae913f326bb9f4c0023e2cbb392e44cc0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae913f326bb9f4c0023e2cbb392e44cc0">genererLabyrinthe</a> (<a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, unsigned nbligne, unsigned nbColumn, <a class="el" href="structposition.html">position</a> &amp;posJoueur, <a class="el" href="structposition.html">position</a> &amp;posDrapeau, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
 <tr class="memdesc:ae913f326bb9f4c0023e2cbb392e44cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Génère un labyrinthe aléatoire.  <br /></td></tr>
-<tr class="memitem:ae8bf06cc4117de440ddd1c5b4d5747d1" id="r_ae8bf06cc4117de440ddd1c5b4d5747d1"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae8bf06cc4117de440ddd1c5b4d5747d1">caseLibre</a> (const <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, const <a class="el" href="structposition.html">position</a> &amp;p, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
-<tr class="memdesc:ae8bf06cc4117de440ddd1c5b4d5747d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifie qu'une position du YAML est dans la grille et n'est pas un mur.  <br /></td></tr>
 <tr class="memitem:a26d839dc9728488b583a177cf39977a4" id="r_a26d839dc9728488b583a177cf39977a4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a26d839dc9728488b583a177cf39977a4">initJeuCoopFichier</a> (const string &amp;nomFichier, <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, <a class="el" href="structposition.html">position</a> &amp;posJ1, <a class="el" href="structposition.html">position</a> &amp;posJ2, <a class="el" href="structposition.html">position</a> &amp;posDrapeau, <a class="el" href="structetatCoop.html">etatCoop</a> &amp;etat, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
 <tr class="memdesc:a26d839dc9728488b583a177cf39977a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Charge un niveau coop : joueur2, pierres '@' et portes 'D'.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
-<a id="ae8bf06cc4117de440ddd1c5b4d5747d1" name="ae8bf06cc4117de440ddd1c5b4d5747d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae8bf06cc4117de440ddd1c5b4d5747d1">&#9670;&#160;</a></span>caseLibre()</h2>
+<a id="aee16a9ff81045ea9051c81bd84fb46b5" name="aee16a9ff81045ea9051c81bd84fb46b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee16a9ff81045ea9051c81bd84fb46b5">&#9670;&#160;</a></span>estValide()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool caseLibre </td>
+          <td class="memname">bool estValide </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mat</em></span>, </td>
         </tr>
@@ -203,102 +200,40 @@ Fonctions</h2></td></tr>
           <td class="paramtype">const <a class="el" href="structparametres.html">parametres</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Verifie qu'une position du YAML est dans la grille et n'est pas un mur. </p>
-<div class="dynheader">
-Voici le graphe d'appel pour cette fonction :</div>
-<div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_cgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_cgraph" id="alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_cgraph">
-<area shape="rect" title="Verifie qu&#39;une position du YAML est dans la grille et n&#39;est pas un mur." alt="" coords="5,29,83,56"/>
-<area shape="poly" title=" " alt="" coords="29,28,28,12,34,5,44,3,54,5,60,14,55,14,51,10,44,8,37,10,33,14,34,29"/>
-</map>
-</div>
-<div class="dynheader">
-Voici le graphe des appelants de cette fonction :</div>
-<div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_icgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_icgraph" id="alabyrinthe_8cpp_ae8bf06cc4117de440ddd1c5b4d5747d1_icgraph">
-<area shape="rect" title="Verifie qu&#39;une position du YAML est dans la grille et n&#39;est pas un mur." alt="" coords="183,29,260,56"/>
-<area shape="poly" title=" " alt="" coords="245,14,238,10,221,8,206,10,198,14,196,20,200,30,195,28,190,21,194,11,204,5,221,3,240,5,251,15"/>
-<area shape="rect" href="labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,29,135,56"/>
-<area shape="poly" title=" " alt="" coords="164,43,135,45,135,40,170,42"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a20881c9d1ff07156510a6b656882c1a6" name="a20881c9d1ff07156510a6b656882c1a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20881c9d1ff07156510a6b656882c1a6">&#9670;&#160;</a></span>estValide()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool estValide </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ord</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>abs</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbLignes</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbColonnes</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
-<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe.</p>
-<p>Vérifie qu'une case se trouve à l'intérieur du labyrinthe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).</p>
+<p>Vérifie qu'une position est dans la grille et n'est pas un mur (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
+<p>Vérifie qu'une position est dans la grille et n'est pas un mur.</p>
+<p>Vérifie qu'une position est dans la grille et n'est pas un mur (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>).</p>
 <dl class="params"><dt>Paramètres</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ord</td><td>Ordonnée de la case à tester </td></tr>
-    <tr><td class="paramname">abs</td><td>Abscisse de la case à tester </td></tr>
-    <tr><td class="paramname">nbLignes</td><td>Nombre de lignes du labyrinthe </td></tr>
-    <tr><td class="paramname">nbColonnes</td><td>Nombre de colonnes du labyrinthe </td></tr>
+    <tr><td class="paramname">mat</td><td>Grille du labyrinthe </td></tr>
+    <tr><td class="paramname">p</td><td>Position a tester </td></tr>
+    <tr><td class="paramname">params</td><td>Parametres (symbole du mur) </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Renvoie</dt><dd>true si la case est intérieure (hors des murs de bordure) </dd></dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true si la position est jouable, false sinon </dd></dl>
 <div class="dynheader">
 Voici le graphe d'appel pour cette fonction :</div>
 <div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_cgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_cgraph" id="alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_cgraph">
-<area shape="rect" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe (voir labyrinthe.h)." alt="" coords="5,29,80,56"/>
+<div class="center"><img src="labyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_cgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_cgraph" id="alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_cgraph">
+<area shape="rect" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur (voir labyrinthe.h)." alt="" coords="5,29,80,56"/>
 <area shape="poly" title=" " alt="" coords="28,28,27,12,33,5,43,3,52,5,58,14,53,14,49,10,42,8,36,10,32,14,33,29"/>
 </map>
 </div>
 <div class="dynheader">
 Voici le graphe des appelants de cette fonction :</div>
 <div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_icgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_icgraph" id="alabyrinthe_8cpp_a20881c9d1ff07156510a6b656882c1a6_icgraph">
-<area shape="rect" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe (voir labyrinthe.h)." alt="" coords="329,31,403,57"/>
-<area shape="poly" title=" " alt="" coords="387,15,381,12,366,9,353,11,345,16,344,22,347,31,342,29,338,22,341,13,351,6,366,4,383,7,393,16"/>
-<area shape="rect" href="labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="183,31,281,57"/>
-<area shape="poly" title=" " alt="" coords="311,44,281,47,281,41,316,44"/>
-<area shape="poly" title=" " alt="" coords="253,15,246,12,232,9,218,11,211,16,209,22,213,31,208,29,204,22,207,13,216,6,232,4,248,7,258,16"/>
-<area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,5,119,32"/>
-<area shape="poly" title=" " alt="" coords="165,35,119,29,119,24,170,33"/>
-<area shape="rect" href="jeu_8cpp.html#a3362de0936ea84e0bb7b673b8132fd1b" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
-<area shape="poly" title=" " alt="" coords="165,55,136,62,135,57,170,54"/>
+<div class="center"><img src="labyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_icgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_icgraph" id="alabyrinthe_8cpp_aee16a9ff81045ea9051c81bd84fb46b5_icgraph">
+<area shape="rect" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur (voir labyrinthe.h)." alt="" coords="183,31,257,57"/>
+<area shape="poly" title=" " alt="" coords="244,15,236,12,220,9,205,11,196,16,194,21,199,31,194,29,189,22,192,12,203,6,220,4,238,7,249,16"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,5,135,32"/>
+<area shape="poly" title=" " alt="" coords="165,36,135,32,135,27,170,35"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,56,119,83"/>
+<area shape="poly" title=" " alt="" coords="165,53,120,64,119,58,170,52"/>
 </map>
 </div>
 
@@ -384,17 +319,17 @@ Voici le graphe des appelants de cette fonction :</div>
 <area shape="poly" title=" " alt="" coords="744,29,736,25,719,23,702,25,694,29,692,35,696,44,691,43,686,35,690,26,701,20,719,17,738,20,750,29"/>
 <area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="508,5,606,32"/>
 <area shape="poly" title=" " alt="" coords="652,43,607,33,606,28,657,42"/>
-<area shape="rect" href="jeu_8cpp.html#a3362de0936ea84e0bb7b673b8132fd1b" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="492,56,622,83"/>
+<area shape="rect" href="jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="492,56,622,83"/>
 <area shape="poly" title=" " alt="" coords="652,63,623,67,622,62,657,61"/>
 <area shape="poly" title=" " alt="" coords="744,103,736,100,719,97,702,99,694,104,692,109,696,119,691,117,686,110,690,100,701,94,719,92,738,95,750,104"/>
-<area shape="rect" href="affichage_8cpp.html#a5d701252befcd5f8435f19af2b61cf42" title="afficherMenuJouer" alt="" coords="493,237,621,264"/>
+<area shape="rect" href="affichage_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="493,237,621,264"/>
 <area shape="poly" title=" " alt="" coords="690,153,578,239,576,235,685,156"/>
 <area shape="rect" href="jeu_8h.html#ad98c28d4d07de03c73c43c69b1b1c299" title="Déplace un garde d&#39;une case vers le joueur le plus proche." alt="" coords="5,249,107,276"/>
 <area shape="poly" title=" " alt="" coords="656,120,558,107,429,100,360,103,290,112,221,128,156,153,125,173,100,200,67,250,62,247,96,197,122,169,153,148,219,123,289,107,359,98,429,95,558,102,661,119"/>
 <area shape="poly" title=" " alt="" coords="582,222,574,218,557,216,541,218,532,223,530,228,535,238,530,236,525,229,528,219,539,213,557,211,576,213,587,222"/>
 <area shape="rect" href="affichage_8h.html#ae9a4cc4d22060f2bff4aaf01d3811aa9" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="356,312,444,339"/>
 <area shape="poly" title=" " alt="" coords="516,270,431,314,429,309,511,272"/>
-<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance la partie choisie." alt="" coords="378,187,423,213"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="378,187,423,213"/>
 <area shape="poly" title=" " alt="" coords="496,232,423,210,424,205,501,232"/>
 <area shape="poly" title=" " alt="" coords="425,296,417,293,400,291,384,293,376,297,373,303,378,313,373,311,368,303,371,294,382,288,400,285,419,288,431,297"/>
 <area shape="rect" href="affichage_8cpp.html#ae43f22944504c82069f72193265b6732" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="187,312,276,339"/>
@@ -469,25 +404,33 @@ Voici le graphe d'appel pour cette fonction :</div>
 <div class="dyncontent">
 <div class="center"><img src="labyrinthe_8cpp_a26d839dc9728488b583a177cf39977a4_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_a26d839dc9728488b583a177cf39977a4_cgraph" loading="lazy" alt=""/></div>
 <map name="alabyrinthe_8cpp_a26d839dc9728488b583a177cf39977a4_cgraph" id="alabyrinthe_8cpp_a26d839dc9728488b583a177cf39977a4_cgraph">
-<area shape="rect" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,179,135,205"/>
-<area shape="rect" href="labyrinthe_8cpp.html#ae8bf06cc4117de440ddd1c5b4d5747d1" title="Verifie qu&#39;une position du YAML est dans la grille et n&#39;est pas un mur." alt="" coords="235,29,312,56"/>
-<area shape="poly" title=" " alt="" coords="78,177,118,123,147,92,181,66,222,50,218,54,184,70,151,96,122,126,82,180"/>
-<area shape="rect" href="constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="227,104,320,131"/>
-<area shape="poly" title=" " alt="" coords="98,176,182,140,214,132,210,135,184,145,101,180"/>
+<area shape="rect" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,253,135,280"/>
+<area shape="rect" href="constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="227,29,320,56"/>
+<area shape="poly" title=" " alt="" coords="72,252,85,215,106,165,138,112,158,87,181,66,214,51,210,55,184,70,162,91,142,115,111,167,90,217,77,254"/>
+<area shape="rect" href="labyrinthe_8cpp.html#aee16a9ff81045ea9051c81bd84fb46b5" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur." alt="" coords="236,104,310,131"/>
+<area shape="poly" title=" " alt="" coords="78,251,118,197,147,167,181,140,223,125,219,128,184,145,151,171,122,201,82,254"/>
 <area shape="rect" href="labyrinthe_8h.html#a012618bac33b7ff5631e537f227bca7a" title="Charge un niveau coop : contient joueur2 et pierres magiques." alt="" coords="209,179,338,205"/>
-<area shape="poly" title=" " alt="" coords="134,189,195,191,191,193,136,195"/>
+<area shape="poly" title=" " alt="" coords="98,251,182,215,206,209,202,212,184,220,101,255"/>
 <area shape="rect" href="labyrinthe_8cpp.html#aa620075e81713c56787a29cdb8777b20" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,253,364,280"/>
-<area shape="poly" title=" " alt="" coords="109,203,222,246,218,249,108,209"/>
-<area shape="rect" href="labyrinthe_8cpp.html#aa81605b420309499a2c95fa89ca91813" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="186,328,360,355"/>
-<area shape="poly" title=" " alt="" coords="85,203,129,244,184,290,232,320,227,320,181,294,125,248,84,208"/>
-<area shape="poly" title=" " alt="" coords="240,29,235,21,239,11,252,5,273,3,296,5,310,14,305,15,295,10,273,8,253,10,242,15,240,20,245,29"/>
-<area shape="poly" title=" " alt="" coords="240,103,235,95,239,86,252,79,273,77,296,80,310,88,305,89,295,85,273,83,253,85,242,89,240,95,245,104"/>
-<area shape="rect" href="constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="412,104,520,131"/>
-<area shape="poly" title=" " alt="" coords="319,115,399,116,394,118,320,120"/>
-<area shape="poly" title=" " alt="" coords="433,103,427,95,431,86,445,79,466,77,489,80,503,89,498,89,488,85,466,83,446,85,435,89,433,95,438,104"/>
-<area shape="poly" title=" " alt="" coords="240,178,235,170,239,160,252,154,273,152,296,155,310,163,305,164,295,160,273,157,253,159,242,164,240,169,245,179"/>
-<area shape="poly" title=" " alt="" coords="240,252,235,245,239,235,252,229,273,227,296,229,310,238,305,238,295,234,273,232,253,234,242,239,240,244,245,254"/>
-<area shape="poly" title=" " alt="" coords="240,326,235,319,239,310,252,303,273,301,296,304,310,313,305,312,295,309,273,307,253,309,242,313,240,319,245,329"/>
+<area shape="poly" title=" " alt="" coords="134,264,169,265,165,268,136,269"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="416,304,516,331"/>
+<area shape="poly" title=" " alt="" coords="125,278,183,289,299,303,404,313,399,315,298,309,182,295,127,283"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a59dec39c1d9fa158888e2acd8d3fa8f0" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="244,379,302,405"/>
+<area shape="poly" title=" " alt="" coords="94,278,239,368,235,371,93,283"/>
+<area shape="rect" href="labyrinthe_8cpp.html#ad9bae92ec21390e0a924f48ead87a631" title="Extrait l&#39;entier situe apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="186,453,360,480"/>
+<area shape="poly" title=" " alt="" coords="79,278,121,342,150,380,184,415,228,446,223,446,181,419,146,384,116,345,78,283"/>
+<area shape="poly" title=" " alt="" coords="240,29,235,21,239,11,252,5,273,3,296,5,310,13,305,15,295,10,273,8,253,10,242,15,240,20,245,29"/>
+<area shape="rect" href="constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="412,29,520,56"/>
+<area shape="poly" title=" " alt="" coords="319,40,399,41,394,44,321,45"/>
+<area shape="poly" title=" " alt="" coords="433,29,427,21,431,11,445,5,466,3,489,5,503,14,498,14,488,10,466,8,446,10,435,15,433,20,438,29"/>
+<area shape="poly" title=" " alt="" coords="240,104,235,95,239,86,252,79,273,77,296,80,310,88,305,89,295,85,273,83,253,85,242,89,240,95,245,103"/>
+<area shape="poly" title=" " alt="" coords="240,178,235,170,239,160,252,154,273,152,296,155,310,163,305,164,295,160,273,157,253,159,242,164,240,169,245,178"/>
+<area shape="poly" title=" " alt="" coords="240,253,235,245,239,235,252,229,273,227,296,229,310,238,305,238,295,234,273,232,253,234,242,239,240,244,245,253"/>
+<area shape="poly" title=" " alt="" coords="327,278,404,300,399,301,327,283"/>
+<area shape="poly" title=" " alt="" coords="433,303,427,295,431,286,445,279,466,277,489,280,503,289,498,289,488,285,466,283,446,285,435,289,433,295,438,304"/>
+<area shape="poly" title=" " alt="" coords="302,378,413,338,418,336,304,383"/>
+<area shape="poly" title=" " alt="" coords="241,378,235,371,238,361,251,354,273,352,298,355,311,365,306,365,296,360,273,357,253,359,242,364,240,370,246,380"/>
+<area shape="poly" title=" " alt="" coords="240,452,235,445,239,435,252,429,273,427,296,429,310,438,305,438,295,434,273,432,253,434,242,439,240,444,245,454"/>
 </map>
 </div>
 
@@ -533,75 +476,35 @@ Voici le graphe d'appel pour cette fonction :</div>
 <div class="dyncontent">
 <div class="center"><img src="labyrinthe_8cpp_a47933e9570e85528960275a988461c91_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_a47933e9570e85528960275a988461c91_cgraph" loading="lazy" alt=""/></div>
 <map name="alabyrinthe_8cpp_a47933e9570e85528960275a988461c91_cgraph" id="alabyrinthe_8cpp_a47933e9570e85528960275a988461c91_cgraph">
-<area shape="rect" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="5,141,104,168"/>
-<area shape="rect" href="constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="193,48,285,75"/>
-<area shape="poly" title=" " alt="" coords="81,139,150,103,199,80,195,84,153,108,84,143"/>
-<area shape="rect" href="labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="190,141,288,168"/>
-<area shape="poly" title=" " alt="" coords="103,152,176,153,172,156,105,157"/>
-<area shape="rect" href="labyrinthe_8cpp.html#aa81605b420309499a2c95fa89ca91813" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="152,216,326,243"/>
-<area shape="poly" title=" " alt="" coords="90,166,192,208,188,211,89,171"/>
-<area shape="poly" title=" " alt="" coords="207,47,202,39,206,30,218,23,239,21,261,24,274,32,269,33,259,29,239,27,220,29,209,33,207,39,212,48"/>
+<area shape="rect" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="5,216,104,243"/>
+<area shape="rect" href="constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="193,29,285,56"/>
+<area shape="poly" title=" " alt="" coords="58,215,69,184,88,144,115,102,150,66,179,52,176,56,153,70,119,105,93,147,74,186,63,217"/>
+<area shape="rect" href="labyrinthe_8cpp.html#aee16a9ff81045ea9051c81bd84fb46b5" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur." alt="" coords="202,104,276,131"/>
+<area shape="poly" title=" " alt="" coords="65,214,101,177,150,140,189,126,185,130,153,145,104,181,70,217"/>
+<area shape="rect" href="labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="190,179,288,205"/>
+<area shape="poly" title=" " alt="" coords="103,217,176,203,173,207,105,222"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a59dec39c1d9fa158888e2acd8d3fa8f0" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="210,253,268,280"/>
+<area shape="poly" title=" " alt="" coords="104,237,197,256,192,259,104,242"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="386,279,486,305"/>
+<area shape="poly" title=" " alt="" coords="71,240,107,268,129,280,152,289,209,301,267,305,322,304,374,302,369,303,323,309,267,311,208,306,151,295,127,285,104,272,71,246"/>
+<area shape="rect" href="labyrinthe_8cpp.html#ad9bae92ec21390e0a924f48ead87a631" title="Extrait l&#39;entier situe apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="152,379,326,405"/>
+<area shape="poly" title=" " alt="" coords="67,241,104,285,153,334,202,370,197,371,150,338,100,288,66,246"/>
+<area shape="poly" title=" " alt="" coords="207,29,202,21,206,11,218,5,239,3,261,5,274,13,269,15,259,10,239,8,220,10,209,15,207,20,212,29"/>
 <area shape="rect" href="constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="382,29,490,56"/>
-<area shape="poly" title=" " alt="" coords="285,54,369,48,364,50,286,60"/>
-<area shape="poly" title=" " alt="" coords="406,28,401,21,405,11,417,5,436,3,457,5,469,14,464,14,455,10,436,8,418,10,409,15,407,20,412,29"/>
-<area shape="poly" title=" " alt="" coords="207,140,202,133,206,123,218,117,239,115,261,117,274,126,269,126,259,122,239,120,220,122,209,127,207,132,212,141"/>
-<area shape="rect" href="labyrinthe_8cpp.html#a20881c9d1ff07156510a6b656882c1a6" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe." alt="" coords="399,104,473,131"/>
-<area shape="poly" title=" " alt="" coords="288,143,387,126,382,128,289,148"/>
+<area shape="poly" title=" " alt="" coords="284,40,369,41,364,44,286,45"/>
+<area shape="poly" title=" " alt="" coords="406,29,401,21,405,11,417,5,436,3,457,5,469,14,464,14,455,10,436,8,418,10,409,15,407,20,412,29"/>
+<area shape="poly" title=" " alt="" coords="207,104,202,95,206,86,218,79,239,77,261,80,274,88,269,89,259,85,239,83,220,85,209,89,207,95,212,104"/>
+<area shape="poly" title=" " alt="" coords="207,178,202,170,206,160,218,154,239,152,261,155,274,163,269,164,259,160,239,157,220,159,209,164,207,169,212,178"/>
 <area shape="rect" href="labyrinthe_8cpp.html#ae913f326bb9f4c0023e2cbb392e44cc0" title="genererLabyrinthe" alt="" coords="374,179,498,205"/>
-<area shape="poly" title=" " alt="" coords="288,161,361,177,356,178,288,167"/>
-<area shape="rect" href="labyrinthe_8cpp.html#abac1c30c7b3538c23659f56fda991695" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="390,253,482,280"/>
-<area shape="poly" title=" " alt="" coords="289,163,327,178,409,243,403,243,325,182,288,168"/>
-<area shape="poly" title=" " alt="" coords="406,103,401,95,405,86,417,80,436,77,457,80,469,89,464,89,455,85,436,83,418,85,409,89,407,95,411,104"/>
-<area shape="poly" title=" " alt="" coords="406,177,401,170,405,160,417,154,436,152,457,155,469,164,464,163,455,160,436,157,418,159,409,164,407,169,411,179"/>
+<area shape="poly" title=" " alt="" coords="288,189,361,191,356,193,289,195"/>
+<area shape="poly" title=" " alt="" coords="406,178,401,170,405,160,417,154,436,152,457,155,469,163,464,163,455,160,436,157,418,159,409,164,407,169,412,179"/>
 <area shape="rect" href="chemin_8cpp.html#af812127a9d72c8e8003c6049993b08b0" title="Calcule le nombre de deplacements minimaux entre deux positions." alt="" coords="546,179,669,205"/>
-<area shape="poly" title=" " alt="" coords="499,189,533,192,528,192,499,195"/>
+<area shape="poly" title=" " alt="" coords="498,189,533,191,528,193,499,195"/>
 <area shape="poly" title=" " alt="" coords="578,177,573,170,576,160,588,154,608,152,628,155,640,164,635,163,626,160,607,157,590,159,580,164,578,169,583,179"/>
-<area shape="poly" title=" " alt="" coords="407,252,401,245,405,235,417,229,436,227,457,229,469,239,464,238,455,234,436,232,418,234,409,239,407,244,411,254"/>
-<area shape="poly" title=" " alt="" coords="207,215,202,207,206,198,218,191,239,189,261,192,274,201,269,201,259,197,239,195,220,197,209,201,207,207,212,216"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="abac1c30c7b3538c23659f56fda991695" name="abac1c30c7b3538c23659f56fda991695"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abac1c30c7b3538c23659f56fda991695">&#9670;&#160;</a></span>initLabyFixe()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void initLabyFixe </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mat</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Initialise une grille de labyrinthe fixe (voir <a class="el" href="labyrinthe_8h.html">labyrinthe.h</a>). </p>
-<div class="dynheader">
-Voici le graphe d'appel pour cette fonction :</div>
-<div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_cgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_cgraph" id="alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_cgraph">
-<area shape="rect" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="5,29,97,56"/>
-<area shape="poly" title=" " alt="" coords="34,29,31,20,33,11,40,5,51,3,63,5,70,14,64,14,60,10,51,8,42,10,38,14,37,20,39,29"/>
-</map>
-</div>
-<div class="dynheader">
-Voici le graphe des appelants de cette fonction :</div>
-<div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_icgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_icgraph" id="alabyrinthe_8cpp_abac1c30c7b3538c23659f56fda991695_icgraph">
-<area shape="rect" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="329,31,420,57"/>
-<area shape="poly" title=" " alt="" coords="397,15,390,12,375,9,360,11,352,16,351,22,354,31,350,29,345,22,348,12,358,6,375,4,392,7,403,16"/>
-<area shape="rect" href="labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="183,31,281,57"/>
-<area shape="poly" title=" " alt="" coords="311,44,282,47,281,41,316,44"/>
-<area shape="poly" title=" " alt="" coords="254,15,247,12,232,9,217,11,210,16,208,22,212,31,207,29,202,22,205,12,216,6,232,4,249,7,260,16"/>
-<area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,5,119,32"/>
-<area shape="poly" title=" " alt="" coords="165,35,119,29,119,24,170,33"/>
-<area shape="rect" href="jeu_8cpp.html#a3362de0936ea84e0bb7b673b8132fd1b" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="5,56,135,83"/>
-<area shape="poly" title=" " alt="" coords="165,55,136,62,135,57,170,54"/>
+<area shape="poly" title=" " alt="" coords="207,252,202,245,206,235,218,229,239,227,261,229,274,238,269,238,259,234,239,232,220,234,209,239,207,244,212,253"/>
+<area shape="poly" title=" " alt="" coords="268,268,374,283,369,285,269,273"/>
+<area shape="poly" title=" " alt="" coords="406,277,401,270,405,260,417,254,436,252,457,255,469,264,464,263,455,260,436,257,418,259,409,264,407,269,411,279"/>
+<area shape="poly" title=" " alt="" coords="207,377,202,370,206,360,218,354,239,352,261,355,274,364,269,363,259,360,239,357,220,359,209,364,207,369,212,379"/>
 </map>
 </div>
 
@@ -644,7 +547,10 @@ Voici le graphe d'appel pour cette fonction :</div>
 <div class="center"><img src="labyrinthe_8cpp_aa620075e81713c56787a29cdb8777b20_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_aa620075e81713c56787a29cdb8777b20_cgraph" loading="lazy" alt=""/></div>
 <map name="alabyrinthe_8cpp_aa620075e81713c56787a29cdb8777b20_cgraph" id="alabyrinthe_8cpp_aa620075e81713c56787a29cdb8777b20_cgraph">
 <area shape="rect" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="5,29,187,56"/>
-<area shape="poly" title=" " alt="" coords="65,28,59,21,63,11,76,5,96,3,118,5,131,14,125,14,116,10,96,8,77,10,67,15,65,20,70,29"/>
+<area shape="poly" title=" " alt="" coords="63,28,58,21,62,11,75,5,96,3,119,5,132,14,127,14,117,10,96,8,76,10,66,15,63,20,69,29"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="235,29,334,56"/>
+<area shape="poly" title=" " alt="" coords="187,40,222,43,216,43,187,45"/>
+<area shape="poly" title=" " alt="" coords="252,28,246,21,250,11,263,5,284,3,307,5,320,14,315,14,305,10,284,8,265,10,254,15,252,20,257,30"/>
 </map>
 </div>
 <div class="dynheader">
@@ -661,8 +567,8 @@ Voici le graphe des appelants de cette fonction :</div>
 
 </div>
 </div>
-<a id="aa81605b420309499a2c95fa89ca91813" name="aa81605b420309499a2c95fa89ca91813"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa81605b420309499a2c95fa89ca91813">&#9670;&#160;</a></span>lireEntierApresDeuxPoints()</h2>
+<a id="a59dec39c1d9fa158888e2acd8d3fa8f0" name="a59dec39c1d9fa158888e2acd8d3fa8f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59dec39c1d9fa158888e2acd8d3fa8f0">&#9670;&#160;</a></span>lireCle()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -671,7 +577,59 @@ Voici le graphe des appelants de cette fonction :</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int lireEntierApresDeuxPoints </td>
+          <td class="memname">string lireCle </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>ligne</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extrait la cle (avant le ':') d'une ligne YAML. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="labyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_cgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_cgraph" id="alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_cgraph">
+<area shape="rect" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="5,29,64,56"/>
+<area shape="poly" title=" " alt="" coords="12,29,8,21,11,11,20,5,35,3,50,5,60,14,54,14,48,10,34,8,22,10,15,14,13,20,17,28"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="112,29,211,56"/>
+<area shape="poly" title=" " alt="" coords="64,40,99,42,94,43,64,45"/>
+<area shape="poly" title=" " alt="" coords="139,28,135,21,138,11,147,5,161,3,177,5,186,15,181,14,175,10,161,8,149,10,142,14,140,20,144,30"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="labyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_icgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_icgraph" id="alabyrinthe_8cpp_a59dec39c1d9fa158888e2acd8d3fa8f0_icgraph">
+<area shape="rect" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="183,31,241,57"/>
+<area shape="poly" title=" " alt="" coords="234,15,227,12,212,9,197,11,190,16,188,22,192,31,187,29,183,22,186,12,196,6,212,4,229,7,240,16"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,5,135,32"/>
+<area shape="poly" title=" " alt="" coords="165,37,135,33,135,28,170,36"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,56,119,83"/>
+<area shape="poly" title=" " alt="" coords="164,52,120,63,119,58,170,51"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad9bae92ec21390e0a924f48ead87a631" name="ad9bae92ec21390e0a924f48ead87a631"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9bae92ec21390e0a924f48ead87a631">&#9670;&#160;</a></span>lireEntierApresDeuxPoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned lireEntierApresDeuxPoints </td>
           <td>(</td>
           <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>ligne</em></span>, </td>
         </tr>
@@ -688,35 +646,93 @@ Voici le graphe des appelants de cette fonction :</div>
 </table>
 </div><div class="memdoc">
 
-<p>Extrait l'entier situé après le ':' d'une ligne YAML. </p>
+<p>Extrait l'entier situe apres le ':' d'une ligne YAML. </p>
 <dl class="params"><dt>Paramètres</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ligne</td><td>Ligne à analyser (ex: "  ordonnee: 5") </td></tr>
-    <tr><td class="paramname">ok</td><td>Mis à true si la conversion a réussi </td></tr>
+    <tr><td class="paramname">ligne</td><td>Ligne a analyser (ex: "  ordonnee: 5") </td></tr>
+    <tr><td class="paramname">ok</td><td>Mis a true si la conversion a reussi </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Renvoie</dt><dd>L'entier lu (0 en cas d'échec) </dd></dl>
+<dl class="section return"><dt>Renvoie</dt><dd>L'entier lu (0 en cas d'echec) </dd></dl>
 <div class="dynheader">
 Voici le graphe d'appel pour cette fonction :</div>
 <div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_cgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_cgraph" id="alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_cgraph">
-<area shape="rect" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="5,29,180,56"/>
+<div class="center"><img src="labyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_cgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_cgraph" id="alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_cgraph">
+<area shape="rect" title="Extrait l&#39;entier situe apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="5,29,180,56"/>
 <area shape="poly" title=" " alt="" coords="62,28,57,21,61,11,73,5,93,3,113,5,126,14,121,14,112,10,92,8,74,10,65,15,63,20,67,29"/>
 </map>
 </div>
 <div class="dynheader">
 Voici le graphe des appelants de cette fonction :</div>
 <div class="dyncontent">
-<div class="center"><img src="labyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_icgraph" loading="lazy" alt=""/></div>
-<map name="alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_icgraph" id="alabyrinthe_8cpp_aa81605b420309499a2c95fa89ca91813_icgraph">
-<area shape="rect" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,31,357,57"/>
+<div class="center"><img src="labyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_icgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_icgraph" id="alabyrinthe_8cpp_ad9bae92ec21390e0a924f48ead87a631_icgraph">
+<area shape="rect" title="Extrait l&#39;entier situe apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,31,357,57"/>
 <area shape="poly" title=" " alt="" coords="302,15,292,12,270,9,249,11,238,16,235,21,241,31,236,29,230,22,234,12,248,6,270,4,294,7,308,16"/>
 <area shape="rect" href="labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,5,135,32"/>
 <area shape="poly" title=" " alt="" coords="164,31,135,30,135,24,169,30"/>
 <area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,56,119,83"/>
 <area shape="poly" title=" " alt="" coords="164,57,120,66,119,61,169,57"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a014d33c3da2c25c01502d204ec8f0538" name="a014d33c3da2c25c01502d204ec8f0538"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a014d33c3da2c25c01502d204ec8f0538">&#9670;&#160;</a></span>nettoyerLigne()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string nettoyerLigne </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>ligne</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retire les espaces et tabulations en debut et en fin de chaine. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="labyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_cgraph.png" border="0" usemap="#alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_cgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_cgraph" id="alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_cgraph">
+<area shape="rect" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="5,29,105,56"/>
+<area shape="poly" title=" " alt="" coords="37,29,34,20,36,11,43,5,55,3,67,5,75,14,70,14,65,10,55,8,45,10,40,14,39,20,42,29"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="labyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_icgraph.png" border="0" usemap="#alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_icgraph" loading="lazy" alt=""/></div>
+<map name="alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_icgraph" id="alabyrinthe_8cpp_a014d33c3da2c25c01502d204ec8f0538_icgraph">
+<area shape="rect" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="412,97,511,123"/>
+<area shape="poly" title=" " alt="" coords="492,81,483,77,462,75,442,77,432,82,429,87,434,97,429,95,424,88,428,78,441,72,462,70,484,72,498,82"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,59,135,86"/>
+<area shape="poly" title=" " alt="" coords="438,84,406,52,386,37,363,26,315,11,275,9,234,15,183,26,136,41,96,61,93,57,134,36,182,21,233,9,275,3,315,6,365,21,388,33,410,48,444,85"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,159,119,186"/>
+<area shape="poly" title=" " alt="" coords="437,132,403,158,365,175,299,188,233,192,171,189,120,183,120,178,171,184,233,186,299,183,363,170,401,153,431,134"/>
+<area shape="rect" href="labyrinthe_8cpp.html#aa620075e81713c56787a29cdb8777b20" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,59,364,86"/>
+<area shape="poly" title=" " alt="" coords="394,97,344,89,344,84,400,97"/>
+<area shape="rect" href="labyrinthe_8cpp.html#a59dec39c1d9fa158888e2acd8d3fa8f0" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="244,134,302,161"/>
+<area shape="poly" title=" " alt="" coords="399,122,303,144,302,139,394,123"/>
+<area shape="poly" title=" " alt="" coords="165,74,136,75,134,70,169,71"/>
+<area shape="poly" title=" " alt="" coords="304,44,294,40,273,38,254,40,243,44,241,50,246,59,241,58,235,50,239,41,252,35,273,33,296,35,309,44"/>
+<area shape="poly" title=" " alt="" coords="227,133,108,89,109,84,231,130"/>
+<area shape="poly" title=" " alt="" coords="226,154,120,169,119,164,231,151"/>
+<area shape="poly" title=" " alt="" coords="304,119,295,115,273,113,254,115,243,119,241,125,246,135,241,133,235,125,239,116,252,109,273,107,297,110,310,120"/>
 </map>
 </div>
 

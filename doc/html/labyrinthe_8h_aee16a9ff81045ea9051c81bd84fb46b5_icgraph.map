@@ -1,0 +1,8 @@
+<map id="estValide" name="estValide">
+<area shape="rect" id="Node000001" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur." alt="" coords="183,31,257,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="244,15,236,12,220,9,205,11,196,16,194,21,199,31,194,29,189,22,192,12,203,6,220,4,238,7,249,16"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,5,135,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="165,36,135,32,135,27,170,35"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,56,119,83"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,53,120,64,119,58,170,52"/>
+</map>

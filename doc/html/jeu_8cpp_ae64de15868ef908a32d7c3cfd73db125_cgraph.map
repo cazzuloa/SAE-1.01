@@ -1,15 +1,12 @@
 <map id="initParams" name="initParams">
 <area shape="rect" id="Node000001" title="Initialise les paramètres de jeu depuis un fichier YAML (voir jeu.h)." alt="" coords="5,67,89,93"/>
 <area shape="rect" id="Node000002" href="$jeu_8h.html#ae7fa2b4d975ed43cd15c76385d423e2e" title="Charge une configuration depuis un fichier YAML simple." alt="" coords="137,29,274,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,68,133,58,129,62,90,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,68,133,59,129,62,90,73"/>
 <area shape="rect" id="Node000003" href="$jeu_8h.html#a22053b45425127e45dfd6e0f917aa689" title="Initialise les paramètres de jeu depuis un fichier YAML." alt="" coords="164,104,247,131"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="89,87,151,103,147,105,89,92"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="89,87,151,103,146,105,89,92"/>
 <area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="178,28,173,21,176,11,187,5,205,3,225,5,236,14,231,14,223,10,205,8,189,10,180,15,178,20,183,29"/>
-<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="178,103,173,95,176,86,187,80,205,77,225,80,236,89,231,89,223,85,205,83,189,85,180,89,178,95,183,104"/>
-<area shape="rect" id="Node000004" href="$jeu_8cpp.html#ab0c8bf8955578c075c606e9e2ef063c9" title="bougeJeton" alt="" coords="322,67,410,93"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="247,105,309,93,304,94,248,110"/>
-<area shape="rect" id="Node000005" href="$jeu_8cpp.html#a38ecb75b470724a2c064ca26636a8915" title="initMat" alt="" coords="336,141,396,168"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="248,124,324,144,319,145,247,130"/>
-<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="338,65,333,58,337,48,348,42,366,40,386,43,397,52,392,51,384,48,366,45,350,47,341,52,339,57,343,67"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="338,140,333,133,337,123,348,117,366,115,386,117,397,127,392,126,384,122,366,120,350,122,341,127,339,132,343,142"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="178,102,173,95,176,86,187,80,205,77,225,80,236,89,231,88,223,85,205,83,189,85,180,89,178,95,183,105"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#ab0c8bf8955578c075c606e9e2ef063c9" title="bougeJeton" alt="" coords="322,104,410,131"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="247,115,309,117,304,117,247,120"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="338,102,333,95,337,86,348,80,366,77,386,80,397,89,392,88,384,85,366,83,350,85,341,89,339,95,343,105"/>
 </map>

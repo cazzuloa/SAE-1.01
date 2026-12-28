@@ -1,0 +1,10 @@
+<map id="trouverRespawn" name="trouverRespawn">
+<area shape="rect" id="Node000001" title="Cherche la case vide la plus proche pour reapparaitre." alt="" coords="5,67,122,93"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="33,67,29,58,32,48,44,42,64,40,84,43,97,51,91,52,83,48,63,45,46,47,36,52,34,57,39,66"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#ad34c5b4959446205d55aa4465f4a0aa2" title="Vrai si la case est vide (aucun mur, objet, garde ou joueur)." alt="" coords="170,29,302,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,65,159,59,154,61,123,70"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#a284ed277e2a3bcfb2221eab4f6c64a11" title="Vrai si un garde est sur une case voisine (4 directions)." alt="" coords="184,104,288,131"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="122,90,171,102,166,103,122,95"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="206,28,201,21,205,11,217,5,236,3,257,5,269,14,264,14,255,10,236,8,218,10,208,15,206,20,211,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="206,102,201,95,205,86,217,80,236,77,257,80,269,89,264,88,255,85,236,83,218,85,208,89,206,95,211,105"/>
+</map>

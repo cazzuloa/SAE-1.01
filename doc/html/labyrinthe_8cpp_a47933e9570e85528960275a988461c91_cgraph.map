@@ -1,27 +1,31 @@
 <map id="initJeuFichier" name="initJeuFichier">
-<area shape="rect" id="Node000001" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="5,141,104,168"/>
-<area shape="rect" id="Node000002" href="$constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="193,48,285,75"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,139,150,103,199,80,195,84,153,108,84,143"/>
-<area shape="rect" id="Node000004" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="190,141,288,168"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="103,152,176,153,172,156,105,157"/>
-<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html#aa81605b420309499a2c95fa89ca91813" title="Extrait l&#39;entier situé après le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="152,216,326,243"/>
-<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="90,166,192,208,188,211,89,171"/>
-<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="207,47,202,39,206,30,218,23,239,21,261,24,274,32,269,33,259,29,239,27,220,29,209,33,207,39,212,48"/>
+<area shape="rect" id="Node000001" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="5,216,104,243"/>
+<area shape="rect" id="Node000002" href="$constantes_8h.html#a2376ea1f7a9988696c285a4bf8d8f121" title="Chemin d&#39;un fichier YAML (configuration, niveaux, scores)." alt="" coords="193,29,285,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,215,69,184,88,144,115,102,150,66,179,52,176,56,153,70,119,105,93,147,74,186,63,217"/>
+<area shape="rect" id="Node000004" href="$labyrinthe_8cpp.html#aee16a9ff81045ea9051c81bd84fb46b5" title="Vérifie qu&#39;une position est dans la grille et n&#39;est pas un mur." alt="" coords="202,104,276,131"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="65,214,101,177,150,140,189,126,185,130,153,145,104,181,70,217"/>
+<area shape="rect" id="Node000005" href="$labyrinthe_8h.html#a43e909e3f372af03fe3acf0431a3ec97" title="Charge un niveau depuis un fichier YAML." alt="" coords="190,179,288,205"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="103,217,176,203,173,207,105,222"/>
+<area shape="rect" id="Node000008" href="$labyrinthe_8cpp.html#a59dec39c1d9fa158888e2acd8d3fa8f0" title="Extrait la cle (avant le &#39;:&#39;) d&#39;une ligne YAML." alt="" coords="210,253,268,280"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="104,237,197,256,192,259,104,242"/>
+<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html#a014d33c3da2c25c01502d204ec8f0538" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="386,279,486,305"/>
+<area shape="poly" id="edge19_Node000001_Node000009" title=" " alt="" coords="71,240,107,268,129,280,152,289,209,301,267,305,322,304,374,302,369,303,323,309,267,311,208,306,151,295,127,285,104,272,71,246"/>
+<area shape="rect" id="Node000010" href="$labyrinthe_8cpp.html#ad9bae92ec21390e0a924f48ead87a631" title="Extrait l&#39;entier situe apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="152,379,326,405"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="67,241,104,285,153,334,202,370,197,371,150,338,100,288,66,246"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="207,29,202,21,206,11,218,5,239,3,261,5,274,13,269,15,259,10,239,8,220,10,209,15,207,20,212,29"/>
 <area shape="rect" id="Node000003" href="$constantes_8h.html#a4b7c921b2045a00b3f0329039e811db1" title="Construit le chemin d&#39;un fichier de donnees." alt="" coords="382,29,490,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="285,54,369,48,364,50,286,60"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="406,28,401,21,405,11,417,5,436,3,457,5,469,14,464,14,455,10,436,8,418,10,409,15,407,20,412,29"/>
-<area shape="poly" id="edge12_Node000004_Node000004" title=" " alt="" coords="207,140,202,133,206,123,218,117,239,115,261,117,274,126,269,126,259,122,239,120,220,122,209,127,207,132,212,141"/>
-<area shape="rect" id="Node000005" href="$labyrinthe_8cpp.html#a20881c9d1ff07156510a6b656882c1a6" title="Vérifie qu&#39;une case se trouve à l&#39;intérieur du labyrinthe." alt="" coords="399,104,473,131"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="288,143,387,126,382,128,289,148"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="284,40,369,41,364,44,286,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="406,29,401,21,405,11,417,5,436,3,457,5,469,14,464,14,455,10,436,8,418,10,409,15,407,20,412,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="207,104,202,95,206,86,218,79,239,77,261,80,274,88,269,89,259,85,239,83,220,85,209,89,207,95,212,104"/>
+<area shape="poly" id="edge12_Node000005_Node000005" title=" " alt="" coords="207,178,202,170,206,160,218,154,239,152,261,155,274,163,269,164,259,160,239,157,220,159,209,164,207,169,212,178"/>
 <area shape="rect" id="Node000006" href="$labyrinthe_8cpp.html#ae913f326bb9f4c0023e2cbb392e44cc0" title="genererLabyrinthe" alt="" coords="374,179,498,205"/>
-<area shape="poly" id="edge8_Node000004_Node000006" title=" " alt="" coords="288,161,361,177,356,178,288,167"/>
-<area shape="rect" id="Node000008" href="$labyrinthe_8cpp.html#abac1c30c7b3538c23659f56fda991695" title="Initialise une grille de labyrinthe fixe (voir labyrinthe.h)." alt="" coords="390,253,482,280"/>
-<area shape="poly" id="edge13_Node000004_Node000008" title=" " alt="" coords="289,163,327,178,409,243,403,243,325,182,288,168"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="406,103,401,95,405,86,417,80,436,77,457,80,469,89,464,89,455,85,436,83,418,85,409,89,407,95,411,104"/>
-<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="406,177,401,170,405,160,417,154,436,152,457,155,469,164,464,163,455,160,436,157,418,159,409,164,407,169,411,179"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="288,189,361,191,356,193,289,195"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="406,178,401,170,405,160,417,154,436,152,457,155,469,163,464,163,455,160,436,157,418,159,409,164,407,169,412,179"/>
 <area shape="rect" id="Node000007" href="$chemin_8cpp.html#af812127a9d72c8e8003c6049993b08b0" title="Calcule le nombre de deplacements minimaux entre deux positions." alt="" coords="546,179,669,205"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="499,189,533,192,528,192,499,195"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="498,189,533,191,528,193,499,195"/>
 <area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="578,177,573,170,576,160,588,154,608,152,628,155,640,164,635,163,626,160,607,157,590,159,580,164,578,169,583,179"/>
-<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="407,252,401,245,405,235,417,229,436,227,457,229,469,239,464,238,455,234,436,232,418,234,409,239,407,244,411,254"/>
-<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="207,215,202,207,206,198,218,191,239,189,261,192,274,201,269,201,259,197,239,195,220,197,209,201,207,207,212,216"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="207,252,202,245,206,235,218,229,239,227,261,229,274,238,269,238,259,234,239,232,220,234,209,239,207,244,212,253"/>
+<area shape="poly" id="edge15_Node000008_Node000009" title=" " alt="" coords="268,268,374,283,369,285,269,273"/>
+<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="406,277,401,270,405,260,417,254,436,252,457,255,469,264,464,263,455,260,436,257,418,259,409,264,407,269,411,279"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="207,377,202,370,206,360,218,354,239,352,261,355,274,364,269,363,259,360,239,357,220,359,209,364,207,369,212,379"/>
 </map>

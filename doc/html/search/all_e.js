@@ -7,5 +7,6 @@ var searchData=
   ['portesouvertes_4',['portesOuvertes',['../structetatCoop.html#ab057a255acc33560957a4474062d959a',1,'etatCoop']]],
   ['position_5',['position',['../structposition.html',1,'']]],
   ['ppal_6',['ppal',['../main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15',1,'main.cpp']]],
-  ['pseudo_7',['pseudo',['../structscore.html#a560d5827b42bb9dcf4cf1d1bfa0c6f5b',1,'score']]]
+  ['pseudo_7',['pseudo',['../structscore.html#a560d5827b42bb9dcf4cf1d1bfa0c6f5b',1,'score']]],
+  ['pseudovalide_8',['pseudoValide',['../jeu_8cpp.html#a0ad1fc4980fdae9798a0a710ba8df008',1,'jeu.cpp']]]
 ];
