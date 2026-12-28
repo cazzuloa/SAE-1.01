@@ -12,31 +12,47 @@
 using namespace std;
 
 /**
- * @brief Extrait l'entier situé après le ':' d'une ligne YAML.
- * @param ligne Ligne à analyser (ex: "  ordonnee: 5")
- * @param ok Mis à true si la conversion a réussi
- * @return L'entier lu (0 en cas d'échec)
+ * @brief Retire les espaces et tabulations en debut et en fin de chaine
  */
-static int lireEntierApresDeuxPoints(const string & ligne, bool & ok) {
+static string nettoyerLigne(const string & ligne) {
+    size_t debut = ligne.find_first_not_of(" \t");
+    if (debut == string::npos) return "";
+    size_t fin = ligne.find_last_not_of(" \t");
+    return ligne.substr(debut, fin - debut + 1);
+}
+
+/**
+ * @brief Extrait la cle (avant le ':') d'une ligne YAML
+ */
+static string lireCle(const string & ligne) {
+    size_t pos = ligne.find(':');
+    if (pos == string::npos) return "";
+    return nettoyerLigne(ligne.substr(0, pos));
+}
+
+/**
+ * @brief Extrait l'entier situe apres le ':' d'une ligne YAML.
+ * @param ligne Ligne a analyser (ex: "  ordonnee: 5")
+ * @param ok Mis a true si la conversion a reussi
+ * @return L'entier lu (0 en cas d'echec)
+ */
+static unsigned lireEntierApresDeuxPoints(const string & ligne, bool & ok) {
     ok = false;
     size_t pos = ligne.find(':');
     if (pos == string::npos) return 0;
-    size_t i = pos + 1;
-    while (i < ligne.size() && (ligne[i] == ' ' || ligne[i] == '\t')) ++i;
-    if (i >= ligne.size()) return 0;
+    size_t i = ligne.find_first_not_of(" \t", pos + 1);
+    if (i == string::npos) return 0;
 
     size_t fin = i;
     while (fin < ligne.size() && ligne[fin] >= '0' && ligne[fin] <= '9') ++fin;
     if (fin == i) return 0;
 
-    try {
-        int valeur = stoi(ligne.substr(i, fin - i));
-        ok = true;
-        return valeur;
+    unsigned valeur = 0;
+    for (size_t k = i; k < fin; ++k) {
+        valeur = valeur * 10 + (ligne[k] - '0');
     }
-    catch (...) {
-        return 0;
-    }
+    ok = true;
+    return valeur;
 }
 
 /**
@@ -48,11 +64,7 @@ static string lireChaineApresDeuxPoints(const string & ligne) {
     size_t pos = ligne.find(':');
     if (pos == string::npos) return "";
 
-    size_t debut = ligne.find_first_not_of(" \t", pos + 1);
-    if (debut == string::npos) return "";
-    size_t fin = ligne.find_last_not_of(" \t");
-
-    string valeur = ligne.substr(debut, fin - debut + 1);
+    string valeur = nettoyerLigne(ligne.substr(pos + 1));
     if (valeur.size() >= 2 &&
         ((valeur.front() == '"'  && valeur.back() == '"') ||
          (valeur.front() == '\'' && valeur.back() == '\'')))
@@ -85,73 +97,83 @@ bool initJeuFichier (const string & nomFichier,
         return false;
     }
 
-    int nbLignes = 0, nbColonnes = 0;
+    mat.clear();
+
+    unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
     bool okOrdJ = false, okAbsJ = false, okOrdD = false, okAbsD = false;
+    unsigned nbOrdonneesLues = 0, nbAbscissesLues = 0;
+    string section = "";      // "joueur" ou "drapeau"
     bool dansGrille = false;
-    int nbOrdonneesLues = 0, nbAbscissesLues = 0;
 
     string ligneCourante;
     while (getline(ifs, ligneCourante)) {
-        // Lecture des métadonnées (avant le bloc grille)
+        // ---------- Metadonnees (avant "grille:") ----------
         if (!dansGrille) {
-            bool ok = false;
-            if (ligneCourante.find("nbLignes") != string::npos) {
+            const string cle = lireCle(ligneCourante);
+
+            if (cle == "nbLignes") {
                 nbLignes = lireEntierApresDeuxPoints(ligneCourante, okLignes);
             }
-            else if (ligneCourante.find("nbColonnes") != string::npos) {
+            else if (cle == "nbColonnes") {
                 nbColonnes = lireEntierApresDeuxPoints(ligneCourante, okColonnes);
             }
-            else if (ligneCourante.find("ordonnee") != string::npos) {
-                int v = lireEntierApresDeuxPoints(ligneCourante, ok);
-                if (ok) {
-                    if (nbOrdonneesLues == 0) {
-                        posJoueur.ordonnee = static_cast<unsigned>(v);
-                        okOrdJ = true;
-                    } else {
-                        posDrapeau.ordonnee = static_cast<unsigned>(v);
-                        okOrdD = true;
-                    }
-                    ++nbOrdonneesLues;
-                }
+            else if (cle == "joueur") {
+                section = "joueur";
             }
-            else if (ligneCourante.find("abscisse") != string::npos) {
-                int v = lireEntierApresDeuxPoints(ligneCourante, ok);
-                if (ok) {
-                    if (nbAbscissesLues == 0) {
-                        posJoueur.abscisse = static_cast<unsigned>(v);
-                        okAbsJ = true;
-                    } else {
-                        posDrapeau.abscisse = static_cast<unsigned>(v);
-                        okAbsD = true;
-                    }
-                    ++nbAbscissesLues;
-                }
+            else if (cle == "drapeau") {
+                section = "drapeau";
             }
-            else if (ligneCourante.find("grille") != string::npos) {
+            else if (cle == "grille") {
                 dansGrille = true;
+            }
+            else if (cle == "ordonnee" || cle == "abscisse") {
+                bool ok = false;
+                unsigned valeur = lireEntierApresDeuxPoints(ligneCourante, ok);
+                if (!ok) continue;
+
+                if (section == "joueur") {
+                    if (cle == "ordonnee") {
+                        posJoueur.ordonnee = valeur;
+                        okOrdJ = true;
+                        ++nbOrdonneesLues;
+                    }
+                    else {
+                        posJoueur.abscisse = valeur;
+                        okAbsJ = true;
+                        ++nbAbscissesLues;
+                    }
+                }
+                else if (section == "drapeau") {
+                    if (cle == "ordonnee") {
+                        posDrapeau.ordonnee = valeur;
+                        okOrdD = true;
+                        ++nbOrdonneesLues;
+                    }
+                    else {
+                        posDrapeau.abscisse = valeur;
+                        okAbsD = true;
+                        ++nbAbscissesLues;
+                    }
+                }
             }
             continue;
         }
 
-        // Lecture du bloc grille : on ignore les lignes vides
-        if (ligneCourante.empty()) continue;
+        // ---------- Bloc grille ----------
+        string contenu = nettoyerLigne(ligneCourante);
+        if (contenu.empty()) continue;
 
-        if (ligneCourante.size() < 2) {
-            cerr << "Erreur : ligne de grille trop courte." << endl;
-            return false;
-        }
-        string contenu = ligneCourante.substr(2);
-        if (static_cast<int>(contenu.size()) != nbColonnes) {
+        if (contenu.size() != nbColonnes) {
             cerr << "Erreur : nombre de colonnes incoherent." << endl;
             return false;
         }
 
         ligne l;
         for (char c : contenu) {
-            if (c == params.symboleMur) l.push_back(params.symboleMur);
-            else if (c == params.symboleVide) l.push_back(params.symboleVide);
-            else if (c == kCle || c == kPorte || c == kGarde) l.push_back(c);
+            if (c == params.symboleMur || c == params.symboleVide ||
+                c == kCle || c == kPorte || c == kGarde)
+                l.push_back(c);
             else {
                 cerr << "Erreur : caractere inattendu dans la grille." << endl;
                 return false;
@@ -160,9 +182,10 @@ bool initJeuFichier (const string & nomFichier,
         mat.push_back(l);
     }
 
-    if (!okLignes || !okColonnes || nbLignes <= 0 || nbColonnes <= 0 ||
+    if (!okLignes || !okColonnes || nbLignes == 0 || nbColonnes == 0 ||
+        nbOrdonneesLues != 2 || nbAbscissesLues != 2 ||
         !okOrdJ || !okAbsJ || !okOrdD || !okAbsD ||
-        static_cast<int>(mat.size()) != nbLignes) {
+        mat.size() != nbLignes) {
         cerr << "Erreur : metadonnees du niveau invalides." << endl;
         return false;
     }
@@ -357,12 +380,15 @@ bool initJeuCoopFichier(const string & nomFichier,
         return false;
     }
 
-    int nbLignes = 0, nbColonnes = 0;
+    unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
-    bool okJ1 = false, okJ2 = false, okDrapeau = false;
+    bool okOrdJ1 = false, okAbsJ1 = false;
+    bool okOrdJ2 = false, okAbsJ2 = false;
+    bool okOrdD = false, okAbsD = false;
     string section = "";      // "joueur", "joueur2" ou "drapeau"
     bool dansGrille = false;
 
+    mat.clear();
     etat.pierres.clear();
     etat.portes.clear();
     etat.vies = kViesCoop;
@@ -373,15 +399,8 @@ bool initJeuCoopFichier(const string & nomFichier,
 
         // ---------- Metadonnees (avant "grille:") ----------
         if (!dansGrille) {
-            size_t pos = ligneCourante.find(':');
-            if (pos == string::npos) continue;
-
-            string cle = ligneCourante.substr(0, pos);
-            while (!cle.empty() && (cle[0] == ' ' || cle[0] == '\t'))
-                cle.erase(0, 1);
-            while (!cle.empty() &&
-                   (cle[cle.size() - 1] == ' ' || cle[cle.size() - 1] == '\t'))
-                cle.erase(cle.size() - 1, 1);
+            const string cle = lireCle(ligneCourante);
+            if (cle.empty()) continue;
 
             if (cle == "nbLignes") {
                 nbLignes = lireEntierApresDeuxPoints(ligneCourante, okLignes);
@@ -415,38 +434,31 @@ bool initJeuCoopFichier(const string & nomFichier,
             }
             else if (cle == "ordonnee" || cle == "abscisse") {
                 bool ok = false;
-                int valeur = lireEntierApresDeuxPoints(ligneCourante, ok);
+                unsigned valeur = lireEntierApresDeuxPoints(ligneCourante, ok);
                 if (!ok) continue;
 
                 // Selon la section, on ne remplit PAS la meme position
                 if (section == "joueur") {
-                    if (cle == "ordonnee") posJ1.ordonnee = (unsigned)valeur;
-                    else                   posJ1.abscisse  = (unsigned)valeur;
-                    okJ1 = true;
+                    if (cle == "ordonnee") { posJ1.ordonnee = valeur; okOrdJ1 = true; }
+                    else                   { posJ1.abscisse  = valeur; okAbsJ1 = true; }
                 }
                 else if (section == "joueur2") {
-                    if (cle == "ordonnee") posJ2.ordonnee = (unsigned)valeur;
-                    else                   posJ2.abscisse  = (unsigned)valeur;
-                    okJ2 = true;
+                    if (cle == "ordonnee") { posJ2.ordonnee = valeur; okOrdJ2 = true; }
+                    else                   { posJ2.abscisse  = valeur; okAbsJ2 = true; }
                 }
                 else if (section == "drapeau") {
-                    if (cle == "ordonnee") posDrapeau.ordonnee = (unsigned)valeur;
-                    else                   posDrapeau.abscisse  = (unsigned)valeur;
-                    okDrapeau = true;
+                    if (cle == "ordonnee") { posDrapeau.ordonnee = valeur; okOrdD = true; }
+                    else                   { posDrapeau.abscisse  = valeur; okAbsD = true; }
                 }
             }
             continue;
         }
 
         // ---------- Bloc grille ----------
-        if (ligneCourante.empty()) continue;
-        if (ligneCourante.size() < 2) {
-            cerr << "Erreur : ligne de grille trop courte." << endl;
-            return false;
-        }
+        string contenu = nettoyerLigne(ligneCourante);
+        if (contenu.empty()) continue;
 
-        string contenu = ligneCourante.substr(2);   // on saute les 2 espaces
-        if ((int)contenu.size() != nbColonnes) {
+        if (contenu.size() != nbColonnes) {
             cerr << "Erreur : nombre de colonnes incoherent." << endl;
             return false;
         }
@@ -455,13 +467,8 @@ bool initJeuCoopFichier(const string & nomFichier,
         for (unsigned j = 0; j < contenu.size(); ++j) {
             char c = contenu[j];
 
-            if (c == params.symboleMur) {
-                l.push_back(params.symboleMur);
-            }
-            else if (c == params.symboleVide) {
-                l.push_back(params.symboleVide);
-            }
-            else if (c == kCle || c == kPorte || c == kGarde) {
+            if (c == params.symboleMur || c == params.symboleVide ||
+                c == kCle || c == kPorte || c == kGarde) {
                 l.push_back(c);
             }
             else if (c == kPierre) {
@@ -489,9 +496,9 @@ bool initJeuCoopFichier(const string & nomFichier,
         mat.push_back(l);
     }
 
-    if (!okLignes || !okColonnes || nbLignes <= 0 || nbColonnes <= 0 ||
-        !okJ1 || !okJ2 || !okDrapeau ||
-        (int)mat.size() != nbLignes) {
+    if (!okLignes || !okColonnes || nbLignes == 0 || nbColonnes == 0 ||
+        !okOrdJ1 || !okAbsJ1 || !okOrdJ2 || !okAbsJ2 || !okOrdD || !okAbsD ||
+        mat.size() != nbLignes) {
         cerr << "Erreur : metadonnees du niveau coop invalides." << endl;
         return false;
     }
