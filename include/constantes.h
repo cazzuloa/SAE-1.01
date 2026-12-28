@@ -106,6 +106,13 @@ const char kPorte          = 'D';
 const char kGarde          = 'M';
 const char kPierre         = '@';
 
+const char kBonus = '*';
+const unsigned kPointsParCase = 10;
+const unsigned kPointsParBonus = 100;
+const unsigned kBonusTousRamasses = 150;
+const unsigned kPourcent = 100;
+const unsigned kBaseEfficacite = 50;     // partieBase = base * (50 + eff/2) / 100
+
 /**
  * @brief Nombre de vies : 3 en solo, pool partage de 5 en coop
  */

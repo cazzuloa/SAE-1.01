@@ -43,6 +43,7 @@
   |   M   |   rouge   |  Gardien du Coeur|  Explorateur mort, il rôde    |
   |   K   |   jaune   |  Clé             |  Ouvre une porte D en solo     |
   |   D   |   cyan    |  Porte           |  Verrouillée sans clé          |
+  |   *   |   jaune   |  Étoile bonus    |  Rapporte des points           |
   +-------+-----------+------------------+-------------------------------+
 
 --------------------------------------------------------------------------------
@@ -94,7 +95,9 @@
     porte (D) et se consomme : la porte devient un passage.
   * Pierres (@) : en coop, une pierre allumée soulève les dalles des portes.
     Si personne ne la presse, les portes se referment, sauf sous un joueur.
-  * Il n'y a ni nuit, ni brouillage de la vision, ni téléporteur, ni bonus
+  * Étoiles (*) : en marchant dessus, on les ramasse pour gagner des points.
+    Toutes les ramasser donne un bonus supplémentaire.
+  * Il n'y a ni nuit, ni brouillage de la vision, ni téléporteur
     dans ce labyrinthe : la torche d'Aliénor suffit.
 
 --------------------------------------------------------------------------------
@@ -120,12 +123,13 @@
   SCORES ET TOP 10
 --------------------------------------------------------------------------------
 
-  * Score = nombre total de déplacements (moins il y a de coups, mieux c'est).
-  * En fin de partie, le jeu demande un pseudo et enregistre le score
-    (pseudo + nombre de coups + niveau) dans data/yaml/scores.yaml.
-  * Le Top 10 est trié du plus petit au plus grand nombre de coups. Il est
-    consultable depuis le menu principal et affiché à la fin de chaque partie
-    réussie.
+  * Score = points calculés à partir des cases libres, de l'efficacité par
+    rapport au nombre de coups optimaux, des vies conservées et des étoiles
+    ramassées. Le détail s'affiche après la victoire.
+  * Le pseudo est demandé au début de la partie ; le score enregistré
+    (pseudo + points + coups + optimal + niveau) va dans data/yaml/scores.yaml.
+  * Le Top 10 est trié par points décroissants. Il est consultable depuis le
+    menu principal et affiché à la fin de chaque partie réussie.
 
 --------------------------------------------------------------------------------
   FIN DE PARTIE

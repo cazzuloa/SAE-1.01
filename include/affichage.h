@@ -39,7 +39,7 @@ void afficherTexteCouleur(const unsigned & coul, const std::string & str);
  *
  * Le premier est affiché en jaune/or, les suivants en blanc.
  *
- * @param listeScores Vecteur de scores (déjà trié par nbCoups croissant)
+ * @param listeScores Vecteur de scores (déjà trié par points décroissants)
  */
 void afficherTop10 (const std::vector<score> & listeScores);
 

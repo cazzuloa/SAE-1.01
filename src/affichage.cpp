@@ -105,6 +105,9 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                             else if (c == kCle) {
                                 couleur(kJaune); cout << c; couleur(kReset);
                             }
+                            else if (c == kBonus) {
+                                couleur(kJaune); cout << c; couleur(kReset);
+                            }
                             else if (c == kPierre) {
                                 // Pierre magique non occupee
                                 couleur(kJaune); cout << c; couleur(kReset);
@@ -158,8 +161,10 @@ void afficherTop10 (const vector<score> & listeScores) {
         else couleur(kReset);
         cout << setw(2) << (i + 1) << ". "
              << setw(12) << listeScores[i].pseudo
+             << "  " << setw(5) << listeScores[i].points << " pts"
              << "  " << setw(4) << listeScores[i].nbCoups << " coups"
-             << "  (" << listeScores[i].niveau << ")" << endl;
+             << "  (opt " << setw(3) << listeScores[i].nbOptimaux << ")"
+             << "  " << listeScores[i].niveau << endl;
     }
     couleur(kReset);
 }

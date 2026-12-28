@@ -90,7 +90,8 @@ bool initJeuFichier (const string & nomFichier,
                      matrice2D & mat,
                      position & posJoueur,
                      position & posDrapeau,
-                     const parametres & params) {
+                     const parametres & params,
+                     unsigned & nbBonus) {
     ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) {
         cerr << "Erreur : fichier niveau introuvable : " << nomFichier << endl;
@@ -98,6 +99,7 @@ bool initJeuFichier (const string & nomFichier,
     }
 
     mat.clear();
+    nbBonus = 0;
 
     unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
@@ -172,8 +174,10 @@ bool initJeuFichier (const string & nomFichier,
         ligne l;
         for (char c : contenu) {
             if (c == params.symboleMur || c == params.symboleVide ||
-                c == kCle || c == kPorte || c == kGarde)
+                c == kCle || c == kPorte || c == kGarde || c == kBonus) {
                 l.push_back(c);
+                if (c == kBonus) ++nbBonus;
+            }
             else {
                 cerr << "Erreur : caractere inattendu dans la grille." << endl;
                 return false;
@@ -207,7 +211,7 @@ bool initJeuFichier (const string & nomFichier,
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
-                        const parametres & params) {
+                        const parametres & params, unsigned & nbBonus) {
     // Pour ajouster automatique : au moins 5x5 et toujours impair
     if (nbligne < kDimensionMinimale) nbligne  = kDimensionMinimale;
     if (nbColumn < kDimensionMinimale) nbColumn = kDimensionMinimale;
@@ -293,6 +297,8 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         posDrapeau.ordonnee = nbligne - 1;
     }
 
+    nbBonus = 0;
+
     // --- Objets aleatoires : cle, porte verrouillee et gardes ---
     // On repere les cases du plus court chemin (distance joueur + distance
     // drapeau == distance optimale). La cle va dans la premiere moitie,
@@ -332,6 +338,16 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                 finChemin[rand() % finChemin.size()].pos;
             mat[posCle.ordonnee][posCle.abscisse] = kCle;
             mat[posPorte.ordonnee][posPorte.abscisse] = kPorte;
+        }
+
+        // Une etoile bonus sur le plus court chemin (hors cle et porte)
+        for (unsigned essai = 0; essai < 10 && nbBonus == 0; ++essai) {
+            if (debutChemin.empty()) break;
+            position p = debutChemin[rand() % debutChemin.size()].pos;
+            if (mat[p.ordonnee][p.abscisse] == params.symboleVide) {
+                mat[p.ordonnee][p.abscisse] = kBonus;
+                nbBonus = 1;
+            }
         }
 
         // On note les cases du plus court chemin : les gardes ne doivent
@@ -382,13 +398,15 @@ bool initJeuCoopFichier(const string & nomFichier,
                         position & posJ2,
                         position & posDrapeau,
                         etatCoop & etat,
-                        const parametres & params) {
+                        const parametres & params,
+                        unsigned & nbBonus) {
     ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) {
         cerr << "Erreur : fichier coop introuvable : " << nomFichier << endl;
         return false;
     }
 
+    nbBonus = 0;
     unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
     bool okOrdJ1 = false, okAbsJ1 = false;
@@ -477,8 +495,9 @@ bool initJeuCoopFichier(const string & nomFichier,
             char c = contenu[j];
 
             if (c == params.symboleMur || c == params.symboleVide ||
-                c == kCle || c == kPorte || c == kGarde) {
+                c == kCle || c == kPorte || c == kGarde || c == kBonus) {
                 l.push_back(c);
+                if (c == kBonus) ++nbBonus;
             }
             else if (c == kPierre) {
                 l.push_back(c);

@@ -12,7 +12,9 @@
  * Format attendu :
  *   scores:
  *     - pseudo: Alice
- *       nbCoups: 18
+ *       points: 660
+ *       nbCoups: 25
+ *       nbOptimaux: 20
  *       niveau: niveau1.yaml
  *
  * @param nomFichier Nom du fichier à lire
@@ -21,7 +23,7 @@
 std::vector<score> chargerScores (const std::string & nomFichier);
 
 /**
- * @brief Ajoute un score, trie par nbCoups croissant et garde les 10 meilleurs
+ * @brief Ajoute un score, trie par points decroissants et garde les 10 meilleurs
  * @param listeScores Classement à mettre à jour
  * @param nouveauScore Score à ajouter
  */

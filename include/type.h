@@ -79,8 +79,10 @@ struct etatCoop {
  */
 struct score {
     std::string pseudo;
-    unsigned nbCoups;
-    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+    unsigned points = 0;
+    unsigned nbCoups = 0;
+    unsigned nbOptimaux = 0;
+    std::string niveau;
 };
 
 #endif // TYPE_H

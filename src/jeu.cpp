@@ -396,18 +396,62 @@ static string demanderPseudo() {
 }
 
 /**
+ * @brief Calcule les points d'un niveau (issue 31, calcul en entiers)
+ *
+ * base       = casesLibres * kPointsParCase
+ * efficacite = coupsOptimaux / coups (en pourcentage)
+ * partieBase = base * (kBaseEfficacite + efficacite/2) / kPourcent
+ * malusVies  = viesPerdues * (base / kPointsParCase)
+ * bonusItems = items * kPointsParBonus (+ kBonusTousRamasses si tout pris)
+ */
+static unsigned calculerScore(unsigned casesLibres, int coupsOptimaux,
+                              unsigned coups, unsigned viesPerdues,
+                              unsigned items, unsigned nbBonus) {
+    unsigned base = casesLibres * kPointsParCase;
+    unsigned efficacite = 0;
+    if (coupsOptimaux > 0 && coups > 0)
+        efficacite = coupsOptimaux * kPourcent / coups;
+    if (efficacite > kPourcent) efficacite = kPourcent;
+
+    unsigned partieBase = base * (kBaseEfficacite + efficacite / 2) / kPourcent;
+    unsigned malusVies = viesPerdues * (base / kPointsParCase);
+    unsigned baseApresMalus = (partieBase > malusVies)
+                              ? partieBase - malusVies : 0;
+    unsigned bonusItems = items * kPointsParBonus;
+    if (nbBonus > 0 && items == nbBonus) bonusItems += kBonusTousRamasses;
+
+    cout << "Score : base " << base
+         << " | efficacite " << efficacite << "%"
+         << " | malus vies " << malusVies
+         << " | bonus items " << bonusItems
+         << " = " << baseApresMalus + bonusItems << " pts" << endl;
+    return baseApresMalus + bonusItems;
+}
+
+/**
  * @brief Enregistre le score du joueur et affiche le classement (exo5)
  */
-static void finDePartie(unsigned nbCoup, const string & nomNiveau,
+static void finDePartie(const score & nouveau, const string & nomNiveau,
                         const string & pseudo) {
     vector<score> liste = chargerScores(kFichierScores);
-    score nouveau;
-    nouveau.pseudo = pseudo;
-    nouveau.nbCoups = nbCoup;
-    nouveau.niveau = nomNiveau;
-    ajouterScore(liste, nouveau);
+    score ajoute = nouveau;
+    ajoute.pseudo = pseudo;
+    ajoute.niveau = nomNiveau;
+    ajouterScore(liste, ajoute);
     sauvegarderScores(kFichierScores, liste);
     afficherTop10(liste);
+}
+
+/**
+ * @brief Ramasse une etoile bonus eventuelle sur la case du joueur
+ */
+static unsigned ramasserBonus(matrice2D & mat, const position & pos,
+                              const parametres & params) {
+    if (mat[pos.ordonnee][pos.abscisse] == kBonus) {
+        mat[pos.ordonnee][pos.abscisse] = params.symboleVide;
+        return 1;
+    }
+    return 0;
 }
 
 /**
@@ -524,13 +568,20 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
  */
 static bool boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
-                      const string & nomNiveau, const string & pseudo) {
+                      const string & nomNiveau, const string & pseudo,
+                      unsigned nbBonus) {
     int nbCoup = 0;
 
     // Position de depart, pour replacer le joueur apres un contact
     const position posDepart = posJoueur;
     bool aLaCle = false;
     unsigned nbVies = kViesInitiales;
+    unsigned itemsRamasses = 0;
+
+    unsigned casesLibres = 0;
+    for (unsigned i = 0; i < mat.size(); ++i)
+        for (unsigned j = 0; j < mat[i].size(); ++j)
+            if (mat[i][j] != params.symboleMur) ++casesLibres;
 
     // On repere les gardes presents dans la grille
     vector<position> gardes;
@@ -558,6 +609,8 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         int nbCoupAvant = nbCoup;
         bool contactGarde = false;
         bougeJeton(mat, c, posJoueur, nbCoup, params, aLaCle, contactGarde);
+        if (nbCoup != nbCoupAvant)
+            itemsRamasses += ramasserBonus(mat, posJoueur, params);
 
         // Les gardes avancent apres chaque deplacement valide,
         // mais seulement un tour sur kCadenceGarde (le joueur est plus rapide)
@@ -593,7 +646,13 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
     else
         cout << "Nombre de coups optimal : " << coupsOptimaux << endl;
 
-    finDePartie(nbCoup, nomNiveau, pseudo);
+    score nouveau;
+    nouveau.points = calculerScore(casesLibres, coupsOptimaux, nbCoup,
+                                   kViesInitiales - nbVies,
+                                   itemsRamasses, nbBonus);
+    nouveau.nbCoups = nbCoup;
+    nouveau.nbOptimaux = coupsOptimaux > 0 ? coupsOptimaux : 0;
+    finDePartie(nouveau, nomNiveau, pseudo);
     return true;
 }
 
@@ -622,13 +681,14 @@ void lancerPartie() {
 
     matrice2D mat;
     position posJoueur, posDrapeau;
+    unsigned nbBonus = 0;
     genererLabyrinthe(mat, nbLignes, nbColonnes, posJoueur, posDrapeau,
-                      params);
+                      params, nbBonus);
 
     // Dimensions reellement utilisees apres ajustement
     boucleJeu(mat, posJoueur, posDrapeau, params,
               "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()),
-              pseudo);
+              pseudo, nbBonus);
 }
 
 /**
@@ -642,13 +702,16 @@ bool lancerPartieFichier(const string & nomFichier, const string & pseudo) {
 
     matrice2D mat;
     position posJoueur, posDrapeau;
+    unsigned nbBonus = 0;
 
-    if (!initJeuFichier(nomFichier, mat, posJoueur, posDrapeau, params)) {
+    if (!initJeuFichier(nomFichier, mat, posJoueur, posDrapeau, params,
+                        nbBonus)) {
         cout << "Impossible de charger le niveau. Retour au menu." << endl;
         return false;
     }
 
-    return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier, pseudoPartie);
+    return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier,
+                     pseudoPartie, nbBonus);
 }
 
 /**
@@ -780,10 +843,17 @@ static void appliquerPierresEtPortes(matrice2D & mat, etatCoop & etat,
 static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
                           position & posJ2, const position & posDrapeau,
                           const parametres & params, etatCoop & etat,
-                          unsigned & nbCoupsTotal) {
+                          unsigned & nbCoupsTotal, unsigned nbBonus,
+                          score & resultat) {
     int nbCoup = 0;
     unsigned tours = 0;
     bool aLaCle = false;
+    unsigned itemsRamasses = 0;
+
+    unsigned casesLibres = 0;
+    for (unsigned i = 0; i < mat.size(); ++i)
+        for (unsigned j = 0; j < mat[i].size(); ++j)
+            if (mat[i][j] != params.symboleMur) ++casesLibres;
 
     const position departJ1 = posJ1;
     const position departJ2 = posJ2;
@@ -840,6 +910,11 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
                            aLaCle, contactDeplacement);
         }
 
+        if (nbCoup != nbCoupAvant) {
+            itemsRamasses += ramasserBonus(mat, posJ1, params);
+            itemsRamasses += ramasserBonus(mat, posJ2, paramsJ2);
+        }
+
         bool contact = contactDeplacement;
 
         // Les gardes avancent sur un compteur global de tours
@@ -892,6 +967,12 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
     cout << "Le soutien a maintenu les pierres magiques : mission accomplie." << endl;
 
     nbCoupsTotal = static_cast<unsigned>(nbCoup);
+    const int coupsOptimaux = distanceMinimale(mat, posJ1, posDrapeau, params);
+    resultat.points = calculerScore(casesLibres, coupsOptimaux, nbCoup,
+                                    kViesCoop - etat.vies,
+                                    itemsRamasses, nbBonus);
+    resultat.nbCoups = nbCoup;
+    resultat.nbOptimaux = coupsOptimaux > 0 ? coupsOptimaux : 0;
     return true;
 }
 
@@ -906,9 +987,10 @@ void lancerPartieCoop() {
     matrice2D mat;
     position posJ1, posJ2, posDrapeau;
     etatCoop etat;
+    unsigned nbBonus = 0;
 
     if (!initJeuCoopFichier("coop.yaml", mat, posJ1, posJ2,
-                            posDrapeau, etat, params)) {
+                            posDrapeau, etat, params, nbBonus)) {
         cout << "Impossible de charger coop.yaml. Retour au menu." << endl;
         return;
     }
@@ -916,11 +998,13 @@ void lancerPartieCoop() {
     afficherLore(etat.lore);
 
     unsigned nbCoups = 0;
+    score resultat;
     const bool victoire = boucleJeuCoop(mat, posJ1, posJ2, posDrapeau,
-                                        params, etat, nbCoups);
+                                        params, etat, nbCoups,
+                                        nbBonus, resultat);
     if (victoire) {
         afficherLore(etat.loreFin);   // Aliénor revient chercher sa soeur
-        finDePartie(nbCoups, etat.titre, pseudo);
+        finDePartie(resultat, etat.titre, pseudo);
     }
     else {
         afficherLore(etat.loreDefaite);

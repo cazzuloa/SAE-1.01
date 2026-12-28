@@ -41,10 +41,20 @@ vector<score> chargerScores (const string & nomFichier) {
                 courant.pseudo.clear();
             enCours = true;
         }
+        else if (enCours && ligneCourante.find("points:") != string::npos) {
+            if (courant.pseudo.empty()) continue;
+            string v = valeurApresDeuxPoints(ligneCourante);
+            courant.points = lireEntier(v, 0);
+        }
         else if (enCours && ligneCourante.find("nbCoups:") != string::npos) {
             if (courant.pseudo.empty()) continue;
             string v = valeurApresDeuxPoints(ligneCourante);
             courant.nbCoups = lireEntier(v, 0);
+        }
+        else if (enCours && ligneCourante.find("nbOptimaux:") != string::npos) {
+            if (courant.pseudo.empty()) continue;
+            string v = valeurApresDeuxPoints(ligneCourante);
+            courant.nbOptimaux = lireEntier(v, 0);
         }
         else if (enCours && ligneCourante.find("niveau:") != string::npos) {
             if (courant.pseudo.empty()) continue;
@@ -63,7 +73,7 @@ void ajouterScore (vector<score> & listeScores, const score & nouveauScore) {
     listeScores.push_back(nouveauScore);
     sort(listeScores.begin(), listeScores.end(),
          [](const score & a, const score & b) {
-             return a.nbCoups < b.nbCoups;
+             return a.points > b.points;
          });
     if (listeScores.size() > kTailleTop10)
         listeScores.resize(kTailleTop10);
@@ -80,7 +90,9 @@ bool sauvegarderScores (const string & nomFichier,
     ofs << "scores:" << endl;
     for (const score & s : listeScores) {
         ofs << "  - pseudo: " << s.pseudo << endl;
+        ofs << "    points: " << s.points << endl;
         ofs << "    nbCoups: " << s.nbCoups << endl;
+        ofs << "    nbOptimaux: " << s.nbOptimaux << endl;
         ofs << "    niveau: " << s.niveau << endl;
     }
     return true;
