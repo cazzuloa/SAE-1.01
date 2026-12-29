@@ -440,6 +440,7 @@ static void finDePartie(const score & nouveau, const string & nomNiveau,
     ajouterScore(liste, ajoute);
     sauvegarderScores(kFichierScores, liste);
     afficherTop10(liste);
+    attendreEntree();
 }
 
 /**

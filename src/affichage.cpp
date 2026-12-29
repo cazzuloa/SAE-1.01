@@ -147,7 +147,6 @@ void afficherTexteCouleur(const unsigned & coul, const string & str) {
  * @brief Affiche le classement des meilleurs scores (voir affichage.h).
  */
 void afficherTop10 (const vector<score> & listeScores) {
-    clearScreen();
     cout << endl;
     afficherTexteCouleur(kJaune, "===== TOP 10 =====");
 
