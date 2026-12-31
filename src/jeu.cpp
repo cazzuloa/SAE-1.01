@@ -604,6 +604,8 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
     bool aLaCle = false;
     unsigned nbVies = kViesInitiales;
     unsigned itemsRamasses = 0;
+    unsigned tours = 0;
+    bool estNuit = false;
 
     unsigned casesLibres = 0;
     for (unsigned i = 0; i < mat.size(); ++i)
@@ -629,9 +631,17 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
 
     while (posJoueur.abscisse != posDrapeau.abscisse ||
            posJoueur.ordonnee != posDrapeau.ordonnee) {
-        afficheMatrice2D(mat, params);
-        afficherHUD(static_cast<unsigned>(nbCoup), nbVies, aLaCle);
+        afficheMatrice2D(mat, params, posJoueur,
+                         estNuit ? kNuitRayon : kJourRayon);
+        afficherHUD(static_cast<unsigned>(nbCoup), nbVies, aLaCle, estNuit);
         char c = getch();
+
+        if (tolower(static_cast<unsigned char>(c)) == kToucheJourNuit) {
+            estNuit = !estNuit;
+            tours = 0;
+            clearScreen();
+            continue;
+        }
 
         int nbCoupAvant = nbCoup;
         bool contactGarde = false;
@@ -639,6 +649,8 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         if (nbCoup != nbCoupAvant) {
             itemsRamasses += ramasserBonus(mat, posJoueur, params);
             appliquerTeleporteur(mat, posJoueur, tele, params);
+            ++tours;
+            estNuit = (tours % kCycleTours >= kCycleTours / 2);
         }
 
         // Les gardes avancent apres chaque deplacement valide,
@@ -658,7 +670,8 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         if (contactGarde) {
             perdreVie(mat, posJoueur, posDepart, nbVies, params);
             if (nbVies == 0) {
-                afficheMatrice2D(mat, params);
+                afficheMatrice2D(mat, params, posJoueur,
+                                 estNuit ? kNuitRayon : kJourRayon);
                 cout << "Capture par un garde ! Vous n'avez plus de vies." << endl;
                 return false;
             }
@@ -666,7 +679,8 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         clearScreen();
     }
 
-    afficheMatrice2D(mat, params);
+    afficheMatrice2D(mat, params, posJoueur,
+                     estNuit ? kNuitRayon : kJourRayon);
     cout << "Bravo ! Niveau " << nomNiveau
          << " termine en " << nbCoup << " deplacements." << endl;
 

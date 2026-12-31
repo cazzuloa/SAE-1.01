@@ -23,9 +23,13 @@ void couleur (const unsigned & coul);
  * @brief Affiche une matrice 2D (la grille de jeu) dans le terminal
  * @param mat La grille à afficher
  * @param params Les paramètres de jeu (symboles et couleurs personnalisés)
+ * @param posJoueur Position du joueur (centre du brouillard)
+ * @param rayon Distance de vision (0 = tout visible)
  * @note Prog10, ex2 / Prog13, ex3
  */
-void afficheMatrice2D(const matrice2D & mat, const parametres & params);
+void afficheMatrice2D(const matrice2D & mat, const parametres & params,
+                      const position & posJoueur = position{0, 0},
+                      unsigned rayon = 0);
 
 /**
  * @brief Affiche une chaîne de caractères dans une couleur donnée
@@ -48,8 +52,10 @@ void afficherTop10 (const std::vector<score> & listeScores);
  * @param nbCoups Nombre de deplacements deja effectues
  * @param nbVies Nombre de vies restantes
  * @param aLaCle Vrai si le joueur possede la cle
+ * @param estNuit Vrai si la nuit est tombee (brouillard reduit)
  */
-void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle);
+void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle,
+                 bool estNuit = false);
 
 /**
  * @brief Affiche le HUD du mode coop : coups, vies partagees et portes

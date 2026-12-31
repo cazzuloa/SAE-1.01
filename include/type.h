@@ -53,6 +53,8 @@ struct parametres {
     unsigned couleurJoueur2 = kCyan;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
+
+    unsigned tailleMur      = kTailleMur;  // 3 en mode classique, 1 en Infernale
 };
 
 /**

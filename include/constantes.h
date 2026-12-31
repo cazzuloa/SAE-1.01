@@ -163,6 +163,14 @@ const unsigned kLargeurMenu = 60;
 const std::string kSaisieAutorisee = "zs12345\n\r\033\004";
 
 /**
+ * @brief Regles du cycle jour/nuit et du brouillard
+ */
+const unsigned kJourRayon = 9;
+const unsigned kNuitRayon = 3;
+const unsigned kCycleTours = 10;
+const char kToucheJourNuit = 'p';
+
+/**
  * @brief Touches et choix du menu interactif
  */
 const char kToucheMenuHaut     = 'z';
