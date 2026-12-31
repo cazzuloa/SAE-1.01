@@ -596,13 +596,15 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
 static bool boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
                       const string & nomNiveau, const string & pseudo,
-                      unsigned nbBonus, const teleporteurs & tele) {
+                      unsigned nbBonus, const teleporteurs & tele,
+                      unsigned nbViesDepart, unsigned & nbViesRestantes,
+                      unsigned & pointsNiveau, bool enregistrer = true) {
     int nbCoup = 0;
 
     // Position de depart, pour replacer le joueur apres un contact
     const position posDepart = posJoueur;
     bool aLaCle = false;
-    unsigned nbVies = kViesInitiales;
+    unsigned nbVies = nbViesDepart;
     unsigned itemsRamasses = 0;
     unsigned tours = 0;
     bool estNuit = false;
@@ -670,6 +672,7 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         if (contactGarde) {
             perdreVie(mat, posJoueur, posDepart, nbVies, params);
             if (nbVies == 0) {
+                nbViesRestantes = 0;
                 afficheMatrice2D(mat, params, posJoueur,
                                  estNuit ? kNuitRayon : kJourRayon);
                 cout << "Capture par un garde ! Vous n'avez plus de vies." << endl;
@@ -695,7 +698,9 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
                                    itemsRamasses, nbBonus);
     nouveau.nbCoups = nbCoup;
     nouveau.nbOptimaux = coupsOptimaux > 0 ? coupsOptimaux : 0;
-    finDePartie(nouveau, nomNiveau, pseudo);
+    pointsNiveau = nouveau.points;
+    nbViesRestantes = nbVies;
+    if (enregistrer) finDePartie(nouveau, nomNiveau, pseudo);
     return true;
 }
 
@@ -730,9 +735,11 @@ void lancerPartie() {
                       params, nbBonus, tele);
 
     // Dimensions reellement utilisees apres ajustement
+    unsigned nbViesRestantes = 0, pointsNiveau = 0;
     boucleJeu(mat, posJoueur, posDrapeau, params,
               "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()),
-              pseudo, nbBonus, tele);
+              pseudo, nbBonus, tele, kViesInitiales,
+              nbViesRestantes, pointsNiveau);
 }
 
 /**
@@ -755,8 +762,10 @@ bool lancerPartieFichier(const string & nomFichier, const string & pseudo) {
         return false;
     }
 
+    unsigned nbViesRestantes = 0, pointsNiveau = 0;
     return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier,
-                     pseudoPartie, nbBonus, tele);
+                     pseudoPartie, nbBonus, tele, kViesInitiales,
+                     nbViesRestantes, pointsNiveau);
 }
 
 /**
@@ -1057,4 +1066,62 @@ void lancerPartieCoop() {
     else {
         afficherLore(etat.loreDefaite);
     }
+}
+
+/**
+ * @brief Lance le mode Infernale : labyrinthes croissants, vies conservees,
+ *        points cumules jusqu'a la defaite (voir jeu.h)
+ */
+void lancerPartieInfernale() {
+    const string pseudo = demanderPseudo();
+
+    parametres params;
+    initParams(params, "config.yaml");
+    params.tailleMur = kTailleMurInfernale;
+
+    unsigned nbVies = kViesInitiales;
+    unsigned pointsCumules = 0;
+    unsigned niveauxGagnes = 0;
+    unsigned taille = 0;
+
+    while (nbVies > 0) {
+        unsigned nbLignes   = kInfernaleLignesDepart + taille * kInfernalePasLignes;
+        unsigned nbColonnes = kInfernaleColonnesDepart + taille * kInfernalePasColonnes;
+        if (nbLignes > kInfernaleLignesMax)   nbLignes   = kInfernaleLignesMax;
+        if (nbColonnes > kInfernaleColonnesMax) nbColonnes = kInfernaleColonnesMax;
+
+        matrice2D mat;
+        position posJoueur, posDrapeau;
+        unsigned nbBonus = 0;
+        teleporteurs tele;
+        genererLabyrinthe(mat, nbLignes, nbColonnes, posJoueur, posDrapeau,
+                          params, nbBonus, tele);
+
+        cout << "===== Infernale - Etage " << (niveauxGagnes + 1)
+             << " (" << mat.size() << "x" << mat[0].size() << ") =====" << endl;
+
+        unsigned nbViesRestantes = 0, pointsNiveau = 0;
+        const bool gagne = boucleJeu(mat, posJoueur, posDrapeau, params,
+                                     "Infernale etage " + to_string(niveauxGagnes + 1),
+                                     pseudo, nbBonus, tele, nbVies,
+                                     nbViesRestantes, pointsNiveau, false);
+        pointsCumules += pointsNiveau;
+        nbVies = nbViesRestantes;
+        if (!gagne) break;
+
+        ++niveauxGagnes;
+        ++taille;
+        attendreEntree();
+    }
+
+    cout << "===== FIN DE L'INFERRENALE =====" << endl;
+    cout << "Etages franchis : " << niveauxGagnes
+         << " | Points cumules : " << pointsCumules << endl;
+
+    score cumul;
+    cumul.points = pointsCumules;
+    cumul.nbCoups = 0;
+    cumul.nbOptimaux = 0;
+    finDePartie(cumul, "Infernale (" + to_string(niveauxGagnes) + " etages)",
+                pseudo);
 }

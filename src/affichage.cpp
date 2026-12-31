@@ -425,11 +425,12 @@ int afficherMenuJouer() {
     vector<string> items = {"Campagne", "Mode Aléatoire",
                             "Charger un fichier",
                             "Coop 2 joueurs (pierres magiques)",
+                            "Mode Infernale",
                             "Menu principal"};
     clearScreen();
     afficherBanner();
     int choix = menuInteractif("MENU JOUER", items);
-    if (choix == 0) return 5;   // Echap ou Ctrl+D : retour au menu principal
+    if (choix == 0) return 6;   // Echap ou Ctrl+D : retour au menu principal
 
     switch (choix) {
     case 1:
@@ -450,6 +451,9 @@ int afficherMenuJouer() {
         lancerPartieCoop();
         break;
     case 5:
+        lancerPartieInfernale();
+        break;
+    case 6:
         break;
     default:
         break;

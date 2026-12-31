@@ -160,7 +160,7 @@ const unsigned kLargeurMenu = 60;
 /**
  * @brief Saisie autorisee dans les menus (navigation, validation, acces direct)
  */
-const std::string kSaisieAutorisee = "zs12345\n\r\033\004";
+const std::string kSaisieAutorisee = "zs123456\n\r\033\004";
 
 /**
  * @brief Regles du cycle jour/nuit et du brouillard
@@ -169,6 +169,18 @@ const unsigned kJourRayon = 9;
 const unsigned kNuitRayon = 3;
 const unsigned kCycleTours = 10;
 const char kToucheJourNuit = 'p';
+
+/**
+ * @brief Mode Infernale : choix du menu et progression des labyrinthes
+ */
+const int  kChoixInfernale = 6;
+const unsigned kTailleMurInfernale = 1;
+const unsigned kInfernaleLignesDepart = 9;
+const unsigned kInfernaleColonnesDepart = 21;
+const unsigned kInfernalePasLignes = 2;
+const unsigned kInfernalePasColonnes = 8;
+const unsigned kInfernaleLignesMax = 25;
+const unsigned kInfernaleColonnesMax = 101;
 
 /**
  * @brief Touches et choix du menu interactif

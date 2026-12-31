@@ -114,4 +114,10 @@ bool lancerPartieFichier(const std::string & nomFichier,
  */
 void lancerPartieCoop();
 
+/**
+ * @brief Lance le mode Infernale : labyrinthes croissants, vies conservees
+ *        et points cumules jusqu'a la defaite
+ */
+void lancerPartieInfernale();
+
 #endif // JEU_H
