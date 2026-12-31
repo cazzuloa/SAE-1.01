@@ -44,6 +44,7 @@
   |   K   |   jaune   |  Clé             |  Ouvre une porte D en solo     |
   |   D   |   cyan    |  Porte           |  Verrouillée sans clé          |
   |   *   |   jaune   |  Étoile bonus    |  Rapporte des points           |
+  |   T   |   cyan    |  Téléporteur     |  Relie deux cases du niveau    |
   +-------+-----------+------------------+-------------------------------+
 
 --------------------------------------------------------------------------------
@@ -97,8 +98,10 @@
     Si personne ne la presse, les portes se referment, sauf sous un joueur.
   * Étoiles (*) : en marchant dessus, on les ramasse pour gagner des points.
     Toutes les ramasser donne un bonus supplémentaire.
-  * Il n'y a ni nuit, ni brouillage de la vision, ni téléporteur
-    dans ce labyrinthe : la torche d'Aliénor suffit.
+  * Téléporteurs (T) : marcher sur l'un téléporte instantanément vers l'autre,
+    sans redéclencher au retour (il faut jouer un coup pour repartir).
+  * Il n'y a ni nuit ni brouillage de la vision dans ce labyrinthe :
+    la torche d'Aliénor suffit.
 
 --------------------------------------------------------------------------------
   GARDIENS DU COEUR

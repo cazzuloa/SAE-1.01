@@ -91,7 +91,8 @@ bool initJeuFichier (const string & nomFichier,
                      position & posJoueur,
                      position & posDrapeau,
                      const parametres & params,
-                     unsigned & nbBonus) {
+                     unsigned & nbBonus,
+                     teleporteurs & tele) {
     ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) {
         cerr << "Erreur : fichier niveau introuvable : " << nomFichier << endl;
@@ -100,6 +101,8 @@ bool initJeuFichier (const string & nomFichier,
 
     mat.clear();
     nbBonus = 0;
+    tele.actifs = false;
+    unsigned nbTele = 0;
 
     unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
@@ -172,11 +175,24 @@ bool initJeuFichier (const string & nomFichier,
         }
 
         ligne l;
-        for (char c : contenu) {
+        for (unsigned j = 0; j < contenu.size(); ++j) {
+            char c = contenu[j];
             if (c == params.symboleMur || c == params.symboleVide ||
-                c == kCle || c == kPorte || c == kGarde || c == kBonus) {
+                c == kCle || c == kPorte || c == kGarde ||
+                c == kBonus || c == kTeleporteur) {
                 l.push_back(c);
                 if (c == kBonus) ++nbBonus;
+                if (c == kTeleporteur) {
+                    ++nbTele;
+                    if (nbTele == 1) {
+                        tele.entree.abscisse = j;
+                        tele.entree.ordonnee = mat.size();
+                    }
+                    else if (nbTele == 2) {
+                        tele.sortie.abscisse = j;
+                        tele.sortie.ordonnee = mat.size();
+                    }
+                }
             }
             else {
                 cerr << "Erreur : caractere inattendu dans la grille." << endl;
@@ -189,10 +205,12 @@ bool initJeuFichier (const string & nomFichier,
     if (!okLignes || !okColonnes || nbLignes == 0 || nbColonnes == 0 ||
         nbOrdonneesLues != 2 || nbAbscissesLues != 2 ||
         !okOrdJ || !okAbsJ || !okOrdD || !okAbsD ||
-        mat.size() != nbLignes) {
+        mat.size() != nbLignes ||
+        (nbTele != 0 && nbTele != 2)) {
         cerr << "Erreur : metadonnees du niveau invalides." << endl;
         return false;
     }
+    tele.actifs = (nbTele == 2);
 
     // Vérification des positions (bornes et cases non-mur)
     if (!estValide(mat, posJoueur, params) || !estValide(mat, posDrapeau, params)) {
@@ -211,7 +229,8 @@ bool initJeuFichier (const string & nomFichier,
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
-                        const parametres & params, unsigned & nbBonus) {
+                        const parametres & params, unsigned & nbBonus,
+                        teleporteurs & tele) {
     // Pour ajouster automatique : au moins 5x5 et toujours impair
     if (nbligne < kDimensionMinimale) nbligne  = kDimensionMinimale;
     if (nbColumn < kDimensionMinimale) nbColumn = kDimensionMinimale;
@@ -298,6 +317,7 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     }
 
     nbBonus = 0;
+    tele.actifs = false;
 
     // --- Objets aleatoires : cle, porte verrouillee et gardes ---
     // On repere les cases du plus court chemin (distance joueur + distance
@@ -350,6 +370,24 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
             }
         }
 
+        // Deux teleporteurs sur des cases libres hors du chemin direct
+        for (unsigned essai = 0; essai < 40 && !tele.actifs; ++essai) {
+            unsigned o1 = 1 + rand() % (nbligne - 2);
+            unsigned a1 = 1 + rand() % (nbColumn - 2);
+            unsigned o2 = 1 + rand() % (nbligne - 2);
+            unsigned a2 = 1 + rand() % (nbColumn - 2);
+            if (o1 == o2 && a1 == a2) continue;
+            if (mat[o1][a1] != params.symboleVide) continue;
+            if (mat[o2][a2] != params.symboleVide) continue;
+            mat[o1][a1] = kTeleporteur;
+            mat[o2][a2] = kTeleporteur;
+            tele.entree.abscisse = a1;
+            tele.entree.ordonnee = o1;
+            tele.sortie.abscisse = a2;
+            tele.sortie.ordonnee = o2;
+            tele.actifs = true;
+        }
+
         // On note les cases du plus court chemin : les gardes ne doivent
         // pas bloquer l'itineraire direct joueur -> drapeau.
         vector<vector<bool>> surChemin(nbligne,
@@ -399,7 +437,8 @@ bool initJeuCoopFichier(const string & nomFichier,
                         position & posDrapeau,
                         etatCoop & etat,
                         const parametres & params,
-                        unsigned & nbBonus) {
+                        unsigned & nbBonus,
+                        teleporteurs & tele) {
     ifstream ifs(cheminYaml(nomFichier));
     if (!ifs.is_open()) {
         cerr << "Erreur : fichier coop introuvable : " << nomFichier << endl;
@@ -407,6 +446,8 @@ bool initJeuCoopFichier(const string & nomFichier,
     }
 
     nbBonus = 0;
+    tele.actifs = false;
+    unsigned nbTele = 0;
     unsigned nbLignes = 0, nbColonnes = 0;
     bool okLignes = false, okColonnes = false;
     bool okOrdJ1 = false, okAbsJ1 = false;
@@ -495,9 +536,21 @@ bool initJeuCoopFichier(const string & nomFichier,
             char c = contenu[j];
 
             if (c == params.symboleMur || c == params.symboleVide ||
-                c == kCle || c == kPorte || c == kGarde || c == kBonus) {
+                c == kCle || c == kPorte || c == kGarde ||
+                c == kBonus || c == kTeleporteur) {
                 l.push_back(c);
                 if (c == kBonus) ++nbBonus;
+                if (c == kTeleporteur) {
+                    ++nbTele;
+                    if (nbTele == 1) {
+                        tele.entree.abscisse = j;
+                        tele.entree.ordonnee = mat.size();
+                    }
+                    else if (nbTele == 2) {
+                        tele.sortie.abscisse = j;
+                        tele.sortie.ordonnee = mat.size();
+                    }
+                }
             }
             else if (c == kPierre) {
                 l.push_back(c);
@@ -526,10 +579,12 @@ bool initJeuCoopFichier(const string & nomFichier,
 
     if (!okLignes || !okColonnes || nbLignes == 0 || nbColonnes == 0 ||
         !okOrdJ1 || !okAbsJ1 || !okOrdJ2 || !okAbsJ2 || !okOrdD || !okAbsD ||
-        mat.size() != nbLignes) {
+        mat.size() != nbLignes ||
+        (nbTele != 0 && nbTele != 2)) {
         cerr << "Erreur : metadonnees du niveau coop invalides." << endl;
         return false;
     }
+    tele.actifs = (nbTele == 2);
 
     if (!estValide(mat, posJ1, params) ||
         !estValide(mat, posJ2, params) ||

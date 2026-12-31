@@ -107,6 +107,7 @@ const char kGarde          = 'M';
 const char kPierre         = '@';
 
 const char kBonus = '*';
+const char kTeleporteur = 'T';
 const unsigned kPointsParCase = 10;
 const unsigned kPointsParBonus = 100;
 const unsigned kBonusTousRamasses = 150;

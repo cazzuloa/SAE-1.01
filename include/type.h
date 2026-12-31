@@ -75,6 +75,15 @@ struct etatCoop {
 };
 
 /**
+ * @brief Les deux cases de teleportation 'T' d'un niveau
+ */
+struct teleporteurs {
+    position entree;
+    position sortie;
+    bool actifs = false;   // true si les deux cases 'T' sont presentes
+};
+
+/**
  * @brief Une entree du classement (Top 10)
  */
 struct score {

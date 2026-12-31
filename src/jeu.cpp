@@ -260,13 +260,15 @@ void bougeJeton(matrice2D & mat, char deplacement, position & pos,
     if (cible == kCle) aLaCle = true;            // on ramasse la cle
     else if (cible == kPorte) aLaCle = false;    // la cle ouvre la porte
 
-    if (mat[pos.ordonnee][pos.abscisse] != params.symboleDrapeau)
+    if (mat[pos.ordonnee][pos.abscisse] != params.symboleDrapeau &&
+        mat[pos.ordonnee][pos.abscisse] != kTeleporteur)
         mat[pos.ordonnee][pos.abscisse] = params.symboleVide;
 
     pos.abscisse = static_cast<unsigned>(newAbs);
     pos.ordonnee = static_cast<unsigned>(newOrd);
 
-    if (mat[pos.ordonnee][pos.abscisse] != params.symboleDrapeau)
+    if (mat[pos.ordonnee][pos.abscisse] != params.symboleDrapeau &&
+        mat[pos.ordonnee][pos.abscisse] != kTeleporteur)
         mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur;
 
     nbCoup++;
@@ -456,6 +458,30 @@ static unsigned ramasserBonus(matrice2D & mat, const position & pos,
 }
 
 /**
+ * @brief Teleporte le joueur s'il vient d'arriver sur une case 'T'
+ *
+ * Le deplacement vers l'autre 'T' ne declenche pas de nouvelle teleportation.
+ */
+static void appliquerTeleporteur(matrice2D & mat, position & pos,
+                                 const teleporteurs & tele,
+                                 const parametres & params) {
+    if (!tele.actifs) return;
+
+    position destination;
+    if (pos.abscisse == tele.entree.abscisse &&
+        pos.ordonnee == tele.entree.ordonnee)
+        destination = tele.sortie;
+    else if (pos.abscisse == tele.sortie.abscisse &&
+             pos.ordonnee == tele.sortie.ordonnee)
+        destination = tele.entree;
+    else return;
+
+    mat[pos.ordonnee][pos.abscisse] = kTeleporteur;
+    pos = destination;
+    mat[pos.ordonnee][pos.abscisse] = params.symboleJoueur;
+}
+
+/**
  * @brief Vrai si la case est vide (aucun mur, objet, garde ou joueur)
  */
 static bool caseRespawnLibre(const matrice2D & mat, const position & p,
@@ -570,7 +596,7 @@ static void perdreVie(matrice2D & mat, position & posJoueur,
 static bool boucleJeu(matrice2D & mat, position & posJoueur,
                       const position & posDrapeau, const parametres & params,
                       const string & nomNiveau, const string & pseudo,
-                      unsigned nbBonus) {
+                      unsigned nbBonus, const teleporteurs & tele) {
     int nbCoup = 0;
 
     // Position de depart, pour replacer le joueur apres un contact
@@ -610,8 +636,10 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
         int nbCoupAvant = nbCoup;
         bool contactGarde = false;
         bougeJeton(mat, c, posJoueur, nbCoup, params, aLaCle, contactGarde);
-        if (nbCoup != nbCoupAvant)
+        if (nbCoup != nbCoupAvant) {
             itemsRamasses += ramasserBonus(mat, posJoueur, params);
+            appliquerTeleporteur(mat, posJoueur, tele, params);
+        }
 
         // Les gardes avancent apres chaque deplacement valide,
         // mais seulement un tour sur kCadenceGarde (le joueur est plus rapide)
@@ -683,13 +711,14 @@ void lancerPartie() {
     matrice2D mat;
     position posJoueur, posDrapeau;
     unsigned nbBonus = 0;
+    teleporteurs tele;
     genererLabyrinthe(mat, nbLignes, nbColonnes, posJoueur, posDrapeau,
-                      params, nbBonus);
+                      params, nbBonus, tele);
 
     // Dimensions reellement utilisees apres ajustement
     boucleJeu(mat, posJoueur, posDrapeau, params,
               "Aleatoire " + to_string(mat.size()) + "x" + to_string(mat[0].size()),
-              pseudo, nbBonus);
+              pseudo, nbBonus, tele);
 }
 
 /**
@@ -704,15 +733,16 @@ bool lancerPartieFichier(const string & nomFichier, const string & pseudo) {
     matrice2D mat;
     position posJoueur, posDrapeau;
     unsigned nbBonus = 0;
+    teleporteurs tele;
 
     if (!initJeuFichier(nomFichier, mat, posJoueur, posDrapeau, params,
-                        nbBonus)) {
+                        nbBonus, tele)) {
         cout << "Impossible de charger le niveau. Retour au menu." << endl;
         return false;
     }
 
     return boucleJeu(mat, posJoueur, posDrapeau, params, nomFichier,
-                     pseudoPartie, nbBonus);
+                     pseudoPartie, nbBonus, tele);
 }
 
 /**
@@ -845,7 +875,7 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
                           position & posJ2, const position & posDrapeau,
                           const parametres & params, etatCoop & etat,
                           unsigned & nbCoupsTotal, unsigned nbBonus,
-                          score & resultat) {
+                          const teleporteurs & tele, score & resultat) {
     int nbCoup = 0;
     unsigned tours = 0;
     bool aLaCle = false;
@@ -914,6 +944,8 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
         if (nbCoup != nbCoupAvant) {
             itemsRamasses += ramasserBonus(mat, posJ1, params);
             itemsRamasses += ramasserBonus(mat, posJ2, paramsJ2);
+            appliquerTeleporteur(mat, posJ1, tele, params);
+            appliquerTeleporteur(mat, posJ2, tele, paramsJ2);
         }
 
         bool contact = contactDeplacement;
@@ -989,9 +1021,10 @@ void lancerPartieCoop() {
     position posJ1, posJ2, posDrapeau;
     etatCoop etat;
     unsigned nbBonus = 0;
+    teleporteurs tele;
 
     if (!initJeuCoopFichier("coop.yaml", mat, posJ1, posJ2,
-                            posDrapeau, etat, params, nbBonus)) {
+                            posDrapeau, etat, params, nbBonus, tele)) {
         cout << "Impossible de charger coop.yaml. Retour au menu." << endl;
         return;
     }
@@ -1002,7 +1035,7 @@ void lancerPartieCoop() {
     score resultat;
     const bool victoire = boucleJeuCoop(mat, posJ1, posJ2, posDrapeau,
                                         params, etat, nbCoups,
-                                        nbBonus, resultat);
+                                        nbBonus, tele, resultat);
     if (victoire) {
         afficherLore(etat.loreFin);   // Aliénor revient chercher sa soeur
         finDePartie(resultat, etat.titre, pseudo);

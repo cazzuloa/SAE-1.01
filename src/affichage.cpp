@@ -108,6 +108,9 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                             else if (c == kBonus) {
                                 couleur(kJaune); cout << c; couleur(kReset);
                             }
+                            else if (c == kTeleporteur) {
+                                couleur(kCyan); cout << c; couleur(kReset);
+                            }
                             else if (c == kPierre) {
                                 // Pierre magique non occupee
                                 couleur(kJaune); cout << c; couleur(kReset);
