@@ -9,5 +9,6 @@ var jeu_8h =
     [ "lancerPartieCampagne", "jeu_8h.html#af54ea20d3f7e65961ccad49d285650ad", null ],
     [ "lancerPartieCoop", "jeu_8h.html#a53b4256608d572f7941029a622380790", null ],
     [ "lancerPartieFichier", "jeu_8h.html#a93231633eb7d5add0e6d60185fa53d51", null ],
+    [ "lancerPartieInfernale", "jeu_8h.html#af941dafe608ba75762c09c3a67f26a9a", null ],
     [ "viderEntree", "jeu_8h.html#ad28fb20aa54c8bb1eb7eb6ddc4ee195e", null ]
 ];

@@ -1,0 +1,17 @@
+<map id="initJeuFichier" name="initJeuFichier">
+<area shape="rect" id="Node000001" title="Charge un niveau depuis un fichier YAML." alt="" coords="5,80,104,107"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="27,80,22,71,25,62,37,56,55,53,74,56,85,64,80,66,72,61,54,59,38,61,29,65,27,71,32,79"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a636ed71aee16e58972106a7e8adc5997" title="genererLabyrinthe" alt="" coords="152,80,276,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,91,138,92,134,95,105,96"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="186,79,181,71,185,62,196,56,214,53,233,56,245,65,239,65,231,61,214,59,197,61,189,65,187,71,191,80"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a368fe584608e0a26e446651922bc93de" title="Vrai si une case peut recevoir un objet : vide, hors chemin direct, pas dans un cul&#45;de&#45;sac et atteign..." alt="" coords="324,29,459,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="263,77,330,60,325,62,264,82"/>
+<area shape="rect" id="Node000004" href="$labyrinthe_8cpp.html#a4a8ec0792759f12d209ad66dc1a5aa21" title="Compte les cases non&#45;mur voisines (4 directions)." alt="" coords="507,55,605,81"/>
+<area shape="poly" id="edge9_Node000002_Node000004" title=" " alt="" coords="276,86,494,71,489,74,277,91"/>
+<area shape="rect" id="Node000005" href="$chemin_8cpp.html#af812127a9d72c8e8003c6049993b08b0" title="Calcule le nombre de deplacements minimaux entre deux positions." alt="" coords="330,155,453,181"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="248,105,347,148,341,149,247,110"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="363,28,358,21,362,11,373,5,392,3,412,5,423,14,418,14,410,10,392,8,375,10,366,15,364,20,368,30"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="460,50,494,58,489,58,460,56"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="527,53,523,46,526,36,538,30,556,28,576,31,588,40,582,39,574,36,556,33,539,35,530,40,528,45,532,55"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="363,153,358,146,362,136,373,130,392,128,412,131,423,140,418,139,410,136,392,133,375,135,366,140,364,145,368,155"/>
+</map>

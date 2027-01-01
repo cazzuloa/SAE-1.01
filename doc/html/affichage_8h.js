@@ -1,9 +1,9 @@
 var affichage_8h =
 [
-    [ "afficheMatrice2D", "affichage_8h.html#acb2f04c108d4ef8b392131778512e06e", null ],
+    [ "afficheMatrice2D", "affichage_8h.html#a3800578b54edfe34653aa95441383297", null ],
     [ "afficherBanner", "affichage_8h.html#a59d443afcf8994b808d19ab65df539b4", null ],
     [ "afficherCadre", "affichage_8h.html#af5d566ec1c2bfa51f42de37354bac0d4", null ],
-    [ "afficherHUD", "affichage_8h.html#afadeba2ee1f6be6c78ea761407b81990", null ],
+    [ "afficherHUD", "affichage_8h.html#a51b55ad22ff3a7ddaeee3273107bc947", null ],
     [ "afficherHUDCoop", "affichage_8h.html#a868830ff76679a104700ce34c334d983", null ],
     [ "afficherLore", "affichage_8h.html#ae9a4cc4d22060f2bff4aaf01d3811aa9", null ],
     [ "afficherMenuJouer", "affichage_8h.html#a1f90b6b1deaeaf6c36b54c99cbdd8727", null ],
