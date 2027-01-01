@@ -7,6 +7,7 @@ INCLUDEPATH += include
 
 SOURCES += \
         src/affichage.cpp \
+        src/affichage_ftxui.cpp \
         src/chemin.cpp \
         src/jeu.cpp \
         src/labyrinthe.cpp \
@@ -21,5 +22,9 @@ HEADERS += \
     include/labyrinthe.h \
     include/scores.h \
     include/type.h
+
+OBJECTS_DIR = build
+CONFIG += object_parallel_to_source
+include(external/ftxui/ftxui.pri)
 
 QMAKE_CXXFLAGS += -Wall -Wextra -pedantic

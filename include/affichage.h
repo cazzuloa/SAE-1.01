@@ -8,6 +8,23 @@
 #include <vector>
 
 /**
+ * @brief Mode d'affichage choisi au demarrage : 0 = Classique (ANSI), 1 = FTXUI
+ */
+extern int gModeAffichage;
+
+/**
+ * @brief Affiche la grille de jeu avec FTXUI (mode 1)
+ *
+ * @param mat La grille a afficher
+ * @param params Les parametres de jeu (symboles et couleurs personnalises)
+ * @param posJoueur Position du joueur (centre du brouillard)
+ * @param rayon Distance de vision (0 = tout visible)
+ */
+void afficherGrilleFtxui(const matrice2D & mat, const parametres & params,
+                         const position & posJoueur = position{0, 0},
+                         unsigned rayon = 0);
+
+/**
  * @brief Permet d'effacer l'écran
  */
 void clearScreen ();

@@ -10,6 +10,9 @@
 
 using namespace std;
 
+// Mode d'affichage actif : 0 = Classique (ANSI), 1 = FTXUI
+int gModeAffichage = 0;
+
 /**
  * @brief Permet d'effacer l'écran
  */
@@ -42,6 +45,11 @@ void couleur (const unsigned & coul) {
 
 void afficheMatrice2D(const matrice2D & mat, const parametres & params,
                       const position & posJoueur, unsigned rayon) {
+    if (gModeAffichage == 1) {
+        afficherGrilleFtxui(mat, params, posJoueur, rayon);
+        return;
+    }
+
     // Nombre de lignes et de colonnes de la grille "logique" (une case = un char)
     unsigned nbLignes   = mat.size();
     unsigned nbColonnes = mat[0].size();
