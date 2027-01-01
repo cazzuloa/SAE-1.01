@@ -8,6 +8,22 @@
 #include <vector>
 
 /**
+ * @brief Mode d'affichage choisi au demarrage : 0 = Classique (ANSI), 1 = FTXUI
+ */
+extern int gModeAffichage;
+
+/**
+ * @brief Affiche un message dans le mode d'affichage actif
+ */
+void afficherMessage(const std::string & texte);
+
+/**
+ * @brief Affiche une question et lit une ligne dans le mode d'affichage actif
+ * @return false si le flux est termine (Ctrl+D)
+ */
+bool lireLigne(const std::string & question, std::string & reponse);
+
+/**
  * @brief Permet d'effacer l'écran
  */
 void clearScreen ();

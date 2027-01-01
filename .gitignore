@@ -4,3 +4,4 @@ CTF
 build/
 .qmake.stash
 Makefile.CTF
+Makefile

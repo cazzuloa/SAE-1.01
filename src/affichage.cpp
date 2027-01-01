@@ -1,4 +1,5 @@
 #include "affichage.h"
+#include "affichage_ftxui.h"
 #include "constantes.h"
 #include "jeu.h"
 
@@ -6,9 +7,27 @@
 #include <iomanip>
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include <string>
 
 using namespace std;
+
+// Mode d'affichage actif : 0 = Classique (ANSI), 1 = FTXUI
+int gModeAffichage = 0;
+
+void afficherMessage(const string & texte) {
+    if (gModeAffichage == 1) {
+        afficherTexteFtxui("", {texte}, false);
+        return;
+    }
+    cout << texte << endl;
+}
+
+bool lireLigne(const string & question, string & reponse) {
+    if (gModeAffichage == 1) afficherTexteFtxui("", {question}, false);
+    else cout << question;
+    return static_cast<bool>(getline(cin, reponse));
+}
 
 /**
  * @brief Permet d'effacer l'écran
@@ -42,6 +61,11 @@ void couleur (const unsigned & coul) {
 
 void afficheMatrice2D(const matrice2D & mat, const parametres & params,
                       const position & posJoueur, unsigned rayon) {
+    if (gModeAffichage == 1) {
+        afficherGrilleFtxui(mat, params, posJoueur, rayon);
+        return;
+    }
+
     // Nombre de lignes et de colonnes de la grille "logique" (une case = un char)
     unsigned nbLignes   = mat.size();
     unsigned nbColonnes = mat[0].size();
@@ -152,6 +176,10 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params,
  * @param str Texte à afficher
  */
 void afficherTexteCouleur(const unsigned & coul, const string & str) {
+    if (gModeAffichage == 1) {
+        afficherTexteFtxui("", {str}, false);
+        return;
+    }
     cout << kVt100Prefixe << coul << "m";
     cout << str << endl;
     // Pour reset la couleur
@@ -162,6 +190,25 @@ void afficherTexteCouleur(const unsigned & coul, const string & str) {
  * @brief Affiche le classement des meilleurs scores (voir affichage.h).
  */
 void afficherTop10 (const vector<score> & listeScores) {
+    if (gModeAffichage == 1) {
+        vector<string> lignes;
+        if (listeScores.empty()) {
+            lignes.push_back("Aucun score enregistre.");
+        }
+        for (size_t i = 0; i < listeScores.size(); ++i) {
+            ostringstream os;
+            os << setw(2) << (i + 1) << ". "
+               << setw(12) << listeScores[i].pseudo
+               << "  " << setw(5) << listeScores[i].points << " pts"
+               << "  " << setw(4) << listeScores[i].nbCoups << " coups"
+               << "  (opt " << setw(3) << listeScores[i].nbOptimaux << ")"
+               << "  " << listeScores[i].niveau;
+            lignes.push_back(os.str());
+        }
+        afficherTexteFtxui("TOP 10", lignes);
+        return;
+    }
+
     cout << endl;
     afficherTexteCouleur(kJaune, "===== TOP 10 =====");
 
@@ -187,6 +234,10 @@ void afficherTop10 (const vector<score> & listeScores) {
  * @brief Affiche le HUD : nombre de coups, vies restantes et cle
  */
 void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle, bool estNuit) {
+    if (gModeAffichage == 1) {
+        afficherHudFtxui(nbCoups, nbVies, aLaCle, estNuit);
+        return;
+    }
     cout << "Coups : " << nbCoups << " | "
          << (estNuit ? "Nuit (R=" : "Jour (R=")
          << (estNuit ? kNuitRayon : kJourRayon) << ")"
@@ -210,6 +261,10 @@ void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle, bool estNuit) {
  */
 void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
                      bool portesOuvertes) {
+    if (gModeAffichage == 1) {
+        afficherHudCoopFtxui(nbCoups, nbVies, portesOuvertes);
+        return;
+    }
     cout << "Coups : " << nbCoups << " | Vies equipe : ";
     for (unsigned i = 0; i < kViesCoop; ++i) {
         if (i < nbVies) {
@@ -234,6 +289,11 @@ void afficherHUDCoop(unsigned nbCoups, unsigned nbVies,
  * @brief Affiche une pause simple : une touche pour continuer
  */
 void attendreEntree() {
+    if (gModeAffichage == 1) {
+        afficherTexteFtxui("", {"Appuyez sur une touche pour continuer..."}, false);
+        getch();
+        return;
+    }
     cout << endl << "Appuyez sur une touche pour continuer...";
     getch();
     cout << endl;
@@ -247,17 +307,22 @@ void afficherRegles() {
     clearScreen();
 
     if (!fichier) {
-        cout << "Impossible d'ouvrir regle.txt." << endl;
+        afficherMessage("Impossible d'ouvrir regle.txt.");
         attendreEntree();
         return;
     }
 
-    cout << endl;
-    afficherTexteCouleur(kJaune, "===== REGLES DU JEU =====");
-
+    vector<string> lignes;
     string ligne;
-    while (getline(fichier, ligne)) {
-        cout << ligne << endl;
+    while (getline(fichier, ligne)) lignes.push_back(ligne);
+
+    if (gModeAffichage == 1) {
+        afficherTexteFtxui("REGLES DU JEU", lignes);
+    }
+    else {
+        cout << endl;
+        afficherTexteCouleur(kJaune, "===== REGLES DU JEU =====");
+        for (const auto & lig : lignes) cout << lig << endl;
     }
 
     attendreEntree();
@@ -279,34 +344,55 @@ void afficherBanner() {
 /**
  * @brief Affiche un texte de lore, une pause toutes les 3 phrases.
  */
+static void pauseLore() {
+    if (gModeAffichage == 1) {
+        cout << endl;
+        afficherTexteFtxui("", {"Entree pour continuer..."}, false);
+        getch();
+        return;
+    }
+    cout << endl << "Entrée pour continuer..." << endl;
+    string reponse;
+    getline(cin, reponse);
+}
+
 void afficherLore(const string & nomFichier) {
     ifstream flux(cheminTexte(nomFichier));
     if (!flux.is_open()) return;   // fichier absent, on joue quand meme
 
     clearScreen();
-    cout << endl;
+    if (gModeAffichage != 1) cout << endl;
 
-    unsigned compteur = 0;
+    vector<string> lignes;
     string ligne;
-
     while (getline(flux, ligne)) {
-        if (ligne.empty()) continue;
+        if (!ligne.empty()) lignes.push_back(ligne);
+    }
 
-        cout << ligne << endl;
-        ++compteur;
-
-        if (compteur % kLignesParPauseLore == 0) {
-            cout << endl << "Entrée pour continuer..." << endl;
-            string reponse;
-            getline(cin, reponse);
+    if (gModeAffichage == 1) {
+        vector<string> page;
+        for (const auto & lig : lignes) {
+            page.push_back(lig);
+            if (page.size() == kLignesParPauseLore) {
+                clearScreen();
+                afficherTexteFtxui("", page, false);
+                page.clear();
+                pauseLore();
+            }
         }
+        if (!page.empty()) {
+            clearScreen();
+            afficherTexteFtxui("", page, false);
+            pauseLore();
+        }
+        return;
     }
 
-    if (compteur % kLignesParPauseLore != 0) {
-        cout << endl << "Entrée pour continuer..." << endl;
-        string reponse;
-        getline(cin, reponse);
+    for (size_t i = 0; i < lignes.size(); ++i) {
+        cout << lignes[i] << endl;
+        if ((i + 1) % kLignesParPauseLore == 0) pauseLore();
     }
+    if (lignes.size() % kLignesParPauseLore != 0) pauseLore();
 }
 
 /**
@@ -329,6 +415,10 @@ static void afficherBordMenu() {
 void afficherCadre(const string & titre,
                    const vector<string> & items,
                    unsigned selection) {
+    if (gModeAffichage == 1) {
+        menuFtxui(titre, items, selection);
+        return;
+    }
     afficherBordMenu();
 
     // Titre centre
@@ -380,6 +470,8 @@ void afficherCadre(const string & titre,
  */
 static int menuInteractif(const string & titre,
                           const vector<string> & items) {
+    if (gModeAffichage == 1) return menuFtxui(titre, items);
+
     unsigned selection = 0;
     while (true) {
         clearScreen(); // Pour fixe le problème d'affichage, voir issu 26
@@ -441,9 +533,8 @@ int afficherMenuJouer() {
         break;
     case 3: {
         viderEntree();          // l'Entree eventuelle apres le chiffre
-        cout << "Nom du fichier (ex: niveau1.yaml) : ";
         string nomFichier;
-        getline(cin, nomFichier);
+        lireLigne("Nom du fichier (ex: niveau1.yaml) : ", nomFichier);
         lancerPartieFichier(nomFichier);
         break;
     }
