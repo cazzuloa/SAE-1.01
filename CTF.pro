@@ -11,8 +11,11 @@ SOURCES += \
         src/chemin.cpp \
         src/jeu.cpp \
         src/labyrinthe.cpp \
+        src/menus.cpp \
+        src/modes.cpp \
         src/scores.cpp \
-        src/main.cpp
+        src/main.cpp \
+        src/coop.cpp
 
 HEADERS += \
     include/affichage.h \
@@ -21,8 +24,11 @@ HEADERS += \
     include/constantes.h \
     include/jeu.h \
     include/labyrinthe.h \
+    include/menus.h \
     include/scores.h \
-    include/type.h
+    include/type.h \
+    include/modes.h \
+    include/coop.h
 
 OBJECTS_DIR = build
 CONFIG += object_parallel_to_source
