@@ -2,6 +2,7 @@
 #include "affichage_ftxui.h"
 #include "constantes.h"
 #include "jeu.h"
+#include "modes.h"
 
 #include <cctype>
 #include <iomanip>

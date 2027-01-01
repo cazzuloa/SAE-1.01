@@ -78,31 +78,43 @@ bool deplaceGarde(matrice2D & mat, position & posGarde,
                   const parametres & params);
 
 /**
- * @brief Lance une partie en mode labyrinthe aléatoire
+ * @brief Vrai si le pseudo est utilisable : ni vide, ni avec des espaces
  */
-void lancerPartie();
+bool pseudoValide(const std::string & pseudo);
 
 /**
- * @brief Lance une partie en mode campagne
- *
- * Joue la suite de niveaux declaree dans data/yaml/campagne.yaml. Chaque
- * niveau utilise lancerPartieFichier(), donc l'affichage (y compris les
- * murs 3x3) est identique a celui des autres modes. Le manifeste associe
- * aussi chaque niveau a son texte de lore. La campagne s'arrete sur une
- * defaite, un chargement impossible, ou a la fin de la liste.
+ * @brief Demande un pseudo valide au debut de la partie
  */
-void lancerPartieCampagne();
+std::string demanderPseudo();
 
 /**
- * @brief Lance une partie depuis un fichier de niveau YAML
- * @param nomFichier Nom du fichier (ex: "niveau1.yaml" ou
- *                   "data/yaml/niveau1.yaml")
- * @param pseudo Pseudo du joueur ; vide si la partie n'a pas encore de pseudo
- * @return true si le niveau a ete gagne, false en cas de defaite ou de
- *         chargement impossible
+ * @brief Enregistre le score du joueur et affiche le classement (exo5)
  */
-bool lancerPartieFichier(const std::string & nomFichier,
-                         const std::string & pseudo = "");
+void finDePartie(const score & nouveau, const std::string & nomNiveau,
+                 const std::string & pseudo);
+
+/**
+ * @brief Boucle de jeu commune aux deux modes (aléatoire / fichier)
+ * @param mat Grille de jeu (modifiée)
+ * @param posJoueur Position du joueur (modifiée)
+ * @param posDrapeau Position du drapeau
+ * @param params Paramètres de jeu
+ * @param nomNiveau Nom affiché du niveau
+ * @param pseudo Pseudo du joueur
+ * @param nbBonus Nombre d'etoiles bonus presentes dans la grille
+ * @param tele Positions des deux téléporteurs 'T'
+ * @param nbViesDepart Vies au debut du niveau
+ * @param nbViesRestantes Vies restantes apres le niveau (sortie)
+ * @param pointsNiveau Points obtenus sur ce niveau (sortie)
+ * @param enregistrer Faut-il enregistrer le score dans le classement
+ * @return true si le niveau est gagne, false si le joueur n'a plus de vies
+ */
+bool boucleJeu(matrice2D & mat, position & posJoueur,
+               const position & posDrapeau, const parametres & params,
+               const std::string & nomNiveau, const std::string & pseudo,
+               unsigned nbBonus, const teleporteurs & tele,
+               unsigned nbViesDepart, unsigned & nbViesRestantes,
+               unsigned & pointsNiveau, bool enregistrer = true);
 
 /**
  * @brief Lance une partie en mode coop (2 joueurs, pierres magiques)
@@ -113,11 +125,5 @@ bool lancerPartieFichier(const std::string & nomFichier,
  * Les deux joueurs partagent un pool de vies (kViesCoop).
  */
 void lancerPartieCoop();
-
-/**
- * @brief Lance le mode Infernale : labyrinthes croissants, vies conservees
- *        et points cumules jusqu'a la defaite
- */
-void lancerPartieInfernale();
 
 #endif // JEU_H
