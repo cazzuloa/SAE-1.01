@@ -88,6 +88,42 @@ bool pseudoValide(const std::string & pseudo);
 std::string demanderPseudo();
 
 /**
+ * @brief Calcule les points d'un niveau (issue 31, calcul en entiers)
+ *
+ * base       = casesLibres * kPointsParCase
+ * efficacite = coupsOptimaux / coups (en pourcentage)
+ * partieBase = base * (kBaseEfficacite + efficacite/2) / kPourcent
+ * malusVies  = viesPerdues * (base / kPointsParCase)
+ * bonusItems = items * kPointsParBonus (+ kBonusTousRamasses si tout pris)
+ */
+unsigned calculerScore(unsigned casesLibres, int coupsOptimaux,
+                       unsigned coups, unsigned viesPerdues,
+                       unsigned items, unsigned nbBonus);
+
+/**
+ * @brief Ramasse une etoile bonus eventuelle sur la case du joueur
+ */
+unsigned ramasserBonus(matrice2D & mat, const position & pos,
+                       const parametres & params);
+
+/**
+ * @brief Teleporte le joueur s'il vient d'arriver sur une case 'T'
+ *
+ * Le deplacement vers l'autre 'T' ne declenche pas de nouvelle teleportation.
+ */
+void appliquerTeleporteur(matrice2D & mat, position & pos,
+                          const teleporteurs & tele,
+                          const parametres & params);
+
+/**
+ * @brief Retire une vie au joueur et le replace sur une case libre proche
+ *        de sa case de depart
+ */
+void perdreVie(matrice2D & mat, position & posJoueur,
+               const position & posDepart, unsigned & nbVies,
+               const parametres & params);
+
+/**
  * @brief Enregistre le score du joueur et affiche le classement (exo5)
  */
 void finDePartie(const score & nouveau, const std::string & nomNiveau,
@@ -115,15 +151,5 @@ bool boucleJeu(matrice2D & mat, position & posJoueur,
                unsigned nbBonus, const teleporteurs & tele,
                unsigned nbViesDepart, unsigned & nbViesRestantes,
                unsigned & pointsNiveau, bool enregistrer = true);
-
-/**
- * @brief Lance une partie en mode coop (2 joueurs, pierres magiques)
- *
- * L'agent (X) doit atteindre le drapeau pendant que le soutien (Y) maintient
- * les pierres '@' enfoncees pour ouvrir les portes 'D'. Le texte de lore
- * data/textes/lore_coop.txt est affiche avant le niveau data/yaml/coop.yaml.
- * Les deux joueurs partagent un pool de vies (kViesCoop).
- */
-void lancerPartieCoop();
 
 #endif // JEU_H

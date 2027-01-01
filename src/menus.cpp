@@ -2,6 +2,7 @@
 #include "affichage.h"
 #include "affichage_ftxui.h"
 #include "constantes.h"
+#include "coop.h"
 #include "jeu.h"
 #include "modes.h"
 
