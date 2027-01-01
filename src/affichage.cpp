@@ -40,27 +40,28 @@ void couleur (const unsigned & coul) {
  * @note Prog10, ex2 / Prog13, ex3
  */
 
-void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
+void afficheMatrice2D(const matrice2D & mat, const parametres & params,
+                      const position & posJoueur, unsigned rayon) {
     // Nombre de lignes et de colonnes de la grille "logique" (une case = un char)
     unsigned nbLignes   = mat.size();
     unsigned nbColonnes = mat[0].size();
 
+    unsigned tailleMur = params.tailleMur;
+    if (tailleMur == 0) tailleMur = 1;
+
     // Le milieu du carre : avec 3x3 c'est la case numero 1 (entre 0 et 2)
-    // Comme on calcule kTailleMur / 2, ca marchera aussi si on passe en 5x5 plus tard
-    unsigned centre = kTailleMur / 2;
+    unsigned centre = tailleMur / 2;
 
     // --- 1) On dessine le bord du haut ---
-    //     1 tiret "-" par petit caractere de large (donc nbColonnes * kTailleMur)
     cout << "+";
-    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
+    for (unsigned j = 0; j < (nbColonnes * tailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
 
     // --- 2) On parcourt chaque ligne du labyrinthe ---
     for (unsigned i = 0; i < nbLignes; ++i) {
 
-        // Pour une seule ligne logique, on ecrit kTailleMur lignes a l'ecran
-        // (lig = 0 -> haut du carre, lig = 1 -> milieu, lig = 2 -> bas)
-        for (unsigned lig = 0; lig < kTailleMur; ++lig) {
+        // Pour une seule ligne logique, on ecrit tailleMur lignes a l'ecran
+        for (unsigned lig = 0; lig < tailleMur; ++lig) {
 
             cout << "||"; // bordure de gauche
 
@@ -69,17 +70,28 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
 
                 char c = mat[i][j]; // le caractere stocke dans la case
 
+                // Brouillard : on masque les cases hors du rayon de vision
+                if (rayon > 0) {
+                    unsigned dist = (i > posJoueur.ordonnee
+                                     ? i - posJoueur.ordonnee
+                                     : posJoueur.ordonnee - i)
+                                  + (j > posJoueur.abscisse
+                                     ? j - posJoueur.abscisse
+                                     : posJoueur.abscisse - j);
+                    if (dist > rayon) c = ' ';
+                }
+
                 if (c == params.symboleMur) {
                     // C'est un mur : on colorie et on remplit TOUT le carre de '#'
                     couleur(params.couleurMur);
-                    for (unsigned col = 0; col < kTailleMur; col++) cout << kMur;
+                    for (unsigned col = 0; col < tailleMur; col++) cout << kMur;
                     couleur(kReset);
                 }
                 else if (c == kPorte) {
                     // Porte fermee : on remplit tout le carre, comme un mur,
                     // avec le symbole D au centre pour montrer la serrure.
                     couleur(kCyan);
-                    for (unsigned col = 0; col < kTailleMur; col++) {
+                    for (unsigned col = 0; col < tailleMur; col++) {
                         if (lig == centre && col == centre) cout << kPorte;
                         else cout << '|';
                     }
@@ -89,7 +101,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                     // Ce n'est pas un mur :
                     // on ne met le symbole (X, O ou vide)
                     // et des espaces tout autour pour garder la meme taille
-                    for (unsigned col = 0; col < kTailleMur; col++) {
+                    for (unsigned col = 0; col < tailleMur; col++) {
 
                         if (lig == centre && col == centre) {
                             // On est au milieu du carre : on affiche le symbole
@@ -104,6 +116,12 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
                             }
                             else if (c == kCle) {
                                 couleur(kJaune); cout << c; couleur(kReset);
+                            }
+                            else if (c == kBonus) {
+                                couleur(kJaune); cout << c; couleur(kReset);
+                            }
+                            else if (c == kTeleporteur) {
+                                couleur(kCyan); cout << c; couleur(kReset);
                             }
                             else if (c == kPierre) {
                                 // Pierre magique non occupee
@@ -124,7 +142,7 @@ void afficheMatrice2D(const matrice2D & mat, const parametres & params) {
 
     // On dessine le bord du bas
     cout << "+";
-    for (unsigned j = 0; j < (nbColonnes * kTailleMur)+2; ++j) cout << "=";
+    for (unsigned j = 0; j < (nbColonnes * tailleMur)+2; ++j) cout << "=";
     cout << "+" << endl;
 }
 
@@ -144,7 +162,6 @@ void afficherTexteCouleur(const unsigned & coul, const string & str) {
  * @brief Affiche le classement des meilleurs scores (voir affichage.h).
  */
 void afficherTop10 (const vector<score> & listeScores) {
-    clearScreen();
     cout << endl;
     afficherTexteCouleur(kJaune, "===== TOP 10 =====");
 
@@ -158,8 +175,10 @@ void afficherTop10 (const vector<score> & listeScores) {
         else couleur(kReset);
         cout << setw(2) << (i + 1) << ". "
              << setw(12) << listeScores[i].pseudo
+             << "  " << setw(5) << listeScores[i].points << " pts"
              << "  " << setw(4) << listeScores[i].nbCoups << " coups"
-             << "  (" << listeScores[i].niveau << ")" << endl;
+             << "  (opt " << setw(3) << listeScores[i].nbOptimaux << ")"
+             << "  " << listeScores[i].niveau << endl;
     }
     couleur(kReset);
 }
@@ -167,8 +186,11 @@ void afficherTop10 (const vector<score> & listeScores) {
 /**
  * @brief Affiche le HUD : nombre de coups, vies restantes et cle
  */
-void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle) {
-    cout << "Coups : " << nbCoups << " | Vies : ";
+void afficherHUD(unsigned nbCoups, unsigned nbVies, bool aLaCle, bool estNuit) {
+    cout << "Coups : " << nbCoups << " | "
+         << (estNuit ? "Nuit (R=" : "Jour (R=")
+         << (estNuit ? kNuitRayon : kJourRayon) << ")"
+         << " | Vies : ";
     for (unsigned i = 0; i < kViesInitiales; ++i) {
         if (i < nbVies) {
             couleur(kRouge);
@@ -403,11 +425,12 @@ int afficherMenuJouer() {
     vector<string> items = {"Campagne", "Mode Aléatoire",
                             "Charger un fichier",
                             "Coop 2 joueurs (pierres magiques)",
+                            "Mode Infernale",
                             "Menu principal"};
     clearScreen();
     afficherBanner();
     int choix = menuInteractif("MENU JOUER", items);
-    if (choix == 0) return 5;   // Echap ou Ctrl+D : retour au menu principal
+    if (choix == 0) return 6;   // Echap ou Ctrl+D : retour au menu principal
 
     switch (choix) {
     case 1:
@@ -428,6 +451,9 @@ int afficherMenuJouer() {
         lancerPartieCoop();
         break;
     case 5:
+        lancerPartieInfernale();
+        break;
+    case 6:
         break;
     default:
         break;

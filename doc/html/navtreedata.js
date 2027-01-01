@@ -47,7 +47,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"affichage_8cpp.html"
+"affichage_8cpp.html",
+"structscore.html#abfbfa9718f688527c6f04d71141b8ca7"
 ];
 
 const SYNCONMSG = 'cliquez pour désactiver la synchronisation du panel';

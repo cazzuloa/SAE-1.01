@@ -106,6 +106,14 @@ const char kPorte          = 'D';
 const char kGarde          = 'M';
 const char kPierre         = '@';
 
+const char kBonus = '*';
+const char kTeleporteur = 'T';
+const unsigned kPointsParCase = 10;
+const unsigned kPointsParBonus = 100;
+const unsigned kBonusTousRamasses = 150;
+const unsigned kPourcent = 100;
+const unsigned kBaseEfficacite = 50;     // partieBase = base * (50 + eff/2) / 100
+
 /**
  * @brief Nombre de vies : 3 en solo, pool partage de 5 en coop
  */
@@ -121,6 +129,13 @@ const unsigned kViesCoop      = 5;
  */
 const unsigned kGardesAleatoires = 2;
 const unsigned kDistanceMinGarde = 8;
+const unsigned kSurfaceParGarde = 200;
+const unsigned kGardesMax = 5;
+const unsigned kSurfaceParBonus = 300;
+const unsigned kBonusMax = 3;
+const unsigned kSurfaceMinTeleporteur = 200;
+const unsigned kDistanceMinTeleporteur = 6;
+const unsigned kBonusMinVoisins = 2;
 
 /**
  * @brief Comportement des gardes
@@ -152,7 +167,27 @@ const unsigned kLargeurMenu = 60;
 /**
  * @brief Saisie autorisee dans les menus (navigation, validation, acces direct)
  */
-const std::string kSaisieAutorisee = "zs12345\n\r\033\004";
+const std::string kSaisieAutorisee = "zs123456\n\r\033\004";
+
+/**
+ * @brief Regles du cycle jour/nuit et du brouillard
+ */
+const unsigned kJourRayon = 9;
+const unsigned kNuitRayon = 3;
+const unsigned kCycleTours = 10;
+const char kToucheJourNuit = 'p';
+
+/**
+ * @brief Mode Infernale : choix du menu et progression des labyrinthes
+ */
+const int  kChoixInfernale = 6;
+const unsigned kTailleMurInfernale = 1;
+const unsigned kInfernaleLignesDepart = 9;
+const unsigned kInfernaleColonnesDepart = 21;
+const unsigned kInfernalePasLignes = 2;
+const unsigned kInfernalePasColonnes = 8;
+const unsigned kInfernaleLignesMax = 25;
+const unsigned kInfernaleColonnesMax = 101;
 
 /**
  * @brief Touches et choix du menu interactif
@@ -206,7 +241,7 @@ const std::string kFichierScores = "scores.yaml";
  * du labyrinthe : (nbLignes * nbColonnes) / kDiviseurPassages.
  * Plus la valeur est petite, plus il y a de passages.
  */
-const unsigned kDiviseurPassages = 30;
+const unsigned kDiviseurPassages = 50;
 
 /**
  * @brief Configuration par defaut des touches et des symboles (cle : valeur)

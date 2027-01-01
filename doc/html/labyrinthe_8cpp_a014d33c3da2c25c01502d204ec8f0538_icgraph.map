@@ -1,9 +1,9 @@
 <map id="nettoyerLigne" name="nettoyerLigne">
 <area shape="rect" id="Node000001" title="Retire les espaces et tabulations en debut et en fin de chaine." alt="" coords="412,97,511,123"/>
 <area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="492,81,483,77,462,75,442,77,432,82,429,87,434,97,429,95,424,88,428,78,441,72,462,70,484,72,498,82"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,59,135,86"/>
+<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a40dade5e51fcdb0448db1d9970ddbd8a" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,59,135,86"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,84,406,52,386,37,363,26,315,11,275,9,234,15,183,26,136,41,96,61,93,57,134,36,182,21,233,9,275,3,315,6,365,21,388,33,410,48,444,85"/>
-<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,159,119,186"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html#a14eeb78467f9f8ee948ef15de021ed48" title="Charge un niveau depuis un fichier YAML (voir labyrinthe.h)." alt="" coords="21,159,119,186"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="437,132,403,158,365,175,299,188,233,192,171,189,120,183,120,178,171,184,233,186,299,183,363,170,401,153,431,134"/>
 <area shape="rect" id="Node000004" href="$labyrinthe_8cpp.html#aa620075e81713c56787a29cdb8777b20" title="Extrait la chaine situee apres le &#39;:&#39; d&#39;une ligne YAML." alt="" coords="183,59,364,86"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="394,97,344,89,344,84,400,97"/>

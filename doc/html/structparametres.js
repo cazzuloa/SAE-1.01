@@ -9,6 +9,7 @@ var structparametres =
     [ "symboleJoueur2", "structparametres.html#a3499d37c5dbb735644f7e30429321ba8", null ],
     [ "symboleMur", "structparametres.html#ac6afe440650dd6f266ac2a897951cc15", null ],
     [ "symboleVide", "structparametres.html#acd3e6690e6ba62d46167db0a2ee34d71", null ],
+    [ "tailleMur", "structparametres.html#a92cd6dcc562d1dc4fa2b247efc3c8926", null ],
     [ "toucheBas", "structparametres.html#afeae1517b8b4e8e7b860c374f3db2224", null ],
     [ "toucheBas2", "structparametres.html#a449369b0b27d7b246cdc3c5a69871a2c", null ],
     [ "toucheDroite", "structparametres.html#aad3386eff59302169aa42e65768e6d90", null ],

@@ -53,6 +53,8 @@ struct parametres {
     unsigned couleurJoueur2 = kCyan;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
+
+    unsigned tailleMur      = kTailleMur;  // 3 en mode classique, 1 en Infernale
 };
 
 /**
@@ -75,12 +77,23 @@ struct etatCoop {
 };
 
 /**
+ * @brief Les deux cases de teleportation 'T' d'un niveau
+ */
+struct teleporteurs {
+    position entree;
+    position sortie;
+    bool actifs = false;   // true si les deux cases 'T' sont presentes
+};
+
+/**
  * @brief Une entree du classement (Top 10)
  */
 struct score {
     std::string pseudo;
-    unsigned nbCoups;
-    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+    unsigned points = 0;
+    unsigned nbCoups = 0;
+    unsigned nbOptimaux = 0;
+    std::string niveau;
 };
 
 #endif // TYPE_H

@@ -1,10 +1,10 @@
 var affichage_8cpp =
 [
-    [ "afficheMatrice2D", "affichage_8cpp.html#acb2f04c108d4ef8b392131778512e06e", null ],
+    [ "afficheMatrice2D", "affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a", null ],
     [ "afficherBanner", "affichage_8cpp.html#a59d443afcf8994b808d19ab65df539b4", null ],
     [ "afficherBordMenu", "affichage_8cpp.html#a2db19e93573b8263f04615dc3565c3f9", null ],
     [ "afficherCadre", "affichage_8cpp.html#a3641fa661308c0ccca70f98b41308815", null ],
-    [ "afficherHUD", "affichage_8cpp.html#afadeba2ee1f6be6c78ea761407b81990", null ],
+    [ "afficherHUD", "affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599", null ],
     [ "afficherHUDCoop", "affichage_8cpp.html#a868830ff76679a104700ce34c334d983", null ],
     [ "afficherLore", "affichage_8cpp.html#ae43f22944504c82069f72193265b6732", null ],
     [ "afficherMenuJouer", "affichage_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727", null ],

@@ -1,0 +1,5 @@
+<map id="teleporteurs" name="teleporteurs">
+<area shape="rect" id="Node000001" title="Les deux cases de teleportation &#39;T&#39; d&#39;un niveau." alt="" coords="5,125,95,152"/>
+<area shape="rect" id="Node000002" href="$structposition.html" title="Une position dans la grille (abscisse = colonne, ordonnee = ligne)." alt="" coords="17,5,83,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,47,53,125,47,125,48,49"/>
+</map>

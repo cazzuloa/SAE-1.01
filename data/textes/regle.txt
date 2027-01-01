@@ -22,6 +22,8 @@
   * Mode solo : atteindre le drapeau.
   * Mode coop (2 joueurs) : l'agent (X) atteint le drapeau pendant que le
     soutien (Y) est encore en vie. Les deux partagent un pool de 5 vies.
+  * Mode Infernale : descendre le plus loin possible dans des labyrinthes
+    toujours plus grands, en conservant ses vies et en cumulant les points.
 
   La partie est gagnée dès que l'objectif est rempli. Une défaite survient si
   vous n'avez plus de vies ; en campagne, le récit s'arrête alors là.
@@ -43,6 +45,8 @@
   |   M   |   rouge   |  Gardien du Coeur|  Explorateur mort, il rôde    |
   |   K   |   jaune   |  Clé             |  Ouvre une porte D en solo     |
   |   D   |   cyan    |  Porte           |  Verrouillée sans clé          |
+  |   *   |   jaune   |  Étoile bonus    |  Rapporte des points           |
+  |   T   |   cyan    |  Téléporteur     |  Relie deux cases du niveau    |
   +-------+-----------+------------------+-------------------------------+
 
 --------------------------------------------------------------------------------
@@ -54,20 +58,25 @@
 
   NAVIGATION DES MENUS
     z / s : déplacer la sélection, Entrée : valider,
-    1 à 4 / 1 à 5 : accès direct, Échap : revenir / quitter.
+    1 à 4 / 1 à 6 : accès direct, Échap : revenir / quitter.
 
   SOUS-MENU "Jouer"
     1. Campagne : les niveaux de data/yaml, dans l'ordre du manifeste
        data/yaml/campagne.yaml, avec leurs textes de lore.
-    2. Mode Aléatoire : un labyrinthe généré (15 x 61 cases max, dimensions au choix).
+    2. Mode Aléatoire : un labyrinthe généré (15 x 61 cases par défaut,
+       dimensions au choix).
     3. Charger un fichier : tapez "niveau1.yaml" ou un chemin complet.
     4. Coop 2 joueurs (pierres magiques) : le niveau data/yaml/coop.yaml.
-    5. Menu principal.
+    5. Mode Infernale : étages croissants de 9x21 jusqu'à 25x101, affichage
+       compact (1 caractère par case), 3 vies conservées d'un étage à l'autre
+       et points cumulés jusqu'à la défaite.
+    6. Menu principal.
 
   DÉPLACEMENTS  (clavier AZERTY, lecture instantanée sans Entrée)
 
     Joueur 1 :   q = gauche    z = haut    d = droite    s = bas
     Joueur 2 :   k = gauche    o = haut    m = droite    l = bas  (coop)
+    p : basculer immédiatement entre le jour et la nuit (solo)
 
   * Les minuscules et les majuscules fonctionnent (Z, Q, S, D...).
   * Au début d'une partie, saisissez votre pseudo (sans espace) pour
@@ -94,8 +103,19 @@
     porte (D) et se consomme : la porte devient un passage.
   * Pierres (@) : en coop, une pierre allumée soulève les dalles des portes.
     Si personne ne la presse, les portes se referment, sauf sous un joueur.
-  * Il n'y a ni nuit, ni brouillage de la vision, ni téléporteur, ni bonus
-    dans ce labyrinthe : la torche d'Aliénor suffit.
+  * Étoiles (*) : en marchant dessus, on les ramasse pour gagner des points.
+    Toutes les ramasser donne un bonus supplémentaire.
+  * Téléporteurs (T) : marcher sur l'un téléporte instantanément vers l'autre,
+    sans redéclencher au retour (il faut jouer un coup pour repartir). Ils
+    apparaissent sur les grands labyrinthes, hors du chemin direct et loin
+    des gardiens.
+  * Clés, étoiles et téléporteurs sont placés hors du plus court chemin :
+    il faut quitter la ligne droite pour les récupérer. La clé est toujours
+    accessible avant la porte.
+  * Jour / Nuit et brouillard (solo) : la torche éclaire 3 cases en jour et
+    1 case la nuit ; le cycle alterne automatiquement toutes les 5 productions
+    (10 coups valides) et la touche p permet de basculer à tout moment.
+    Les cases hors du rayon sont masquées à l'écran, sans modifier la grille.
 
 --------------------------------------------------------------------------------
   GARDIENS DU COEUR
@@ -115,17 +135,22 @@
   * La campagne enchaîne les niveaux du manifeste. Si Aliénor perd toutes ses
     vies, la campagne s'arrête et le texte de défaite est affiché.
   * Si tous les niveaux sont terminés, la fin de la légende est affichée.
+  * En Mode Infernale, les labyrinthes grandissent à chaque étage : moins de
+    carrefours, plus de gardiens (jusqu'à 5) et plus d'étoiles (jusqu'à 3).
+    Les vies ne sont pas rechargées entre deux étages ; le cumul des points
+    est enregistré dans le Top 10 à la fin de la descente.
 
 --------------------------------------------------------------------------------
   SCORES ET TOP 10
 --------------------------------------------------------------------------------
 
-  * Score = nombre total de déplacements (moins il y a de coups, mieux c'est).
-  * En fin de partie, le jeu demande un pseudo et enregistre le score
-    (pseudo + nombre de coups + niveau) dans data/yaml/scores.yaml.
-  * Le Top 10 est trié du plus petit au plus grand nombre de coups. Il est
-    consultable depuis le menu principal et affiché à la fin de chaque partie
-    réussie.
+  * Score = points calculés à partir des cases libres, de l'efficacité par
+    rapport au nombre de coups optimaux, des vies conservées et des étoiles
+    ramassées. Le détail s'affiche après la victoire.
+  * Le pseudo est demandé au début de la partie ; le score enregistré
+    (pseudo + points + coups + optimal + niveau) va dans data/yaml/scores.yaml.
+  * Le Top 10 est trié par points décroissants. Il est consultable depuis le
+    menu principal et affiché à la fin de chaque partie réussie.
 
 --------------------------------------------------------------------------------
   FIN DE PARTIE
@@ -133,7 +158,8 @@
 
   * Victoire : atteindre le drapeau ; en coop, X au drapeau et Y vivant. Le
     texte de coop raconte ensuite qu'Aliénor revient chercher sa soeur.
-  * Défaite : perte de toutes les vies.
+  * Défaite : perte de toutes les vies. En Mode Infernale, le bilan (étages
+    franchis et points cumulés) s'affiche avant l'enregistrement du score.
 
   À vous de jouer, et que le meilleur marcheur remonte à la lumière !
 

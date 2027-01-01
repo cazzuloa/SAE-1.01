@@ -3,7 +3,7 @@
 <area shape="poly" id="edge38_Node000001_Node000001" title=" " alt="" coords="27,328,22,319,25,310,37,304,55,301,74,304,85,312,80,314,72,309,54,307,38,309,29,313,27,319,32,327"/>
 <area shape="rect" id="Node000002" href="$affichage_8cpp.html#a59d443afcf8994b808d19ab65df539b4" title="afficherBanner" alt="" coords="162,85,266,112"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,327,98,262,149,179,193,122,191,127,154,181,102,265,66,329"/>
-<area shape="rect" id="Node000005" href="$affichage_8cpp.html#afadeba2ee1f6be6c78ea761407b81990" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="167,477,260,504"/>
+<area shape="rect" id="Node000005" href="$affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="167,477,260,504"/>
 <area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="71,352,189,465,185,468,70,358"/>
 <area shape="rect" id="Node000010" href="$affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="152,552,276,579"/>
 <area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="61,352,97,426,123,471,154,514,182,542,177,543,150,518,118,474,92,429,61,358"/>

@@ -1,9 +1,11 @@
 var jeu_8cpp =
 [
     [ "appliquerPierresEtPortes", "jeu_8cpp.html#aed90fd8fec1a4c04ae28365ecd2250ce", null ],
-    [ "boucleJeu", "jeu_8cpp.html#acbb3c7651d522797e33396b809bf8bba", null ],
-    [ "boucleJeuCoop", "jeu_8cpp.html#a85cefbdd9c78d671ec2d5483aa99f777", null ],
+    [ "appliquerTeleporteur", "jeu_8cpp.html#ac5078f2132e72acdff50ef797e5851c4", null ],
+    [ "boucleJeu", "jeu_8cpp.html#a56542887efeab3bd9ab86db09a46f3b8", null ],
+    [ "boucleJeuCoop", "jeu_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a", null ],
     [ "bougeJeton", "jeu_8cpp.html#ab0c8bf8955578c075c606e9e2ef063c9", null ],
+    [ "calculerScore", "jeu_8cpp.html#aebc4d4e980425abe11702ce797780f9a", null ],
     [ "caseRespawnLibre", "jeu_8cpp.html#ad34c5b4959446205d55aa4465f4a0aa2", null ],
     [ "caseVisee", "jeu_8cpp.html#a810a84d631178cc2fe0ad85761112c61", null ],
     [ "chargerConfigYAML", "jeu_8cpp.html#adb198392209d076240097620e3443ae3", null ],
@@ -11,7 +13,7 @@ var jeu_8cpp =
     [ "deplaceGarde", "jeu_8cpp.html#ad54fcf412e29baa600ed9b445e8edba3", null ],
     [ "estSurPierre", "jeu_8cpp.html#a03ba408a8dd494a032b453980ab07cc1", null ],
     [ "estUnJoueur", "jeu_8cpp.html#ace5236a3a13f6ca7ca7554a2e67ba354", null ],
-    [ "finDePartie", "jeu_8cpp.html#aba7d935951a5ec70a7653c5b692e9f8b", null ],
+    [ "finDePartie", "jeu_8cpp.html#a214aa86718e197fcdfd200cee7ac7d59", null ],
     [ "gardeAdjacent", "jeu_8cpp.html#a284ed277e2a3bcfb2221eab4f6c64a11", null ],
     [ "gardeToucheJoueur", "jeu_8cpp.html#a69b31cfe54578090c41ee0f3553f7246", null ],
     [ "getch", "jeu_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e", null ],
@@ -20,10 +22,12 @@ var jeu_8cpp =
     [ "lancerPartieCampagne", "jeu_8cpp.html#af54ea20d3f7e65961ccad49d285650ad", null ],
     [ "lancerPartieCoop", "jeu_8cpp.html#a53b4256608d572f7941029a622380790", null ],
     [ "lancerPartieFichier", "jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59", null ],
+    [ "lancerPartieInfernale", "jeu_8cpp.html#af941dafe608ba75762c09c3a67f26a9a", null ],
     [ "memeCase", "jeu_8cpp.html#a8df51a5a738b088ba78790d25c8839f8", null ],
     [ "memeCaseCoord", "jeu_8cpp.html#a7cd076a654fabcebb47a409959f1e096", null ],
     [ "perdreVie", "jeu_8cpp.html#a18b6b216cddeb1e47a7008f829900c0d", null ],
     [ "pseudoValide", "jeu_8cpp.html#a0ad1fc4980fdae9798a0a710ba8df008", null ],
+    [ "ramasserBonus", "jeu_8cpp.html#a2b93153a1fc5438bcfa9aff068805a37", null ],
     [ "trouverRespawn", "jeu_8cpp.html#a7f015442bdb8e1f215fbede418f5eb6b", null ],
     [ "viderEntree", "jeu_8cpp.html#ad28fb20aa54c8bb1eb7eb6ddc4ee195e", null ]
 ];

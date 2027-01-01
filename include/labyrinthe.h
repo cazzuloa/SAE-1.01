@@ -34,13 +34,17 @@ bool estValide(const matrice2D & mat, const position & p,
  * @param posJoueur Position du joueur (sortie)
  * @param posDrapeau Position du drapeau (sortie)
  * @param params Paramètres de jeu (symboles personnalisés)
+ * @param nbBonus Nombre d'etoiles bonus '*' presentes dans la grille (sortie)
+ * @param tele Positions des deux téléporteurs 'T' (sortie)
  * @return true si le fichier est valide, false sinon
  */
 bool initJeuFichier (const std::string & nomFichier,
                      matrice2D & mat,
                      position & posJoueur,
                      position & posDrapeau,
-                     const parametres & params);
+                     const parametres & params,
+                     unsigned & nbBonus,
+                     teleporteurs & tele);
 
 /**
  * @brief genererLabyrinthe
@@ -50,11 +54,14 @@ bool initJeuFichier (const std::string & nomFichier,
  * @param posJoueur
  * @param posDrapeau
  * @param params Paramètres de jeu (symboles personnalisés)
+ * @param nbBonus Nombre d'etoiles bonus '*' placees dans le labyrinthe (sortie)
+ * @param tele Positions des deux téléporteurs 'T' (sortie)
  * @author Gemini (Fournie dans le Sujet)
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                         position & posJoueur, position & posDrapeau,
-                        const parametres & params);
+                        const parametres & params, unsigned & nbBonus,
+                        teleporteurs & tele);
 
 /**
  * @brief Charge un niveau coop : contient joueur2 et pierres magiques
@@ -72,6 +79,8 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
  * @param posDrapeau Position du drapeau (sortie)
  * @param etat Positions des pierres/portes et vies (sortie)
  * @param params Symboles personnalises
+ * @param nbBonus Nombre d'etoiles bonus '*' presentes dans la grille (sortie)
+ * @param tele Positions des deux téléporteurs 'T' (sortie)
  * @return true si le fichier est valide, false sinon
  */
 bool initJeuCoopFichier(const std::string & nomFichier,
@@ -80,6 +89,8 @@ bool initJeuCoopFichier(const std::string & nomFichier,
                         position & posJ2,
                         position & posDrapeau,
                         etatCoop & etat,
-                        const parametres & params);
+                        const parametres & params,
+                        unsigned & nbBonus,
+                        teleporteurs & tele);
 
 #endif // LABYRINTHE_H

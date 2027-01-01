@@ -1,0 +1,38 @@
+<map id="calculerScore" name="calculerScore">
+<area shape="rect" id="Node000001" title="Calcule les points d&#39;un niveau (issue 31, calcul en entiers)." alt="" coords="813,55,913,81"/>
+<area shape="poly" id="edge25_Node000001_Node000001" title=" " alt="" coords="885,39,878,36,863,33,849,35,842,40,840,46,844,55,839,53,835,46,838,36,847,30,863,28,880,31,890,40"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#a56542887efeab3bd9ab86db09a46f3b8" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="685,117,765,144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="821,87,757,119,755,114,816,89"/>
+<area shape="rect" id="Node000009" href="$jeu_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="151,29,262,56"/>
+<area shape="poly" id="edge24_Node000001_Node000009" title=" " alt="" coords="795,59,704,50,585,39,453,32,319,33,263,38,262,33,319,28,453,26,585,33,705,44,800,58"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="747,102,740,98,725,96,711,98,703,102,702,108,705,118,700,116,696,109,699,99,709,93,725,91,742,93,752,103"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie en mode labyrinthe aléatoire." alt="" coords="521,117,612,144"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="666,131,612,133,612,128,672,130"/>
+<area shape="rect" id="Node000012" href="$jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="142,268,271,295"/>
+<area shape="poly" id="edge16_Node000002_Node000012" title=" " alt="" coords="709,156,679,197,660,217,638,233,593,256,545,274,495,285,445,293,350,297,271,292,271,287,350,291,445,287,494,280,544,268,591,251,635,228,656,213,675,194,705,159"/>
+<area shape="rect" id="Node000016" href="$jeu_8cpp.html#af941dafe608ba75762c09c3a67f26a9a" title="Lance le mode Infernale : labyrinthes croissants, vies conservees et points cumules jusqu&#39;a la defait..." alt="" coords="496,192,637,219"/>
+<area shape="poly" id="edge17_Node000002_Node000016" title=" " alt="" coords="683,150,597,194,596,189,678,152"/>
+<area shape="poly" id="edge15_Node000003_Node000003" title=" " alt="" coords="592,102,584,98,566,96,550,98,542,103,540,108,544,118,539,116,534,109,538,99,549,93,567,91,586,93,597,102"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="143,168,270,195"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="504,141,271,175,270,170,508,137"/>
+<area shape="rect" id="Node000008" href="$jeu_8h.html#ad98c28d4d07de03c73c43c69b1b1c299" title="Déplace un garde d&#39;une case vers le joueur le plus proche." alt="" coords="333,67,434,93"/>
+<area shape="poly" id="edge10_Node000003_Node000008" title=" " alt="" coords="504,114,434,97,434,91,509,114"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="231,153,224,149,206,147,190,149,182,153,180,159,184,168,179,167,174,159,178,150,189,144,206,141,225,144,237,153"/>
+<area shape="rect" id="Node000005" href="$affichage_8h.html#ae9a4cc4d22060f2bff4aaf01d3811aa9" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="5,131,94,157"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="131,165,95,157,94,152,135,163"/>
+<area shape="rect" id="Node000014" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="27,205,72,232"/>
+<area shape="poly" id="edge8_Node000004_Node000014" title=" " alt="" coords="131,201,73,216,71,211,135,197"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="75,116,67,112,49,109,33,111,25,116,23,121,27,130,22,131,17,122,21,112,32,106,50,104,69,107,80,114"/>
+<area shape="poly" id="edge9_Node000014_Node000014" title=" " alt="" coords="76,193,69,187,49,184,33,186,24,191,23,197,29,206,24,207,18,198,20,188,31,181,50,179,71,182,81,192"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="449,69,540,66,589,70,637,79,676,95,708,117,703,116,673,99,636,84,588,75,539,71,450,74"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="412,51,403,48,384,45,365,47,355,52,353,57,358,67,353,66,348,58,352,48,364,42,384,40,405,43,418,51"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="315,67,263,57,262,52,320,65"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="231,15,224,10,206,8,190,10,182,15,180,20,184,29,179,29,174,21,178,11,189,5,206,3,225,5,237,14"/>
+<area shape="poly" id="edge18_Node000016_Node000004" title=" " alt="" coords="478,201,270,188,270,183,483,198"/>
+<area shape="poly" id="edge23_Node000016_Node000016" title=" " alt="" coords="592,176,584,173,566,171,550,173,542,177,540,183,544,193,539,190,534,183,538,174,549,168,567,165,586,168,597,177"/>
+<area shape="rect" id="Node000011" href="$jeu_8h.html#a93231633eb7d5add0e6d60185fa53d51" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="319,243,448,269"/>
+<area shape="poly" id="edge19_Node000016_Node000011" title=" " alt="" coords="503,223,435,245,434,239,498,224"/>
+<area shape="poly" id="edge20_Node000011_Node000004" title=" " alt="" coords="333,237,239,198,240,193,338,236"/>
+<area shape="poly" id="edge22_Node000011_Node000012" title=" " alt="" coords="306,267,272,275,271,269,301,268"/>
+<area shape="poly" id="edge21_Node000011_Node000011" title=" " alt="" coords="412,227,403,224,384,221,365,223,355,228,353,233,358,243,353,241,348,234,352,224,364,218,384,216,405,219,418,228"/>
+</map>

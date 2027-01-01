@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['symboledrapeau_0',['symboleDrapeau',['../structparametres.html#a2f95a6dae2920e2c97e3338af11d9d68',1,'parametres']]],
-  ['symbolejoueur_1',['symboleJoueur',['../structparametres.html#afa31b4bf3259ef7aa0e16d44c9e585b8',1,'parametres']]],
-  ['symbolejoueur2_2',['symboleJoueur2',['../structparametres.html#a3499d37c5dbb735644f7e30429321ba8',1,'parametres']]],
-  ['symbolemur_3',['symboleMur',['../structparametres.html#ac6afe440650dd6f266ac2a897951cc15',1,'parametres']]],
-  ['symbolevide_4',['symboleVide',['../structparametres.html#acd3e6690e6ba62d46167db0a2ee34d71',1,'parametres']]]
+  ['pierres_0',['pierres',['../structetatCoop.html#ac359f589ce0569245365107766fd513b',1,'etatCoop']]],
+  ['points_1',['points',['../structscore.html#ab32c8de8034bc11fdc007bb2c8ef57a3',1,'score']]],
+  ['portes_2',['portes',['../structetatCoop.html#a087d4c166d84d298cb25a0aff8bdd7cf',1,'etatCoop']]],
+  ['portesouvertes_3',['portesOuvertes',['../structetatCoop.html#ab057a255acc33560957a4474062d959a',1,'etatCoop']]],
+  ['pseudo_4',['pseudo',['../structscore.html#a560d5827b42bb9dcf4cf1d1bfa0c6f5b',1,'score']]]
 ];
