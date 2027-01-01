@@ -3,6 +3,9 @@
 #include "jeu.h"
 #include "scores.h"
 
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
 /**
@@ -43,6 +46,7 @@ void ppal() {
  * @return 0 si le programme s'est terminé normalement
  */
 int main() {
+    srand(time(nullptr));    // une seule fois pour tous les labyrinthes
     ppal();
     return 0;
 }

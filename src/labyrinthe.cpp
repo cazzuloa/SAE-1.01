@@ -225,6 +225,36 @@ bool initJeuFichier (const string & nomFichier,
 
 
 /**
+ * @brief Compte les cases non-mur voisines (4 directions)
+ */
+static unsigned voisinsLibres(const matrice2D & mat, unsigned o, unsigned a,
+                              char symboleMur) {
+    unsigned total = 0;
+    for (unsigned k = 0; k < kNbDirections; ++k) {
+        int no = o + kDirOrd[k];
+        int na = a + kDirAbs[k];
+        if (no < 0 || na < 0) continue;
+        if (no >= (int)mat.size() || na >= (int)mat[no].size()) continue;
+        if (mat[no][na] != symboleMur) ++total;
+    }
+    return total;
+}
+
+/**
+ * @brief Vrai si une case peut recevoir un objet : vide, hors chemin direct,
+ *        pas dans un cul-de-sac et atteignable porte fermee
+ */
+static bool caseLibrePourObjet(const matrice2D & mat, unsigned o, unsigned a,
+                               const parametres & params,
+                               const vector<vector<bool>> & surChemin) {
+    if (mat[o][a] != params.symboleVide) return false;
+    if (surChemin[o][a]) return false;
+    if (voisinsLibres(mat, o, a, params.symboleMur) < kBonusMinVoisins)
+        return false;
+    return true;
+}
+
+/**
  * @brief Génère un labyrinthe aléatoire
  */
 void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
@@ -239,9 +269,6 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
 
     // On met des murs partout
     mat.assign(nbligne, ligne(nbColumn, params.symboleMur));
-
-    // On utilise une graine aléatoire
-    srand(time(nullptr));
 
     const vector<int> sautLigne = {-2, 2, 0, 0};
     const vector<int> sautCol   = {0, 0, -2, 2};
@@ -351,45 +378,8 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
             }
         }
 
-        if (!debutChemin.empty() && !finChemin.empty()) {
-            position posCle =
-                debutChemin[rand() % debutChemin.size()].pos;
-            position posPorte =
-                finChemin[rand() % finChemin.size()].pos;
-            mat[posCle.ordonnee][posCle.abscisse] = kCle;
-            mat[posPorte.ordonnee][posPorte.abscisse] = kPorte;
-        }
-
-        // Une etoile bonus sur le plus court chemin (hors cle et porte)
-        for (unsigned essai = 0; essai < 10 && nbBonus == 0; ++essai) {
-            if (debutChemin.empty()) break;
-            position p = debutChemin[rand() % debutChemin.size()].pos;
-            if (mat[p.ordonnee][p.abscisse] == params.symboleVide) {
-                mat[p.ordonnee][p.abscisse] = kBonus;
-                nbBonus = 1;
-            }
-        }
-
-        // Deux teleporteurs sur des cases libres hors du chemin direct
-        for (unsigned essai = 0; essai < 40 && !tele.actifs; ++essai) {
-            unsigned o1 = 1 + rand() % (nbligne - 2);
-            unsigned a1 = 1 + rand() % (nbColumn - 2);
-            unsigned o2 = 1 + rand() % (nbligne - 2);
-            unsigned a2 = 1 + rand() % (nbColumn - 2);
-            if (o1 == o2 && a1 == a2) continue;
-            if (mat[o1][a1] != params.symboleVide) continue;
-            if (mat[o2][a2] != params.symboleVide) continue;
-            mat[o1][a1] = kTeleporteur;
-            mat[o2][a2] = kTeleporteur;
-            tele.entree.abscisse = a1;
-            tele.entree.ordonnee = o1;
-            tele.sortie.abscisse = a2;
-            tele.sortie.ordonnee = o2;
-            tele.actifs = true;
-        }
-
-        // On note les cases du plus court chemin : les gardes ne doivent
-        // pas bloquer l'itineraire direct joueur -> drapeau.
+        // On note les cases du plus court chemin avant tout placement d'objet,
+        // pour que cle, bonus et teleporteurs obligent a devier.
         vector<vector<bool>> surChemin(nbligne,
                                        vector<bool>(nbColumn, false));
         for (const caseChemin & cc : debutChemin)
@@ -397,12 +387,106 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         for (const caseChemin & cc : finChemin)
             surChemin[cc.pos.ordonnee][cc.pos.abscisse] = true;
 
-        // Gardes : cases accessibles, hors chemin direct et assez eloignees
+        unsigned surface = nbligne * nbColumn;
+
+        // 1) La cle hors chemin direct, choisie avant de fermer la porte :
+        //    elle est donc forcement atteignable sans traverser 'D'.
+        for (unsigned essai = 0; essai < 300; ++essai) {
+            unsigned o = 1 + rand() % (nbligne - 2);
+            unsigned a = 1 + rand() % (nbColumn - 2);
+            if (mat[o][a] != params.symboleVide) continue;
+            if (surChemin[o][a]) continue;
+            if (voisinsLibres(mat, o, a, params.symboleMur) < 1) continue;
+            if (distanceMinimale(mat, posJoueur, position{a, o}, params) < 0)
+                continue;
+            mat[o][a] = kCle;
+            break;
+        }
+
+        // 2) La porte bloque le chemin direct, sans jamais couper l'acces a la cle
+        for (unsigned essai = 0; essai < 100 && !finChemin.empty(); ++essai) {
+            position posPorte =
+                finChemin[rand() % finChemin.size()].pos;
+            if (mat[posPorte.ordonnee][posPorte.abscisse] != params.symboleVide)
+                continue;
+            mat[posPorte.ordonnee][posPorte.abscisse] = params.symboleMur;
+            bool cleAtteignable = false;
+            for (unsigned i = 1; i < nbligne - 1 && !cleAtteignable; ++i)
+                for (unsigned j = 1; j < nbColumn - 1 && !cleAtteignable; ++j)
+                    if (mat[i][j] == kCle &&
+                        distanceMinimale(mat, posJoueur, position{j, i},
+                                         params) >= 0)
+                        cleAtteignable = true;
+            if (cleAtteignable) {
+                mat[posPorte.ordonnee][posPorte.abscisse] = kPorte;
+                break;
+            }
+            mat[posPorte.ordonnee][posPorte.abscisse] = params.symboleVide;
+        }
+
+        // 3) Etoiles bonus hors chemin direct (1 a 3 selon la taille)
+        unsigned nbBonusVoulu = 1 + surface / kSurfaceParBonus;
+        if (nbBonusVoulu > kBonusMax) nbBonusVoulu = kBonusMax;
+        for (unsigned essai = 0;
+             essai < 200 && nbBonus < nbBonusVoulu; ++essai) {
+            unsigned o = 1 + rand() % (nbligne - 2);
+            unsigned a = 1 + rand() % (nbColumn - 2);
+            if (!caseLibrePourObjet(mat, o, a, params, surChemin)) continue;
+            if (distanceMinimale(mat, posJoueur, position{a, o}, params) < 0)
+                continue;
+            mat[o][a] = kBonus;
+            ++nbBonus;
+        }
+
+        // 4) Teleporteurs : uniquement sur les grands labyrinthes, hors chemin
+        //    direct,Loignes l'un de l'autre et sans cul-de-sac
+        if (surface >= kSurfaceMinTeleporteur) {
+            for (unsigned essai = 0; essai < 200 && !tele.actifs; ++essai) {
+                unsigned o1 = 1 + rand() % (nbligne - 2);
+                unsigned a1 = 1 + rand() % (nbColumn - 2);
+                unsigned o2 = 1 + rand() % (nbligne - 2);
+                unsigned a2 = 1 + rand() % (nbColumn - 2);
+                if (o1 == o2 && a1 == a2) continue;
+                if (!caseLibrePourObjet(mat, o1, a1, params, surChemin)) continue;
+                if (!caseLibrePourObjet(mat, o2, a2, params, surChemin)) continue;
+                if (distanceMinimale(mat, position{a1, o1}, position{a2, o2},
+                                     params) < (int)kDistanceMinTeleporteur)
+                    continue;
+                if (distanceMinimale(mat, posJoueur, position{a1, o1},
+                                     params) < 0) continue;
+                if (distanceMinimale(mat, posJoueur, position{a2, o2},
+                                     params) < 0) continue;
+                mat[o1][a1] = kTeleporteur;
+                mat[o2][a2] = kTeleporteur;
+                tele.entree.abscisse = a1;
+                tele.entree.ordonnee = o1;
+                tele.sortie.abscisse = a2;
+                tele.sortie.ordonnee = o2;
+                tele.actifs = true;
+            }
+        }
+
+        // 5) Gardes : hors chemin direct, loin du depart et jamais a cote d'un 'T'
         vector<position> candidatesGardes;
         for (unsigned i = 1; i < nbligne - 1; ++i) {
             for (unsigned j = 1; j < nbColumn - 1; ++j) {
                 if (mat[i][j] != params.symboleVide) continue;
                 if (surChemin[i][j]) continue;
+                if (tele.actifs) {
+                    int dT1 = (int)(i > tele.entree.ordonnee
+                                    ? i - tele.entree.ordonnee
+                                    : tele.entree.ordonnee - i)
+                            + (int)(j > tele.entree.abscisse
+                                    ? j - tele.entree.abscisse
+                                    : tele.entree.abscisse - j);
+                    int dT2 = (int)(i > tele.sortie.ordonnee
+                                    ? i - tele.sortie.ordonnee
+                                    : tele.sortie.ordonnee - i)
+                            + (int)(j > tele.sortie.abscisse
+                                    ? j - tele.sortie.abscisse
+                                    : tele.sortie.abscisse - j);
+                    if (dT1 <= 1 || dT2 <= 1) continue;
+                }
                 position p;
                 p.abscisse = j;
                 p.ordonnee = i;
@@ -411,7 +495,9 @@ void genererLabyrinthe(matrice2D & mat, unsigned nbligne, unsigned nbColumn,
                     candidatesGardes.push_back(p);
             }
         }
-        for (unsigned g = 0; g < kGardesAleatoires &&
+        unsigned nbGardes = 1 + surface / kSurfaceParGarde;
+        if (nbGardes > kGardesMax) nbGardes = kGardesMax;
+        for (unsigned g = 0; g < nbGardes &&
                              !candidatesGardes.empty(); ++g) {
             unsigned idx = rand() % candidatesGardes.size();
             position p = candidatesGardes[idx];

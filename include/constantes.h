@@ -129,6 +129,13 @@ const unsigned kViesCoop      = 5;
  */
 const unsigned kGardesAleatoires = 2;
 const unsigned kDistanceMinGarde = 8;
+const unsigned kSurfaceParGarde = 200;
+const unsigned kGardesMax = 5;
+const unsigned kSurfaceParBonus = 300;
+const unsigned kBonusMax = 3;
+const unsigned kSurfaceMinTeleporteur = 200;
+const unsigned kDistanceMinTeleporteur = 6;
+const unsigned kBonusMinVoisins = 2;
 
 /**
  * @brief Comportement des gardes
@@ -234,7 +241,7 @@ const std::string kFichierScores = "scores.yaml";
  * du labyrinthe : (nbLignes * nbColonnes) / kDiviseurPassages.
  * Plus la valeur est petite, plus il y a de passages.
  */
-const unsigned kDiviseurPassages = 30;
+const unsigned kDiviseurPassages = 50;
 
 /**
  * @brief Configuration par defaut des touches et des symboles (cle : valeur)
