@@ -1,11 +1,8 @@
 #include "affichage.h"
+#include "affichage_ftxui.h"
 #include "constantes.h"
 #include "jeu.h"
 #include "scores.h"
-
-#include "ftxui/component/component.hpp"
-#include "ftxui/component/screen_interactive.hpp"
-#include "ftxui/dom/elements.hpp"
 
 #include <cstdlib>
 #include <ctime>
@@ -29,23 +26,9 @@ static int choisirModeAffichage(int argc, char * argv[]) {
         if (arg == "--ftxui") return 1;
     }
 
-    using namespace ftxui;
-    vector<string> choix = {"Classique (ANSI)", "FTXUI"};
-    int selection = 0;
-    auto screen = ScreenInteractive::TerminalOutput();
-    MenuOption option;
-    option.on_enter = screen.ExitLoopClosure();
-    auto menu = Menu(&choix, &selection, option);
-    auto vue = Renderer(menu, [&] {
-        return vbox({
-            text("MODE D'AFFICHAGE"),
-            separator(),
-            menu->Render(),
-            text("Fleches : naviguer | Entree : valider"),
-        }) | border;
-    });
-    screen.Loop(vue);
-    return selection;
+    clearScreen();
+    afficherBanner();
+    return menuFtxui("MODE D'AFFICHAGE", {"Classique (ANSI)", "FTXUI"}) - 1;
 }
 
 /**

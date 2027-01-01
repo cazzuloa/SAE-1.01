@@ -13,16 +13,15 @@
 extern int gModeAffichage;
 
 /**
- * @brief Affiche la grille de jeu avec FTXUI (mode 1)
- *
- * @param mat La grille a afficher
- * @param params Les parametres de jeu (symboles et couleurs personnalises)
- * @param posJoueur Position du joueur (centre du brouillard)
- * @param rayon Distance de vision (0 = tout visible)
+ * @brief Affiche un message dans le mode d'affichage actif
  */
-void afficherGrilleFtxui(const matrice2D & mat, const parametres & params,
-                         const position & posJoueur = position{0, 0},
-                         unsigned rayon = 0);
+void afficherMessage(const std::string & texte);
+
+/**
+ * @brief Affiche une question et lit une ligne dans le mode d'affichage actif
+ * @return false si le flux est termine (Ctrl+D)
+ */
+bool lireLigne(const std::string & question, std::string & reponse);
 
 /**
  * @brief Permet d'effacer l'écran

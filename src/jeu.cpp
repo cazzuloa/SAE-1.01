@@ -386,14 +386,13 @@ static bool pseudoValide(const string & pseudo) {
 /**
  * @brief Demande un pseudo valide au debut de la partie
  */
-static string demanderPseudo() {
+static string demanderPseudo(){
     viderEntree();
     string pseudo;
     while (true) {
-        cout << "Entrez votre pseudo (sans espace) : ";
-        if (!getline(cin, pseudo)) return "";
+        if (!lireLigne("Entrez votre pseudo (sans espace) : ", pseudo)) return "";
         if (pseudoValide(pseudo)) return pseudo;
-        cout << "Pseudo invalide, reessayez." << endl;
+        afficherMessage("Pseudo invalide, reessayez.");
     }
 }
 
@@ -422,11 +421,11 @@ static unsigned calculerScore(unsigned casesLibres, int coupsOptimaux,
     unsigned bonusItems = items * kPointsParBonus;
     if (nbBonus > 0 && items == nbBonus) bonusItems += kBonusTousRamasses;
 
-    cout << "Score : base " << base
-         << " | efficacite " << efficacite << "%"
-         << " | malus vies " << malusVies
-         << " | bonus items " << bonusItems
-         << " = " << baseApresMalus + bonusItems << " pts" << endl;
+    afficherMessage("Score : base " + to_string(base)
+                    + " | efficacite " + to_string(efficacite) + "%"
+                    + " | malus vies " + to_string(malusVies)
+                    + " | bonus items " + to_string(bonusItems)
+                    + " = " + to_string(baseApresMalus + bonusItems) + " pts");
     return baseApresMalus + bonusItems;
 }
 
@@ -675,7 +674,7 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
                 nbViesRestantes = 0;
                 afficheMatrice2D(mat, params, posJoueur,
                                  estNuit ? kNuitRayon : kJourRayon);
-                cout << "Capture par un garde ! Vous n'avez plus de vies." << endl;
+                afficherMessage("Capture par un garde ! Vous n'avez plus de vies.");
                 return false;
             }
         }
@@ -684,13 +683,13 @@ static bool boucleJeu(matrice2D & mat, position & posJoueur,
 
     afficheMatrice2D(mat, params, posJoueur,
                      estNuit ? kNuitRayon : kJourRayon);
-    cout << "Bravo ! Niveau " << nomNiveau
-         << " termine en " << nbCoup << " deplacements." << endl;
+    afficherMessage("Bravo ! Niveau " + nomNiveau
+                    + " termine en " + to_string(nbCoup) + " deplacements.");
 
     if (coupsOptimaux < 0)
-        cout << "Aucun chemin optimal trouvable pour ce niveau." << endl;
+        afficherMessage("Aucun chemin optimal trouvable pour ce niveau.");
     else
-        cout << "Nombre de coups optimal : " << coupsOptimaux << endl;
+        afficherMessage("Nombre de coups optimal : " + to_string(coupsOptimaux));
 
     score nouveau;
     nouveau.points = calculerScore(casesLibres, coupsOptimaux, nbCoup,
@@ -714,14 +713,12 @@ void lancerPartie() {
     unsigned nbLignes = kNbLignesDefaut, nbColonnes = kNbColonnesDefaut;
     string saisie;
 
-    cout << "Nombre de lignes (impaire, " << kDimensionMinimale << " a 15, Entree = "
-         << kNbLignesDefaut << ") : ";
-    getline(cin, saisie);
+    lireLigne("Nombre de lignes (impaire, " + to_string(kDimensionMinimale)
+              + " a 15, Entree = " + to_string(kNbLignesDefaut) + ") : ", saisie);
     nbLignes = lireEntier(saisie, kNbLignesDefaut);
 
-    cout << "Nombre de colonnes (impaire, " << kDimensionMinimale << " a 61, Entree = "
-         << kNbColonnesDefaut << ") : ";
-    getline(cin, saisie);
+    lireLigne("Nombre de colonnes (impaire, " + to_string(kDimensionMinimale)
+              + " a 61, Entree = " + to_string(kNbColonnesDefaut) + ") : ", saisie);
     nbColonnes = lireEntier(saisie, kNbColonnesDefaut);
 
     parametres params;
@@ -758,7 +755,7 @@ bool lancerPartieFichier(const string & nomFichier, const string & pseudo) {
 
     if (!initJeuFichier(nomFichier, mat, posJoueur, posDrapeau, params,
                         nbBonus, tele)) {
-        cout << "Impossible de charger le niveau. Retour au menu." << endl;
+        afficherMessage("Impossible de charger le niveau. Retour au menu.");
         return false;
     }
 
@@ -786,17 +783,17 @@ void lancerPartieCampagne() {
         if (!niv.lore.empty()) afficherLore(niv.lore);
 
         const string titre = niv.titre.empty() ? niv.fichier : niv.titre;
-        cout << "===== " << titre << " =====" << endl;
+        afficherMessage("===== " + titre + " =====");
 
         if (!lancerPartieFichier(niv.fichier, pseudo)) {
             afficherLore(laCampagne.loreDefaite);
-            cout << "La légende s'arrête ici." << endl;
+            afficherMessage("La légende s'arrête ici.");
             return;
         }
     }
 
     afficherLore(laCampagne.loreFin);
-    cout << "Campagne terminee ! Bravo !" << endl;
+    afficherMessage("Campagne terminee ! Bravo !");
 }
 
 // ============================================================
@@ -1005,7 +1002,7 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
 
             if (etat.vies == 0) {
                 afficheMatrice2D(mat, affichage);
-                cout << "Capture ! L'equipe n'a plus de vies." << endl;
+                afficherMessage("Capture ! L'equipe n'a plus de vies.");
                 return false;
             }
         }
@@ -1018,9 +1015,9 @@ static bool boucleJeuCoop(matrice2D & mat, position & posJ1,
 
     appliquerPierresEtPortes(mat, etat, posJ1, posJ2, params);
     afficheMatrice2D(mat, params);
-    cout << "Bravo ! Vous avez atteint le drapeau en "
-         << nbCoup << " deplacements." << endl;
-    cout << "Le soutien a maintenu les pierres magiques : mission accomplie." << endl;
+    afficherMessage("Bravo ! Vous avez atteint le drapeau en "
+                    + to_string(nbCoup) + " deplacements.");
+    afficherMessage("Le soutien a maintenu les pierres magiques : mission accomplie.");
 
     nbCoupsTotal = static_cast<unsigned>(nbCoup);
     const int coupsOptimaux = distanceMinimale(mat, posJ1, posDrapeau, params);
@@ -1048,7 +1045,7 @@ void lancerPartieCoop() {
 
     if (!initJeuCoopFichier("coop.yaml", mat, posJ1, posJ2,
                             posDrapeau, etat, params, nbBonus, tele)) {
-        cout << "Impossible de charger coop.yaml. Retour au menu." << endl;
+        afficherMessage("Impossible de charger coop.yaml. Retour au menu.");
         return;
     }
 
@@ -1097,8 +1094,9 @@ void lancerPartieInfernale() {
         genererLabyrinthe(mat, nbLignes, nbColonnes, posJoueur, posDrapeau,
                           params, nbBonus, tele);
 
-        cout << "===== Infernale - Etage " << (niveauxGagnes + 1)
-             << " (" << mat.size() << "x" << mat[0].size() << ") =====" << endl;
+        afficherMessage("===== Infernale - Etage " + to_string(niveauxGagnes + 1)
+                        + " (" + to_string(mat.size()) + "x"
+                        + to_string(mat[0].size()) + ") =====");
 
         unsigned nbViesRestantes = 0, pointsNiveau = 0;
         const bool gagne = boucleJeu(mat, posJoueur, posDrapeau, params,
@@ -1114,9 +1112,9 @@ void lancerPartieInfernale() {
         attendreEntree();
     }
 
-    cout << "===== FIN DE L'INFERRENALE =====" << endl;
-    cout << "Etages franchis : " << niveauxGagnes
-         << " | Points cumules : " << pointsCumules << endl;
+    afficherMessage("===== FIN DE L'INFERRENALE =====");
+    afficherMessage("Etages franchis : " + to_string(niveauxGagnes)
+                    + " | Points cumules : " + to_string(pointsCumules));
 
     score cumul;
     cumul.points = pointsCumules;

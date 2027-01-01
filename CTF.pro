@@ -16,6 +16,7 @@ SOURCES += \
 
 HEADERS += \
     include/affichage.h \
+    include/affichage_ftxui.h \
     include/chemin.h \
     include/constantes.h \
     include/jeu.h \
