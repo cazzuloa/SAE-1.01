@@ -4,7 +4,7 @@ var indexSectionsWithContent =
   1: "epst",
   2: "acjlmst",
   3: "abcdefgiklmnprstv",
-  4: "aceklnopstv",
+  4: "acegklnopstv",
   5: "lm"
 };
 

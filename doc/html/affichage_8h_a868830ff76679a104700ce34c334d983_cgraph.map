@@ -1,19 +1,25 @@
 <map id="afficherHUDCoop" name="afficherHUDCoop">
-<area shape="rect" id="Node000001" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="5,179,130,205"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="42,179,38,170,41,160,51,154,68,152,85,155,95,163,90,164,83,160,67,157,53,159,45,164,43,170,47,178"/>
-<area shape="rect" id="Node000002" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="179,29,242,56"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="77,177,119,126,176,66,181,64,178,69,180,70,123,130,82,180"/>
-<area shape="rect" id="Node000003" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="185,104,237,131"/>
-<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="93,176,172,136,169,140,96,180"/>
-<area shape="rect" id="Node000004" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="179,179,242,205"/>
-<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="129,189,166,191,161,193,131,195"/>
-<area shape="rect" id="Node000005" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="178,253,244,280"/>
-<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="95,203,172,244,168,247,94,208"/>
-<area shape="rect" id="Node000006" href="$constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9" title=" " alt="" coords="185,328,236,355"/>
-<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="83,203,189,316,184,318,80,208"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="185,29,181,21,184,11,195,5,211,3,228,5,239,14,234,15,226,10,211,8,196,10,189,14,187,20,191,29"/>
-<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="185,103,181,95,184,86,195,80,211,77,228,80,239,88,234,89,226,85,211,83,196,85,189,89,187,95,191,104"/>
-<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="185,178,181,170,184,160,195,154,211,152,228,155,239,163,234,164,226,160,211,157,196,159,189,164,187,170,191,179"/>
-<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="185,252,181,245,184,235,195,229,211,227,228,229,239,238,234,238,226,234,211,232,196,234,189,238,187,244,191,254"/>
-<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="186,326,181,319,184,310,195,304,211,301,228,304,239,313,234,312,226,309,211,307,196,309,189,313,187,319,190,329"/>
+<area shape="rect" id="Node000001" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="5,216,130,243"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="36,216,30,207,34,198,47,191,68,189,90,192,102,200,98,202,88,197,67,195,48,197,38,201,36,207,41,215"/>
+<area shape="rect" id="Node000002" href="$affichage__ftxui_8cpp.html#aecb994c535dceba9b0882ea9ed9d122c" title="Affiche le HUD du mode coop avec FTXUI." alt="" coords="178,29,325,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="72,214,109,144,139,102,176,66,186,62,182,66,179,70,143,106,113,147,77,217"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="220,104,283,131"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="80,214,122,178,176,140,207,129,203,132,179,145,125,182,85,218"/>
+<area shape="rect" id="Node000005" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="225,179,278,205"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="129,214,211,198,208,202,131,219"/>
+<area shape="rect" id="Node000006" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="220,253,283,280"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="130,239,207,256,202,259,131,245"/>
+<area shape="rect" id="Node000007" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="218,328,284,355"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="92,241,217,318,213,321,91,246"/>
+<area shape="rect" id="Node000008" href="$constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9" title=" " alt="" coords="226,403,277,429"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="78,241,120,298,148,333,179,365,216,394,210,394,176,369,144,336,116,302,77,246"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="222,29,218,21,221,11,233,5,251,3,271,5,283,13,278,15,269,10,251,8,234,10,225,15,223,20,228,29"/>
+<area shape="rect" id="Node000003" href="$affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="373,29,459,56"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="324,40,360,41,355,44,326,45"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="387,29,383,21,386,11,398,5,416,3,436,5,448,14,443,14,434,10,416,8,399,10,390,15,388,20,393,29"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="222,103,218,95,221,86,233,80,251,77,271,80,283,88,278,89,269,85,251,83,234,85,225,89,223,95,228,104"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="222,178,218,170,221,160,233,154,251,152,271,155,283,163,278,164,269,160,251,157,234,159,225,164,223,169,228,178"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="223,252,218,245,221,235,233,229,251,227,271,229,283,238,278,238,269,234,251,232,234,234,225,239,223,244,228,253"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="223,327,218,319,221,310,233,304,251,301,271,304,283,313,278,313,269,309,251,307,234,309,225,313,223,319,228,328"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="223,401,218,394,221,384,233,378,251,376,271,379,283,388,278,387,269,384,251,381,234,383,225,388,223,393,228,403"/>
 </map>

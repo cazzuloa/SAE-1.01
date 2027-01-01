@@ -36,7 +36,7 @@ var NAVTREE =
     [ "Fichiers", "files.html", [
       [ "Liste des fichiers", "files.html", "files_dup" ],
       [ "Membres de fichier", "globals.html", [
-        [ "Tout", "globals.html", null ],
+        [ "Tout", "globals.html", "globals_dup" ],
         [ "Fonctions", "globals_func.html", null ],
         [ "Variables", "globals_vars.html", null ],
         [ "Définitions de type", "globals_type.html", null ]
@@ -48,7 +48,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "affichage_8cpp.html",
-"structscore.html#abfbfa9718f688527c6f04d71141b8ca7"
+"menus_8h_source.html"
 ];
 
 const SYNCONMSG = 'cliquez pour désactiver la synchronisation du panel';

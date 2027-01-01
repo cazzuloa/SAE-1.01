@@ -1,16 +1,22 @@
 <map id="afficherHUD" name="afficherHUD">
-<area shape="rect" id="Node000001" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="5,141,99,168"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="29,141,25,133,28,123,37,117,52,115,68,117,77,125,72,127,66,122,52,120,39,122,32,126,31,132,34,141"/>
-<area shape="rect" id="Node000002" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="148,29,212,56"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="66,139,145,66,151,64,147,68,148,70,70,143"/>
-<area shape="rect" id="Node000003" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="154,104,206,131"/>
-<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="98,139,141,127,137,131,101,143"/>
-<area shape="rect" id="Node000004" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="148,179,212,205"/>
-<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="99,166,136,177,131,180,100,171"/>
-<area shape="rect" id="Node000005" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="147,253,213,280"/>
-<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="70,166,154,241,149,244,68,171"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="157,29,153,21,156,11,165,5,180,3,196,5,205,14,200,14,194,10,180,8,167,10,160,14,159,20,162,29"/>
-<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="157,103,153,95,156,86,165,80,180,77,196,80,205,89,200,89,194,85,180,83,167,85,160,89,159,95,162,104"/>
-<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="157,178,153,170,156,161,165,154,180,152,196,155,205,163,200,163,194,160,180,157,167,159,160,164,159,170,162,179"/>
-<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="157,252,153,245,156,235,165,229,180,227,196,229,205,239,200,238,194,234,180,232,167,234,160,238,159,244,162,254"/>
+<area shape="rect" id="Node000001" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="5,179,99,205"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="25,179,21,170,24,160,35,154,52,152,71,155,82,162,77,164,69,160,52,157,36,159,28,164,26,169,30,178"/>
+<area shape="rect" id="Node000002" href="$affichage__ftxui_8cpp.html#ad90286014b9e5e5b20659bb5bc050591" title="Affiche le HUD solo avec FTXUI." alt="" coords="147,29,263,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="58,177,91,124,116,93,145,66,154,62,150,66,148,70,120,97,96,127,63,180"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#ae241cf89d39423f89bb8e65688e4c031" title="Change la couleur du texte (codes VT100)." alt="" coords="173,104,236,131"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="77,176,145,140,161,135,157,139,148,145,80,180"/>
+<area shape="rect" id="Node000005" href="$constantes_8h.html#ac0189151527e6442eb178ac8eb75eb0e" title=" " alt="" coords="179,179,231,205"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="98,189,166,190,162,194,100,195"/>
+<area shape="rect" id="Node000006" href="$constantes_8h.html#a48dd28244214718f7e20ef7d4eeb1c4f" title="Codes de couleurs VT100 utilises pour l&#39;affichage dans le terminal." alt="" coords="173,253,236,280"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="81,203,164,245,160,248,81,209"/>
+<area shape="rect" id="Node000007" href="$constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="172,328,238,355"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="66,203,149,290,178,318,173,318,145,294,64,208"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="178,29,174,21,177,11,188,5,205,3,223,5,234,13,229,15,221,10,205,8,190,10,181,14,180,20,184,29"/>
+<area shape="rect" id="Node000003" href="$affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="311,29,397,56"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="262,40,298,41,293,44,264,45"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="328,29,324,21,327,11,337,5,354,3,372,5,383,14,378,14,370,10,354,8,339,10,331,14,329,20,333,29"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="178,103,174,95,177,86,188,80,205,77,223,80,234,88,229,89,221,85,205,83,190,85,181,89,180,95,184,104"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="178,178,174,170,177,160,188,154,205,152,223,155,234,163,229,164,221,160,205,157,190,159,181,164,180,169,184,179"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="179,252,174,245,177,235,188,229,205,227,223,229,234,238,229,238,221,234,205,232,190,234,181,238,180,244,184,254"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="179,326,174,319,177,310,188,304,205,301,223,304,234,313,229,312,221,309,205,307,190,309,181,313,180,319,184,329"/>
 </map>

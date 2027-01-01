@@ -1,7 +1,0 @@
-<map id="genererLabyrinthe" name="genererLabyrinthe">
-<area shape="rect" id="Node000001" title="Génère un labyrinthe aléatoire." alt="" coords="5,29,130,56"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="38,29,33,21,36,11,48,5,68,3,88,5,100,14,95,14,86,10,67,8,50,10,40,15,38,20,43,29"/>
-<area shape="rect" id="Node000002" href="$chemin_8cpp.html#af812127a9d72c8e8003c6049993b08b0" title="Calcule le nombre de deplacements minimaux entre deux positions." alt="" coords="178,29,300,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,40,164,42,159,43,130,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="209,28,204,21,208,11,220,5,239,3,259,5,272,15,266,14,258,10,239,8,221,10,212,15,209,20,214,30"/>
-</map>

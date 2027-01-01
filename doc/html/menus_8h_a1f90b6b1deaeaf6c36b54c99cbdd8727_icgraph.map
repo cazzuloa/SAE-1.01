@@ -1,0 +1,21 @@
+<map id="afficherMenuJouer" name="afficherMenuJouer">
+<area shape="rect" id="Node000001" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="595,131,722,157"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="685,115,676,112,659,109,642,111,633,116,631,121,636,131,631,129,626,122,629,112,641,106,659,104,678,107,690,116"/>
+<area shape="rect" id="Node000002" href="$menus_8h.html#af5d566ec1c2bfa51f42de37354bac0d4" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="449,68,547,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="605,124,534,98,535,93,611,125"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="10,156,55,183"/>
+<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="582,154,401,172,201,175,56,173,56,167,201,170,401,167,577,154"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="522,52,514,49,498,47,483,49,475,53,473,59,477,69,472,66,467,59,470,50,481,44,498,41,516,44,527,53"/>
+<area shape="rect" id="Node000003" href="$menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="299,5,398,32"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="448,62,382,35,383,30,453,61"/>
+<area shape="rect" id="Node000004" href="$menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="296,131,401,157"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="453,101,383,133,382,128,448,102"/>
+<area shape="poly" id="edge5_Node000004_Node000001" title=" " alt="" coords="416,141,597,144,592,144,417,147"/>
+<area shape="poly" id="edge11_Node000004_Node000004" title=" " alt="" coords="372,115,365,112,349,109,333,111,325,116,323,121,327,131,322,129,318,122,321,112,332,106,349,104,367,107,378,116"/>
+<area shape="rect" id="Node000005" href="$menus_8cpp.html#a8d494a4975313a99a86b746f46c15775" title="Affiche le menu principal et renvoie le choix (0 = quitter)." alt="" coords="103,131,248,157"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="278,144,249,147,249,141,284,144"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="217,121,254,105,296,92,376,80,451,80,446,81,376,86,297,97,256,110,219,126"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="198,115,191,112,176,109,161,111,153,116,152,122,156,131,150,129,146,122,149,112,159,106,176,104,193,107,204,116"/>
+<area shape="poly" id="edge9_Node000005_Node000006" title=" " alt="" coords="85,161,56,168,55,163,90,159"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="55,141,48,137,32,135,18,137,10,141,8,147,12,155,7,156,3,147,6,138,16,132,32,129,50,132,60,140"/>
+</map>

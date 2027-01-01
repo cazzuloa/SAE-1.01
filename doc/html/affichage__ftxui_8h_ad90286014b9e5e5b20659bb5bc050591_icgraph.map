@@ -1,0 +1,22 @@
+<map id="afficherHudFtxui" name="afficherHudFtxui">
+<area shape="rect" id="Node000001" title="Affiche le HUD solo avec FTXUI." alt="" coords="537,81,653,108"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="619,66,612,62,595,60,579,62,571,66,569,72,573,82,568,80,564,73,567,63,578,57,595,55,613,57,624,67"/>
+<area shape="rect" id="Node000002" href="$affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="395,81,489,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,95,489,97,489,92,524,94"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="465,66,458,62,442,60,427,62,420,66,418,72,422,82,417,80,412,73,415,63,426,57,442,55,460,57,470,67"/>
+<area shape="rect" id="Node000003" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="249,56,347,83"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="377,84,348,81,348,75,383,84"/>
+<area shape="rect" id="Node000008" href="$jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="258,107,338,133"/>
+<area shape="poly" id="edge11_Node000002_Node000008" title=" " alt="" coords="383,105,339,116,339,110,377,106"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="321,40,314,37,298,35,284,37,276,41,274,47,278,56,273,55,269,47,272,38,282,32,298,29,316,32,326,41"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="103,5,201,32"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="240,51,193,35,193,30,246,50"/>
+<area shape="rect" id="Node000005" href="$jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="109,56,195,83"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="231,70,196,72,195,67,236,69"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="129,131,174,157"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="259,90,176,135,174,130,254,91"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="171,115,165,112,152,109,140,111,133,116,132,122,135,131,130,129,126,122,129,113,138,106,152,104,167,107,176,116"/>
+<area shape="rect" id="Node000007" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,131,55,157"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="112,146,55,147,55,141,115,142"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="49,116,43,112,30,109,18,111,11,116,10,122,13,130,8,131,5,122,7,113,16,106,30,104,45,107,54,115"/>
+</map>

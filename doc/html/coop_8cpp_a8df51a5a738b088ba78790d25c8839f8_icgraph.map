@@ -1,0 +1,21 @@
+<map id="memeCase" name="memeCase">
+<area shape="rect" id="Node000001" title="Compare deux positions." alt="" coords="723,80,811,107"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="795,64,786,61,767,59,749,61,739,65,737,71,741,81,737,78,731,71,735,62,747,56,767,53,788,56,800,65"/>
+<area shape="rect" id="Node000002" href="$coop_8cpp.html#aed90fd8fec1a4c04ae28365ecd2250ce" title="Recalcule l&#39;etat des portes et remet les pierres en place." alt="" coords="509,29,675,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="705,76,640,59,641,54,710,76"/>
+<area shape="rect" id="Node000003" href="$coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="350,80,461,107"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="705,94,462,96,461,91,710,93"/>
+<area shape="rect" id="Node000012" href="$coop_8cpp.html#a03ba408a8dd494a032b453980ab07cc1" title="Vrai si un joueur se tient sur une pierre magique." alt="" coords="545,155,639,181"/>
+<area shape="poly" id="edge10_Node000001_Node000012" title=" " alt="" coords="722,113,626,157,624,152,717,114"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="620,14,611,10,592,8,574,10,564,15,562,20,567,30,562,28,557,21,560,11,572,5,592,3,613,5,626,14"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="528,60,458,82,457,77,523,61"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="432,64,424,61,406,59,389,61,380,65,378,71,382,81,377,79,372,71,376,62,387,56,406,53,426,56,437,65"/>
+<area shape="rect" id="Node000004" href="$coop_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="181,80,302,107"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="332,94,303,96,302,91,337,93"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="268,65,259,61,241,59,224,61,215,65,213,71,218,80,213,79,208,71,211,62,223,56,241,53,261,56,273,65"/>
+<area shape="rect" id="Node000005" href="$menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="5,80,133,107"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="162,94,134,96,132,91,167,92"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="97,65,88,61,69,59,51,61,42,65,39,71,44,79,39,80,34,71,38,62,50,56,69,53,90,56,102,64"/>
+<area shape="poly" id="edge11_Node000012_Node000003" title=" " alt="" coords="540,148,440,110,441,105,545,149"/>
+<area shape="poly" id="edge12_Node000012_Node000012" title=" " alt="" coords="620,139,611,136,592,133,574,135,564,140,562,145,567,155,562,153,557,146,560,136,572,130,592,128,613,131,626,140"/>
+</map>

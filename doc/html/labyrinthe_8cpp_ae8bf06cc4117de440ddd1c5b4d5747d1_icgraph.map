@@ -1,6 +1,0 @@
-<map id="caseLibre" name="caseLibre">
-<area shape="rect" id="Node000001" title="Verifie qu&#39;une position du YAML est dans la grille et n&#39;est pas un mur." alt="" coords="183,29,260,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="245,14,238,10,221,8,206,10,198,14,196,20,200,30,195,28,190,21,194,11,204,5,221,3,240,5,251,15"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a26d839dc9728488b583a177cf39977a4" title="Charge un niveau coop : joueur2, pierres &#39;@&#39; et portes &#39;D&#39;." alt="" coords="5,29,135,56"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="164,43,135,45,135,40,170,42"/>
-</map>

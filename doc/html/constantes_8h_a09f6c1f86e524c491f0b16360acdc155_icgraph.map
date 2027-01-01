@@ -1,65 +1,89 @@
 <map id="kRouge" name="kRouge">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1726,104,1792,131"/>
-<area shape="poly" id="edge46_Node000001_Node000001" title=" " alt="" coords="1782,88,1775,85,1759,83,1745,85,1737,89,1735,95,1739,105,1734,102,1730,95,1733,86,1743,80,1759,77,1777,80,1787,89"/>
-<area shape="rect" id="Node000002" href="$affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a" title="Affiche une matrice 2D (la grille de jeu) dans le terminal." alt="" coords="1240,67,1359,93"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1708,110,1678,108,1504,93,1360,85,1360,80,1505,88,1678,103,1713,109"/>
-<area shape="rect" id="Node000010" href="$jeu_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="626,117,737,144"/>
-<area shape="poly" id="edge45_Node000001_Node000010" title=" " alt="" coords="1721,95,1673,70,1608,41,1534,17,1496,11,1458,8,1017,8,970,11,923,21,833,51,758,88,705,119,702,114,755,83,831,46,921,16,969,6,1017,3,1458,3,1497,5,1535,12,1610,36,1675,65,1726,96"/>
-<area shape="rect" id="Node000018" href="$affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="1569,221,1662,248"/>
-<area shape="poly" id="edge29_Node000001_Node000018" title=" " alt="" coords="1732,140,1635,223,1633,218,1727,142"/>
-<area shape="rect" id="Node000022" href="$affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="1554,141,1678,168"/>
-<area shape="poly" id="edge41_Node000001_Node000022" title=" " alt="" coords="1713,129,1670,143,1669,138,1708,130"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1323,51,1316,48,1300,45,1285,47,1277,52,1275,58,1279,67,1274,65,1269,58,1272,48,1283,42,1300,40,1318,43,1328,52"/>
-<area shape="rect" id="Node000003" href="$jeu_8cpp.html#a56542887efeab3bd9ab86db09a46f3b8" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="1112,221,1192,248"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1277,103,1168,223,1165,219,1273,106"/>
-<area shape="poly" id="edge28_Node000002_Node000010" title=" " alt="" coords="1222,83,1026,94,905,102,785,115,738,122,736,117,785,109,905,97,1025,88,1227,81"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="1173,206,1166,202,1152,200,1138,202,1131,206,1129,212,1133,222,1128,220,1124,213,1127,203,1136,197,1152,195,1168,197,1178,207"/>
-<area shape="rect" id="Node000004" href="$jeu_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie en mode labyrinthe aléatoire." alt="" coords="973,293,1064,320"/>
-<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="1114,255,1046,295,1044,290,1109,257"/>
-<area shape="rect" id="Node000013" href="$jeu_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="102,268,231,295"/>
-<area shape="poly" id="edge23_Node000003_Node000013" title=" " alt="" coords="1094,219,986,197,921,188,856,184,516,184,469,187,422,194,332,217,254,245,197,270,194,265,252,240,330,212,421,188,469,181,516,179,856,179,922,182,987,192,1099,219"/>
-<area shape="rect" id="Node000017" href="$jeu_8cpp.html#af941dafe608ba75762c09c3a67f26a9a" title="Lance le mode Infernale : labyrinthes croissants, vies conservees et points cumules jusqu&#39;a la defait..." alt="" coords="785,371,925,397"/>
-<area shape="poly" id="edge24_Node000003_Node000017" title=" " alt="" coords="1136,260,1106,300,1065,334,1031,351,996,364,926,380,925,374,994,359,1029,346,1062,330,1102,296,1131,263"/>
-<area shape="poly" id="edge22_Node000004_Node000004" title=" " alt="" coords="1039,278,1033,274,1018,272,1005,274,998,278,996,284,1000,294,995,292,991,285,994,275,1003,269,1018,267,1035,269,1045,279"/>
-<area shape="rect" id="Node000005" href="$affichage_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="103,440,230,467"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="955,308,683,311,516,311,447,310,393,311,342,322,280,348,248,368,219,394,179,442,175,438,216,390,245,364,278,343,340,317,393,306,447,304,516,305,683,305,960,306"/>
-<area shape="rect" id="Node000009" href="$jeu_8h.html#ad98c28d4d07de03c73c43c69b1b1c299" title="Déplace un garde d&#39;une case vers le joueur le plus proche." alt="" coords="804,243,906,269"/>
-<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="956,288,901,273,901,267,961,288"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="188,425,181,421,166,419,153,421,145,425,144,431,147,440,142,439,138,431,141,422,151,416,166,413,183,416,193,425"/>
-<area shape="rect" id="Node000015" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="8,491,54,517"/>
-<area shape="poly" id="edge8_Node000005_Node000015" title=" " alt="" coords="113,475,55,498,53,493,116,470"/>
-<area shape="poly" id="edge9_Node000015_Node000015" title=" " alt="" coords="52,476,45,472,31,469,17,471,10,476,8,482,12,490,7,491,3,482,6,473,15,466,31,464,48,467,57,475"/>
-<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="920,249,1114,237,1109,238,921,254"/>
-<area shape="poly" id="edge21_Node000009_Node000009" title=" " alt="" coords="881,227,873,224,855,221,838,223,829,228,827,233,832,243,827,241,822,234,825,224,837,218,855,216,875,219,887,228"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="820,233,701,147,702,142,826,233"/>
-<area shape="poly" id="edge13_Node000010_Node000010" title=" " alt="" coords="708,102,699,98,681,96,664,98,655,103,653,108,658,117,653,116,648,109,651,99,663,93,681,91,701,93,713,102"/>
-<area shape="rect" id="Node000011" href="$jeu_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="456,440,578,467"/>
-<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="669,157,527,441,523,438,664,159"/>
-<area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="439,455,230,456,230,451,443,452"/>
-<area shape="poly" id="edge16_Node000011_Node000011" title=" " alt="" coords="543,424,535,421,517,419,500,421,491,425,489,431,493,441,488,439,483,431,487,422,498,416,517,413,537,416,549,425"/>
-<area shape="rect" id="Node000012" href="$jeu_8h.html#a93231633eb7d5add0e6d60185fa53d51" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="279,381,408,408"/>
-<area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="458,435,385,411,385,406,463,434"/>
-<area shape="poly" id="edge18_Node000012_Node000005" title=" " alt="" coords="284,415,210,442,208,437,289,412"/>
-<area shape="poly" id="edge19_Node000012_Node000012" title=" " alt="" coords="372,366,363,362,344,360,326,362,316,367,314,372,319,382,313,380,308,373,312,363,324,357,344,355,364,357,377,366"/>
-<area shape="poly" id="edge20_Node000012_Node000013" title=" " alt="" coords="306,374,188,298,189,292,311,372"/>
-<area shape="poly" id="edge25_Node000017_Node000005" title=" " alt="" coords="813,403,706,447,643,467,578,481,483,490,389,488,301,479,231,469,231,463,302,474,389,483,483,485,577,476,642,462,705,442,807,405"/>
-<area shape="poly" id="edge26_Node000017_Node000012" title=" " alt="" coords="767,387,409,396,408,391,772,384"/>
-<area shape="poly" id="edge27_Node000017_Node000017" title=" " alt="" coords="881,355,873,352,855,349,838,351,829,356,827,361,832,371,827,369,822,362,825,352,837,346,855,344,875,347,887,356"/>
-<area shape="poly" id="edge40_Node000018_Node000003" title=" " alt="" coords="1551,235,1192,237,1192,232,1556,234"/>
-<area shape="poly" id="edge30_Node000018_Node000018" title=" " alt="" coords="1638,206,1631,202,1616,200,1601,202,1593,206,1592,212,1595,222,1591,220,1586,213,1589,203,1599,197,1616,195,1633,197,1644,207"/>
-<area shape="rect" id="Node000019" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="1407,300,1506,327"/>
-<area shape="poly" id="edge31_Node000018_Node000019" title=" " alt="" coords="1576,255,1486,302,1484,297,1571,256"/>
-<area shape="poly" id="edge39_Node000019_Node000015" title=" " alt="" coords="1442,339,1399,402,1369,437,1334,473,1295,505,1251,532,1204,551,1153,557,342,557,258,552,176,540,54,513,55,507,177,535,258,547,342,552,1153,552,1202,545,1249,528,1292,501,1331,469,1365,434,1395,398,1437,341"/>
-<area shape="poly" id="edge32_Node000019_Node000019" title=" " alt="" coords="1482,284,1474,281,1456,279,1440,281,1432,285,1430,291,1434,301,1429,298,1424,291,1428,282,1439,276,1456,273,1475,276,1487,285"/>
-<area shape="rect" id="Node000020" href="$affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="1250,300,1349,327"/>
-<area shape="poly" id="edge33_Node000019_Node000020" title=" " alt="" coords="1389,314,1349,316,1349,311,1394,313"/>
-<area shape="rect" id="Node000021" href="$jeu_8cpp.html#a214aa86718e197fcdfd200cee7ac7d59" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="1256,381,1343,408"/>
-<area shape="poly" id="edge34_Node000019_Node000021" title=" " alt="" coords="1418,334,1328,383,1326,378,1413,335"/>
-<area shape="poly" id="edge35_Node000021_Node000003" title=" " alt="" coords="1269,370,1238,340,1163,251,1165,246,1242,337,1274,371"/>
-<area shape="poly" id="edge37_Node000021_Node000011" title=" " alt="" coords="1240,402,578,452,578,446,1241,396"/>
-<area shape="poly" id="edge38_Node000021_Node000017" title=" " alt="" coords="1238,394,926,388,926,383,1243,393"/>
-<area shape="poly" id="edge36_Node000021_Node000021" title=" " alt="" coords="1323,365,1316,362,1300,360,1285,362,1277,366,1275,372,1278,382,1274,380,1269,373,1272,363,1283,357,1300,355,1318,357,1328,367"/>
-<area shape="poly" id="edge44_Node000022_Node000010" title=" " alt="" coords="1536,146,1426,138,1301,133,1017,133,737,133,737,128,1017,128,1301,128,1426,133,1541,145"/>
-<area shape="poly" id="edge43_Node000022_Node000019" title=" " alt="" coords="1569,175,1555,187,1527,216,1502,247,1467,302,1464,297,1497,244,1523,212,1552,183,1564,177"/>
-<area shape="poly" id="edge42_Node000022_Node000022" title=" " alt="" coords="1638,126,1631,122,1616,120,1601,122,1593,126,1592,132,1595,142,1591,140,1586,133,1589,123,1599,117,1616,115,1633,117,1644,127"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1325,465,1391,492"/>
+<area shape="poly" id="edge60_Node000001_Node000001" title=" " alt="" coords="1378,449,1372,446,1358,444,1345,446,1338,450,1337,456,1340,466,1335,464,1331,457,1334,447,1343,441,1358,439,1374,441,1383,451"/>
+<area shape="rect" id="Node000002" href="$affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a" title="Affiche une matrice 2D (la grille de jeu) dans le terminal." alt="" coords="844,415,964,441"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1307,467,1276,463,1107,443,964,433,964,428,1107,437,1277,457,1312,466"/>
+<area shape="rect" id="Node000004" href="$coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="665,477,777,504"/>
+<area shape="poly" id="edge45_Node000001_Node000004" title=" " alt="" coords="1307,481,778,492,777,487,1312,479"/>
+<area shape="rect" id="Node000023" href="$affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="857,615,951,641"/>
+<area shape="poly" id="edge33_Node000001_Node000023" title=" " alt="" coords="1321,499,1278,521,1188,553,1098,581,951,620,950,615,1097,576,1187,548,1276,516,1316,500"/>
+<area shape="rect" id="Node000027" href="$affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="842,540,966,567"/>
+<area shape="poly" id="edge41_Node000001_Node000027" title=" " alt="" coords="1312,490,1277,500,1109,528,967,548,966,543,1108,523,1276,495,1307,491"/>
+<area shape="rect" id="Node000028" href="$affichage__ftxui_8cpp.html#a190aa446608e3f5ba1c3c08a4b9d18bf" title="Convertit un code de couleur VT100 (constantes.h) en couleur FTXUI." alt="" coords="1184,364,1277,391"/>
+<area shape="poly" id="edge46_Node000001_Node000028" title=" " alt="" coords="1328,454,1275,411,1252,394,1253,389,1278,407,1333,455"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="932,399,923,396,904,393,886,395,877,400,874,405,879,415,874,413,869,406,873,396,885,390,904,388,925,391,937,400"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="681,533,761,560"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="879,451,840,486,795,518,761,535,759,530,792,514,837,482,874,453"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="851,446,763,479,761,474,846,448"/>
+<area shape="rect" id="Node000013" href="$affichage_8h.html#a28d9b0967afc5f91599e5eff15d67a71" title="Affiche une question et lit une ligne dans le mode d&#39;affichage actif." alt="" coords="686,300,756,327"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="865,406,744,330,745,325,871,406"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="751,462,741,458,721,456,702,458,692,463,690,468,695,478,690,476,684,469,688,459,701,453,721,451,743,453,756,462"/>
+<area shape="rect" id="Node000005" href="$coop_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="293,649,414,676"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="655,508,569,540,479,580,455,596,432,615,378,651,376,646,428,611,452,592,477,575,567,535,650,510"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="384,634,374,630,353,628,334,630,324,635,321,640,326,650,321,648,316,641,320,631,333,625,353,623,376,625,389,634"/>
+<area shape="rect" id="Node000006" href="$menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="101,425,229,452"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="309,641,275,615,239,572,209,527,172,455,173,450,213,524,243,569,279,611,315,641"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="186,411,180,406,165,404,152,406,144,410,143,416,146,425,141,425,137,417,140,407,150,401,165,399,182,401,191,410"/>
+<area shape="rect" id="Node000011" href="$main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="8,563,53,589"/>
+<area shape="poly" id="edge9_Node000006_Node000011" title=" " alt="" coords="140,466,47,564,43,561,140,460"/>
+<area shape="poly" id="edge10_Node000011_Node000011" title=" " alt="" coords="52,548,45,544,31,541,17,543,10,548,8,554,12,562,7,563,3,554,6,545,15,538,31,536,47,539,57,546"/>
+<area shape="poly" id="edge13_Node000013_Node000006" title=" " alt="" coords="675,294,597,266,548,252,495,241,439,235,383,236,329,246,278,266,256,282,236,301,205,346,184,391,173,426,168,424,180,389,201,343,232,298,252,278,275,262,328,240,383,230,440,229,496,235,549,246,599,261,680,293"/>
+<area shape="poly" id="edge31_Node000013_Node000013" title=" " alt="" coords="751,285,741,281,721,279,702,281,692,285,690,291,695,300,690,299,684,291,688,282,701,275,721,273,743,276,756,285"/>
+<area shape="rect" id="Node000014" href="$jeu_8cpp.html#ab5877bb4066f8a285f93b3be0586231b" title="Demande un pseudo valide au debut de la partie." alt="" coords="478,461,600,488"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="696,336,557,463,554,459,691,338"/>
+<area shape="rect" id="Node000015" href="$modes_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie complète (labyrinthe aléatoire)." alt="" coords="308,300,399,327"/>
+<area shape="poly" id="edge30_Node000013_Node000015" title=" " alt="" coords="669,315,400,316,398,311,673,312"/>
+<area shape="rect" id="Node000022" href="$affichage_8cpp.html#a48707ca6994203b399fa35fcb3f1621b" title=" " alt="" coords="505,187,574,213"/>
+<area shape="poly" id="edge32_Node000013_Node000022" title=" " alt="" coords="686,291,599,234,568,216,568,211,602,230,691,290"/>
+<area shape="poly" id="edge22_Node000014_Node000005" title=" " alt="" coords="501,496,480,518,464,543,457,566,449,589,432,615,409,636,384,651,382,646,406,631,428,612,444,587,452,564,459,540,476,514,497,499"/>
+<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="569,446,559,442,539,440,520,442,510,447,508,452,513,462,508,460,503,453,506,443,519,437,539,435,561,437,574,446"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="521,448,483,394,458,366,429,341,399,326,399,321,432,336,461,362,488,391,526,448"/>
+<area shape="rect" id="Node000016" href="$modes_8cpp.html#af54ea20d3f7e65961ccad49d285650ad" title="Lance une partie en mode campagne." alt="" coords="277,425,430,452"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="460,460,426,455,425,450,465,459"/>
+<area shape="rect" id="Node000018" href="$modes_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="289,351,418,377"/>
+<area shape="poly" id="edge23_Node000014_Node000018" title=" " alt="" coords="510,450,474,421,429,392,405,381,404,375,431,387,477,417,515,451"/>
+<area shape="rect" id="Node000019" href="$modes_8cpp.html#af941dafe608ba75762c09c3a67f26a9a" title="Lance le mode Infernale : labyrinthes croissants, vies conservees et points cumules jusqu&#39;a la defait..." alt="" coords="283,500,424,527"/>
+<area shape="poly" id="edge24_Node000014_Node000019" title=" " alt="" coords="460,491,422,502,420,497,465,490"/>
+<area shape="rect" id="Node000020" href="$jeu_8h.html#ad2c14c6dcd4c01acfc64d2a65dc848ac" title="Vrai si le pseudo est utilisable : ni vide, ni avec des espaces." alt="" coords="304,575,403,601"/>
+<area shape="poly" id="edge27_Node000014_Node000020" title=" " alt="" coords="514,496,390,576,388,572,509,498"/>
+<area shape="poly" id="edge17_Node000015_Node000006" title=" " alt="" coords="292,332,278,341,248,361,221,385,180,426,176,423,217,381,245,357,275,336,296,328"/>
+<area shape="poly" id="edge18_Node000015_Node000015" title=" " alt="" coords="384,285,374,281,353,279,334,281,324,285,321,291,327,300,321,299,316,291,320,282,333,275,353,273,376,276,389,284"/>
+<area shape="poly" id="edge20_Node000016_Node000006" title=" " alt="" coords="259,440,230,441,228,436,264,437"/>
+<area shape="poly" id="edge21_Node000016_Node000016" title=" " alt="" coords="384,410,374,406,353,404,334,406,324,411,321,416,327,425,321,425,316,417,320,407,333,401,353,399,376,401,389,410"/>
+<area shape="poly" id="edge25_Node000019_Node000006" title=" " alt="" coords="301,495,201,455,201,450,306,493"/>
+<area shape="poly" id="edge26_Node000019_Node000019" title=" " alt="" coords="384,485,374,481,353,479,334,481,324,485,321,491,326,500,321,499,316,491,320,482,333,475,353,473,376,476,389,485"/>
+<area shape="poly" id="edge28_Node000020_Node000014" title=" " alt="" coords="379,563,501,490,506,487,382,568"/>
+<area shape="poly" id="edge29_Node000020_Node000020" title=" " alt="" coords="384,559,374,556,353,553,334,555,324,560,321,565,326,575,321,573,316,566,320,556,333,550,353,548,376,551,389,560"/>
+<area shape="poly" id="edge40_Node000023_Node000003" title=" " alt="" coords="856,608,793,581,753,563,754,558,795,576,861,608"/>
+<area shape="poly" id="edge34_Node000023_Node000023" title=" " alt="" coords="932,599,923,596,904,593,886,595,877,600,874,605,879,615,874,613,869,606,873,596,885,590,904,588,925,591,937,600"/>
+<area shape="rect" id="Node000024" href="$affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="672,615,770,641"/>
+<area shape="poly" id="edge35_Node000023_Node000024" title=" " alt="" coords="839,628,771,631,771,625,845,628"/>
+<area shape="poly" id="edge39_Node000024_Node000011" title=" " alt="" coords="683,648,644,668,601,681,511,701,439,710,367,707,276,691,210,671,147,644,53,593,54,587,149,639,212,666,277,685,367,701,439,704,510,696,600,676,642,663,678,649"/>
+<area shape="poly" id="edge36_Node000024_Node000024" title=" " alt="" coords="751,599,741,596,721,593,702,595,692,600,690,605,695,615,690,613,684,606,688,596,701,590,721,588,743,591,756,600"/>
+<area shape="rect" id="Node000025" href="$affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="490,589,588,616"/>
+<area shape="poly" id="edge37_Node000024_Node000025" title=" " alt="" coords="654,619,588,612,589,607,659,619"/>
+<area shape="rect" id="Node000026" href="$jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="496,640,582,667"/>
+<area shape="poly" id="edge38_Node000024_Node000026" title=" " alt="" coords="659,637,583,650,583,645,654,637"/>
+<area shape="poly" id="edge44_Node000027_Node000004" title=" " alt="" coords="846,534,762,507,763,502,851,534"/>
+<area shape="poly" id="edge43_Node000027_Node000024" title=" " alt="" coords="858,572,756,617,755,612,852,574"/>
+<area shape="poly" id="edge42_Node000027_Node000027" title=" " alt="" coords="932,524,923,521,904,519,886,521,877,525,874,531,879,541,874,538,869,531,873,522,885,516,904,513,925,516,937,525"/>
+<area shape="poly" id="edge59_Node000028_Node000028" title=" " alt="" coords="1250,348,1244,345,1231,343,1218,345,1211,349,1209,355,1213,365,1208,362,1204,355,1207,346,1216,340,1231,337,1246,340,1256,349"/>
+<area shape="rect" id="Node000029" href="$affichage__ftxui_8cpp.html#a2ee98ba8d7f42565fec5d781af54134d" title="Affiche la grille de jeu avec FTXUI." alt="" coords="1014,364,1136,391"/>
+<area shape="poly" id="edge47_Node000028_Node000029" title=" " alt="" coords="1166,378,1137,380,1136,375,1171,377"/>
+<area shape="poly" id="edge48_Node000029_Node000002" title=" " alt="" coords="1010,396,952,417,951,412,1016,395"/>
+<area shape="poly" id="edge49_Node000029_Node000029" title=" " alt="" coords="1100,348,1092,345,1075,343,1059,345,1051,349,1049,355,1053,365,1048,363,1043,355,1047,346,1058,340,1075,337,1094,340,1105,349"/>
+<area shape="rect" id="Node000030" href="$affichage__ftxui_8h.html#a7453c27b087d6cbad4e84f6db1bf766d" title="Menu interactif FTXUI." alt="" coords="863,131,945,157"/>
+<area shape="poly" id="edge50_Node000029_Node000030" title=" " alt="" coords="1052,351,914,160,916,155,1058,351"/>
+<area shape="poly" id="edge54_Node000030_Node000030" title=" " alt="" coords="932,115,923,112,904,109,886,111,877,116,874,121,879,131,874,130,869,122,873,112,885,106,904,104,925,107,937,115"/>
+<area shape="rect" id="Node000008" href="$menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="672,5,770,32"/>
+<area shape="poly" id="edge51_Node000030_Node000008" title=" " alt="" coords="878,119,841,83,792,46,770,35,770,30,795,42,844,79,883,119"/>
+<area shape="rect" id="Node000031" href="$main_8cpp.html#ae81cf6c69b3c8c56b4112d68775138b9" title="Choix du mode d&#39;affichage au demarrage." alt="" coords="648,80,794,107"/>
+<area shape="poly" id="edge52_Node000030_Node000031" title=" " alt="" coords="845,129,772,110,771,105,850,128"/>
+<area shape="rect" id="Node000032" href="$affichage__ftxui_8cpp.html#a176b2a9e65db29a5fba5e4ea19ea5e4e" title="Menu interactif FTXUI (voir affichage_ftxui.h)." alt="" coords="680,131,762,157"/>
+<area shape="poly" id="edge55_Node000030_Node000032" title=" " alt="" coords="845,145,763,147,762,141,850,143"/>
+<area shape="rect" id="Node000009" href="$menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="487,136,591,163"/>
+<area shape="poly" id="edge56_Node000030_Node000009" title=" " alt="" coords="845,160,794,172,721,177,648,172,593,163,591,158,649,167,721,172,793,167,850,158"/>
+<area shape="poly" id="edge53_Node000031_Node000031" title=" " alt="" coords="751,65,741,61,721,59,702,61,692,65,690,71,695,80,690,79,684,71,688,62,701,55,721,53,743,56,756,64"/>
+<area shape="poly" id="edge57_Node000009_Node000006" title=" " alt="" coords="469,154,425,162,374,174,324,194,278,222,255,245,234,272,203,330,183,385,172,426,167,424,177,384,198,328,230,269,251,242,275,218,321,189,373,169,424,156,474,151"/>
+<area shape="poly" id="edge58_Node000009_Node000009" title=" " alt="" coords="569,121,559,117,539,115,520,117,510,121,508,127,513,136,508,135,503,127,506,118,519,111,539,109,561,112,574,120"/>
 </map>

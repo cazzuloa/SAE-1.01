@@ -1,0 +1,13 @@
+<map id="perdreVie" name="perdreVie">
+<area shape="rect" id="Node000001" title="Retire une vie au joueur et le replace sur une case libre proche de sa case de depart." alt="" coords="5,67,82,93"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="18,67,14,58,17,48,27,42,44,40,61,43,72,51,66,52,59,48,43,45,29,47,21,52,19,58,23,66"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html#a7f015442bdb8e1f215fbede418f5eb6b" title="Cherche la case vide la plus proche pour reapparaitre." alt="" coords="130,67,246,93"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="82,77,117,79,112,81,83,83"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="162,65,158,58,161,48,171,42,188,40,205,43,216,52,211,51,204,48,188,45,173,47,165,52,163,58,167,67"/>
+<area shape="rect" id="Node000003" href="$jeu_8cpp.html#ad34c5b4959446205d55aa4465f4a0aa2" title="Vrai si la case est vide (aucun mur, objet, garde ou joueur)." alt="" coords="294,29,426,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="246,65,283,59,278,60,247,70"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html#a284ed277e2a3bcfb2221eab4f6c64a11" title="Vrai si un garde est sur une case voisine (4 directions)." alt="" coords="308,104,412,131"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="247,90,295,103,290,103,246,95"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="330,28,325,21,329,11,341,5,360,3,381,5,393,14,388,14,379,10,360,8,342,10,333,15,331,20,335,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="330,102,325,95,329,86,341,80,360,77,381,80,393,89,388,88,379,85,360,83,342,85,333,89,331,95,335,105"/>
+</map>

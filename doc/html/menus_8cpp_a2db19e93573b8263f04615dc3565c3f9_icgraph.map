@@ -1,0 +1,6 @@
+<map id="afficherBordMenu" name="afficherBordMenu">
+<area shape="rect" id="Node000001" title="Affiche la ligne de bordure du cadre des menus." alt="" coords="152,29,274,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="238,14,230,10,213,8,197,10,188,15,186,20,190,30,185,28,181,21,184,11,195,5,213,3,232,5,243,15"/>
+<area shape="rect" id="Node000002" href="$menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="5,29,104,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="133,43,104,45,104,40,139,42"/>
+</map>

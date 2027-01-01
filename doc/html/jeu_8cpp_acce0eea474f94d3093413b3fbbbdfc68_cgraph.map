@@ -1,0 +1,7 @@
+<map id="calculerScore" name="calculerScore">
+<area shape="rect" id="Node000001" title="Calcule les points d&#39;un niveau (issue 31, calcul en entiers)." alt="" coords="5,29,106,56"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="28,29,24,21,27,11,38,5,56,3,74,5,86,14,80,14,73,10,55,8,39,10,31,15,29,20,33,29"/>
+<area shape="rect" id="Node000002" href="$affichage_8h.html#a9c247131d351f15dc909148cd190c9b1" title="Affiche un message dans le mode d&#39;affichage actif." alt="" coords="154,29,270,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,40,141,42,135,43,106,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="185,28,180,21,183,11,194,5,212,3,231,5,242,15,237,14,229,10,212,8,196,10,187,15,185,20,189,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="afficherHudFtxui" name="afficherHudFtxui">
+<area shape="rect" id="Node000001" title="Affiche le HUD solo avec FTXUI." alt="" coords="5,29,122,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,29,33,21,36,11,47,5,64,3,82,5,93,14,87,14,80,10,63,8,48,10,40,14,38,20,42,29"/>
+<area shape="rect" id="Node000002" href="$affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="170,29,256,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="122,40,157,42,152,43,122,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="187,28,182,21,185,11,196,5,213,3,231,5,242,15,237,14,229,10,213,8,198,10,189,14,188,20,192,30"/>
+</map>

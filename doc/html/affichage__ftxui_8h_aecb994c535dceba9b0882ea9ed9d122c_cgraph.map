@@ -1,0 +1,7 @@
+<map id="afficherHudCoopFtxui" name="afficherHudCoopFtxui">
+<area shape="rect" id="Node000001" title="Affiche le HUD du mode coop avec FTXUI." alt="" coords="5,29,153,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="50,29,45,21,49,11,60,5,79,3,99,5,111,14,105,14,97,10,79,8,62,10,53,15,51,20,55,29"/>
+<area shape="rect" id="Node000002" href="$affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="201,29,287,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="153,40,188,43,182,43,153,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="215,28,210,21,214,11,225,5,244,3,264,5,276,15,270,14,262,10,244,8,227,10,218,15,216,20,220,30"/>
+</map>

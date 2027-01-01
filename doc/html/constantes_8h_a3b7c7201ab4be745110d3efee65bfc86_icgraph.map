@@ -1,4 +1,34 @@
 <map id="kBleu" name="kBleu">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,60,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="39,14,37,10,32,8,28,9,26,13,27,29,21,29,21,12,25,5,33,3,40,6,45,14"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="677,217,731,244"/>
+<area shape="poly" id="edge20_Node000001_Node000001" title=" " alt="" coords="723,202,717,198,704,196,692,198,685,202,684,208,687,218,682,216,678,208,681,199,690,193,704,191,719,193,728,203"/>
+<area shape="rect" id="Node000002" href="$affichage__ftxui_8cpp.html#a190aa446608e3f5ba1c3c08a4b9d18bf" title="Convertit un code de couleur VT100 (constantes.h) en couleur FTXUI." alt="" coords="536,217,629,244"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="658,231,630,233,629,228,664,230"/>
+<area shape="poly" id="edge19_Node000002_Node000002" title=" " alt="" coords="601,202,595,198,582,196,570,198,564,202,562,208,566,218,561,216,557,208,560,199,568,193,583,191,598,193,607,202"/>
+<area shape="rect" id="Node000003" href="$affichage__ftxui_8cpp.html#a2ee98ba8d7f42565fec5d781af54134d" title="Affiche la grille de jeu avec FTXUI." alt="" coords="366,217,488,244"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="518,231,489,233,488,228,523,230"/>
+<area shape="poly" id="edge10_Node000003_Node000003" title=" " alt="" coords="452,202,444,198,427,196,411,198,403,203,401,208,405,218,400,216,395,209,399,199,410,193,427,191,446,193,457,202"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a" title="Affiche une matrice 2D (la grille de jeu) dans le terminal." alt="" coords="199,117,318,144"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="387,210,282,147,283,142,392,208"/>
+<area shape="rect" id="Node000025" href="$affichage__ftxui_8h.html#a7453c27b087d6cbad4e84f6db1bf766d" title="Menu interactif FTXUI." alt="" coords="217,280,300,307"/>
+<area shape="poly" id="edge11_Node000003_Node000025" title=" " alt="" coords="372,251,297,282,295,277,377,249"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="286,103,277,98,258,96,241,98,232,103,229,108,234,117,229,117,224,109,228,99,239,93,258,91,279,93,291,102"/>
+<area shape="rect" id="Node000005" href="$jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="38,5,118,32"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="230,108,194,77,149,46,119,32,118,27,152,42,197,73,236,106"/>
+<area shape="rect" id="Node000006" href="$coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="22,80,134,107"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="181,117,135,107,133,102,186,114"/>
+<area shape="rect" id="Node000015" href="$affichage_8h.html#a28d9b0967afc5f91599e5eff15d67a71" title="Affiche une question et lit une ligne dans le mode d&#39;affichage actif." alt="" coords="43,155,113,181"/>
+<area shape="poly" id="edge8_Node000004_Node000015" title=" " alt="" coords="182,148,114,163,112,159,185,144"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="107,66,98,61,78,59,59,61,49,65,47,71,52,79,47,80,42,71,45,62,58,55,78,53,100,56,112,64"/>
+<area shape="poly" id="edge9_Node000015_Node000015" title=" " alt="" coords="107,140,98,136,78,133,59,135,49,140,47,145,52,154,47,155,42,146,45,136,58,130,78,128,100,131,112,138"/>
+<area shape="poly" id="edge15_Node000025_Node000025" title=" " alt="" coords="286,265,277,261,258,259,241,261,232,265,229,271,234,280,229,279,224,271,228,262,239,256,258,253,279,256,291,265"/>
+<area shape="rect" id="Node000010" href="$menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="29,205,127,232"/>
+<area shape="poly" id="edge12_Node000025_Node000010" title=" " alt="" coords="213,274,150,246,121,235,120,230,152,242,218,272"/>
+<area shape="rect" id="Node000026" href="$main_8cpp.html#ae81cf6c69b3c8c56b4112d68775138b9" title="Choix du mode d&#39;affichage au demarrage." alt="" coords="5,280,151,307"/>
+<area shape="poly" id="edge13_Node000025_Node000026" title=" " alt="" coords="199,295,152,296,151,291,204,292"/>
+<area shape="rect" id="Node000027" href="$affichage__ftxui_8cpp.html#a176b2a9e65db29a5fba5e4ea19ea5e4e" title="Menu interactif FTXUI (voir affichage_ftxui.h)." alt="" coords="37,331,119,357"/>
+<area shape="poly" id="edge16_Node000025_Node000027" title=" " alt="" coords="200,311,120,335,118,330,204,307"/>
+<area shape="rect" id="Node000011" href="$menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="26,405,130,432"/>
+<area shape="poly" id="edge17_Node000025_Node000011" title=" " alt="" coords="228,315,152,372,101,407,98,403,149,367,223,317"/>
+<area shape="poly" id="edge14_Node000026_Node000026" title=" " alt="" coords="107,266,98,261,78,259,59,261,49,265,47,271,52,279,47,280,42,271,45,262,58,255,78,253,100,256,112,264"/>
+<area shape="poly" id="edge18_Node000011_Node000011" title=" " alt="" coords="107,390,98,386,78,384,59,386,49,391,47,396,52,405,47,405,42,397,45,387,58,381,78,379,100,381,113,390"/>
 </map>

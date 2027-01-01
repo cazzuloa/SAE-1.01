@@ -1,0 +1,813 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SAE 1.01 - Jeu de labyrinthe: Référence du fichier include/affichage_ftxui.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SAE 1.01 - Jeu de labyrinthe<span id="projectnumber">&#160;Prog13</span>
+   </div>
+   <div id="projectbrief">Jeu de labyrinthe modulaire (R1.01 Init Dev)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('affichage__ftxui_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier affichage_ftxui.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="type_8h_source.html">type.h</a>&quot;</code><br />
+<code>#include &quot;ftxui/dom/elements.hpp&quot;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de affichage_ftxui.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h__incl.png" border="0" usemap="#ainclude_2affichage__ftxui_8h" loading="lazy" alt=""/></div>
+<map name="ainclude_2affichage__ftxui_8h" id="ainclude_2affichage__ftxui_8h">
+<area shape="rect" title=" " alt="" coords="166,5,328,32"/>
+<area shape="rect" href="type_8h.html" title=" " alt="" coords="118,80,176,107"/>
+<area shape="poly" title=" " alt="" coords="227,34,178,73,175,68,231,31"/>
+<area shape="rect" title=" " alt="" coords="112,229,166,256"/>
+<area shape="poly" title=" " alt="" coords="252,30,260,60,265,99,263,142,258,163,249,183,236,200,219,214,181,232,179,227,216,209,232,196,245,180,253,161,258,141,260,100,255,61,250,35"/>
+<area shape="rect" title=" " alt="" coords="177,155,234,181"/>
+<area shape="poly" title=" " alt="" coords="245,31,216,141,211,138,241,34"/>
+<area shape="rect" title=" " alt="" coords="310,80,467,107"/>
+<area shape="poly" title=" " alt="" coords="272,30,353,72,347,73,271,35"/>
+<area shape="rect" href="constantes_8h.html" title=" " alt="" coords="5,155,102,181"/>
+<area shape="poly" title=" " alt="" coords="129,109,83,147,80,143,132,105"/>
+<area shape="poly" title=" " alt="" coords="148,106,143,215,138,213,144,109"/>
+<area shape="poly" title=" " alt="" coords="158,105,188,142,183,143,156,110"/>
+<area shape="rect" title=" " alt="" coords="30,229,77,256"/>
+<area shape="poly" title=" " alt="" coords="55,180,56,214,51,213,52,184"/>
+<area shape="poly" title=" " alt="" coords="69,179,115,218,110,220,67,184"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h__dep__incl.png" border="0" usemap="#ainclude_2affichage__ftxui_8hdep" loading="lazy" alt=""/></div>
+<map name="ainclude_2affichage__ftxui_8hdep" id="ainclude_2affichage__ftxui_8hdep">
+<area shape="rect" title=" " alt="" coords="218,5,380,32"/>
+<area shape="rect" href="affichage_8cpp.html" title=" " alt="" coords="5,80,126,107"/>
+<area shape="poly" title=" " alt="" coords="245,39,107,82,106,77,243,34"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html" title=" " alt="" coords="149,80,302,107"/>
+<area shape="poly" title=" " alt="" coords="278,42,240,82,237,77,273,44"/>
+<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="325,80,422,107"/>
+<area shape="poly" title=" " alt="" coords="324,40,363,80,358,79,322,45"/>
+<area shape="rect" href="menus_8cpp.html" title=" " alt="" coords="445,80,552,107"/>
+<area shape="poly" title=" " alt="" coords="348,35,466,79,461,80,347,40"/>
+</map>
+</div>
+</div>
+<p><a href="affichage__ftxui_8h_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a9494dd3c2f2832ccd11b3cf450d10369" id="r_a9494dd3c2f2832ccd11b3cf450d10369"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9494dd3c2f2832ccd11b3cf450d10369">renderFtxui</a> (ftxui::Element element)</td></tr>
+<tr class="memdesc:a9494dd3c2f2832ccd11b3cf450d10369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Affiche un element FTXUI a la taille de l'element (et du terminal).  <br /></td></tr>
+<tr class="memitem:a7453c27b087d6cbad4e84f6db1bf766d" id="r_a7453c27b087d6cbad4e84f6db1bf766d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7453c27b087d6cbad4e84f6db1bf766d">menuFtxui</a> (const std::string &amp;titre, const std::vector&lt; std::string &gt; &amp;items, unsigned selection=0)</td></tr>
+<tr class="memdesc:a7453c27b087d6cbad4e84f6db1bf766d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Menu interactif FTXUI.  <br /></td></tr>
+<tr class="memitem:a91fabc4f09278415f384f15c1578d6c8" id="r_a91fabc4f09278415f384f15c1578d6c8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a91fabc4f09278415f384f15c1578d6c8">afficherGrilleFtxui</a> (const <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;mat, const <a class="el" href="structparametres.html">parametres</a> &amp;params, const <a class="el" href="structposition.html">position</a> &amp;posJoueur=<a class="el" href="structposition.html">position</a>{0, 0}, unsigned rayon=0)</td></tr>
+<tr class="memdesc:a91fabc4f09278415f384f15c1578d6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Affiche la grille de jeu avec FTXUI.  <br /></td></tr>
+<tr class="memitem:ad90286014b9e5e5b20659bb5bc050591" id="r_ad90286014b9e5e5b20659bb5bc050591"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad90286014b9e5e5b20659bb5bc050591">afficherHudFtxui</a> (unsigned nbCoups, unsigned nbVies, bool aLaCle, bool estNuit)</td></tr>
+<tr class="memdesc:ad90286014b9e5e5b20659bb5bc050591"><td class="mdescLeft">&#160;</td><td class="mdescRight">Affiche le HUD solo avec FTXUI.  <br /></td></tr>
+<tr class="memitem:aecb994c535dceba9b0882ea9ed9d122c" id="r_aecb994c535dceba9b0882ea9ed9d122c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aecb994c535dceba9b0882ea9ed9d122c">afficherHudCoopFtxui</a> (unsigned nbCoups, unsigned nbVies, bool portesOuvertes)</td></tr>
+<tr class="memdesc:aecb994c535dceba9b0882ea9ed9d122c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Affiche le HUD du mode coop avec FTXUI.  <br /></td></tr>
+<tr class="memitem:ac34d567bb6596798cb0f86d9f65475b4" id="r_ac34d567bb6596798cb0f86d9f65475b4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac34d567bb6596798cb0f86d9f65475b4">afficherTexteFtxui</a> (const std::string &amp;titre, const std::vector&lt; std::string &gt; &amp;lignes, bool cadre=true)</td></tr>
+<tr class="memdesc:ac34d567bb6596798cb0f86d9f65475b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Affiche un titre et des lignes de texte avec FTXUI.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="a91fabc4f09278415f384f15c1578d6c8" name="a91fabc4f09278415f384f15c1578d6c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91fabc4f09278415f384f15c1578d6c8">&#9670;&#160;</a></span>afficherGrilleFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficherGrilleFtxui </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="type_8h.html#a94e6d239e349522d48f5eaa814bc2350">matrice2D</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mat</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structparametres.html">parametres</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structposition.html">position</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>posJoueur</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>rayon</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Affiche la grille de jeu avec FTXUI. </p>
+<p>Affiche la grille de jeu avec FTXUI (voir <a class="el" href="affichage_8h.html">affichage.h</a>).</p>
+<p>Affiche la grille de jeu avec FTXUI. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_cgraph" id="aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_cgraph">
+<area shape="rect" title="Affiche la grille de jeu avec FTXUI." alt="" coords="5,253,128,280"/>
+<area shape="poly" title=" " alt="" coords="39,253,35,245,38,235,49,229,67,227,85,229,96,237,91,239,83,234,66,232,51,234,42,239,40,244,44,252"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a190aa446608e3f5ba1c3c08a4b9d18bf" title="Convertit un code de couleur VT100 (constantes.h) en couleur FTXUI." alt="" coords="176,216,268,243"/>
+<area shape="poly" title=" " alt="" coords="123,250,163,242,158,246,126,255"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="179,291,265,317"/>
+<area shape="poly" title=" " alt="" coords="124,278,166,289,161,291,125,283"/>
+<area shape="poly" title=" " alt="" coords="198,215,194,207,197,198,207,192,222,189,238,192,248,201,243,201,236,197,222,195,208,197,201,201,200,207,203,216"/>
+<area shape="rect" href="constantes_8h.html#a3b7c7201ab4be745110d3efee65bfc86" title=" " alt="" coords="328,29,382,56"/>
+<area shape="poly" title=" " alt="" coords="226,214,258,147,283,105,314,66,320,64,316,68,318,70,288,108,263,149,231,217"/>
+<area shape="rect" href="constantes_8h.html#ab50a66fb881221cd33e64c6bf96ee62c" title=" " alt="" coords="326,104,385,131"/>
+<area shape="poly" title=" " alt="" coords="235,214,270,180,314,141,321,138,317,142,318,145,273,183,238,218"/>
+<area shape="rect" href="constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653" title=" " alt="" coords="324,179,387,205"/>
+<area shape="poly" title=" " alt="" coords="267,214,311,204,306,206,270,219"/>
+<area shape="rect" href="constantes_8h.html#a160bba536ed3c49355d02a5fbab004d4" title=" " alt="" coords="316,253,394,280"/>
+<area shape="poly" title=" " alt="" coords="268,240,303,251,298,252,269,245"/>
+<area shape="rect" href="constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="322,328,388,355"/>
+<area shape="poly" title=" " alt="" coords="251,241,270,253,305,284,335,317,330,316,301,287,266,257,250,246"/>
+<area shape="rect" href="constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9" title=" " alt="" coords="330,403,381,429"/>
+<area shape="poly" title=" " alt="" coords="254,241,270,253,289,281,298,308,305,334,318,365,335,392,330,390,314,368,300,336,293,309,285,284,266,256,254,246"/>
+<area shape="poly" title=" " alt="" coords="331,29,328,21,330,11,340,5,355,3,372,5,381,14,376,14,370,10,355,8,342,10,335,14,333,20,337,29"/>
+<area shape="poly" title=" " alt="" coords="331,103,328,95,330,86,340,80,355,77,372,80,381,89,376,89,370,85,355,83,342,85,335,89,333,95,337,104"/>
+<area shape="poly" title=" " alt="" coords="331,178,328,170,330,161,340,154,355,152,372,155,381,163,376,163,370,160,355,157,342,159,335,164,333,170,337,179"/>
+<area shape="poly" title=" " alt="" coords="331,252,328,245,330,235,340,229,355,227,372,229,381,238,376,238,370,234,355,232,342,234,335,238,333,244,337,254"/>
+<area shape="poly" title=" " alt="" coords="332,327,328,319,330,310,340,304,355,301,372,304,381,313,376,312,370,309,355,307,342,309,335,313,333,319,336,329"/>
+<area shape="poly" title=" " alt="" coords="332,401,328,394,330,385,340,378,355,376,372,379,381,388,376,387,370,384,355,381,342,383,335,388,333,394,336,404"/>
+<area shape="poly" title=" " alt="" coords="198,290,194,282,197,273,207,266,222,264,238,267,248,275,243,275,236,272,222,269,208,271,201,276,200,282,203,291"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_icgraph" id="aaffichage__ftxui_8h_a91fabc4f09278415f384f15c1578d6c8_icgraph">
+<area shape="rect" title="Affiche la grille de jeu avec FTXUI." alt="" coords="913,361,1035,388"/>
+<area shape="poly" title=" " alt="" coords="1001,345,993,342,974,340,957,342,947,346,945,352,950,361,945,360,940,352,943,343,955,336,974,334,995,337,1007,346"/>
+<area shape="rect" href="affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a" title="Affiche une matrice 2D (la grille de jeu) dans le terminal." alt="" coords="746,229,865,256"/>
+<area shape="poly" title=" " alt="" coords="941,351,823,259,825,253,947,351"/>
+<area shape="rect" href="affichage__ftxui_8h.html#a7453c27b087d6cbad4e84f6db1bf766d" title="Menu interactif FTXUI." alt="" coords="764,532,846,558"/>
+<area shape="poly" title=" " alt="" coords="951,398,821,534,819,529,946,400"/>
+<area shape="poly" title=" " alt="" coords="833,214,824,210,805,208,788,210,779,214,776,220,781,229,776,228,771,220,775,211,786,204,805,202,826,205,838,214"/>
+<area shape="rect" href="jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="585,97,665,124"/>
+<area shape="poly" title=" " alt="" coords="781,216,745,177,696,138,666,123,665,118,699,133,748,173,787,217"/>
+<area shape="rect" href="coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="388,320,499,346"/>
+<area shape="poly" title=" " alt="" coords="732,261,500,322,498,317,736,259"/>
+<area shape="rect" href="affichage_8h.html#a28d9b0967afc5f91599e5eff15d67a71" title="Affiche une question et lit une ligne dans le mode d&#39;affichage actif." alt="" coords="590,172,660,198"/>
+<area shape="poly" title=" " alt="" coords="744,224,660,199,660,193,749,223"/>
+<area shape="poly" title=" " alt="" coords="473,305,463,301,443,298,424,300,414,305,412,310,417,320,412,319,406,311,410,301,423,295,443,293,465,296,478,304"/>
+<area shape="rect" href="coop_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="197,438,318,465"/>
+<area shape="poly" title=" " alt="" coords="406,357,281,440,278,436,410,353"/>
+<area shape="poly" title=" " alt="" coords="288,423,278,419,257,417,238,419,228,424,225,429,230,438,225,438,220,430,224,420,237,414,257,412,280,414,293,423"/>
+<area shape="rect" href="menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="5,326,133,353"/>
+<area shape="poly" title=" " alt="" coords="218,431,93,356,93,351,222,429"/>
+<area shape="poly" title=" " alt="" coords="100,312,90,307,69,305,49,307,39,312,36,317,42,325,36,327,31,318,35,308,48,302,69,300,92,302,105,310"/>
+<area shape="poly" title=" " alt="" coords="585,163,550,138,536,121,528,105,519,92,503,79,416,34,377,19,340,10,302,9,264,15,225,30,182,55,151,83,126,118,107,157,93,197,78,273,73,327,68,326,72,272,88,196,102,155,121,115,147,80,179,51,222,25,263,10,302,3,340,5,379,14,419,29,506,75,523,88,532,103,541,118,554,134,591,163"/>
+<area shape="poly" title=" " alt="" coords="654,157,645,153,625,150,606,152,596,157,594,162,599,172,594,171,589,163,592,153,605,147,625,145,647,148,660,156"/>
+<area shape="rect" href="jeu_8cpp.html#ab5877bb4066f8a285f93b3be0586231b" title="Demande un pseudo valide au debut de la partie." alt="" coords="382,214,504,241"/>
+<area shape="poly" title=" " alt="" coords="573,198,504,216,502,211,578,195"/>
+<area shape="rect" href="modes_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie complète (labyrinthe aléatoire)." alt="" coords="212,89,302,116"/>
+<area shape="poly" title=" " alt="" coords="573,176,303,115,303,110,577,172"/>
+<area shape="rect" href="affichage_8cpp.html#a48707ca6994203b399fa35fcb3f1621b" title=" " alt="" coords="408,89,478,116"/>
+<area shape="poly" title=" " alt="" coords="577,166,475,119,474,114,583,164"/>
+<area shape="poly" title=" " alt="" coords="413,250,384,285,369,317,362,345,355,373,336,404,314,425,290,440,287,436,311,420,332,401,350,371,357,343,363,315,380,282,410,253"/>
+<area shape="poly" title=" " alt="" coords="473,199,463,195,443,193,424,195,414,200,412,205,417,214,412,214,406,206,410,196,423,190,443,188,465,190,478,199"/>
+<area shape="poly" title=" " alt="" coords="414,204,333,130,304,116,302,111,335,125,419,203"/>
+<area shape="rect" href="modes_8cpp.html#af54ea20d3f7e65961ccad49d285650ad" title="Lance une partie en mode campagne." alt="" coords="181,289,334,316"/>
+<area shape="poly" title=" " alt="" coords="392,249,294,291,291,286,396,245"/>
+<area shape="rect" href="modes_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="193,140,322,166"/>
+<area shape="poly" title=" " alt="" coords="398,208,333,181,304,169,302,164,335,176,403,206"/>
+<area shape="rect" href="modes_8cpp.html#af941dafe608ba75762c09c3a67f26a9a" title="Lance le mode Infernale : labyrinthes croissants, vies conservees et points cumules jusqu&#39;a la defait..." alt="" coords="187,364,328,390"/>
+<area shape="poly" title=" " alt="" coords="414,254,336,330,284,365,280,361,332,326,418,250"/>
+<area shape="rect" href="jeu_8h.html#ad2c14c6dcd4c01acfc64d2a65dc848ac" title="Vrai si le pseudo est utilisable : ni vide, ni avec des espaces." alt="" coords="208,214,306,241"/>
+<area shape="poly" title=" " alt="" coords="364,238,308,238,306,233,369,235"/>
+<area shape="poly" title=" " alt="" coords="196,119,182,130,160,152,140,178,109,235,88,288,76,327,71,325,83,286,104,233,135,176,156,149,179,126,199,115"/>
+<area shape="poly" title=" " alt="" coords="288,75,278,70,257,68,238,70,228,74,225,80,230,88,225,89,220,80,224,71,237,64,257,62,280,65,293,73"/>
+<area shape="poly" title=" " alt="" coords="170,321,134,329,131,325,174,317"/>
+<area shape="poly" title=" " alt="" coords="288,274,278,270,257,268,238,270,228,274,225,280,230,288,225,289,220,280,224,271,237,264,257,262,280,265,293,273"/>
+<area shape="poly" title=" " alt="" coords="170,361,134,355,132,350,174,359"/>
+<area shape="poly" title=" " alt="" coords="288,349,278,345,257,342,238,344,228,349,225,354,230,363,225,363,220,355,224,345,237,339,257,337,280,340,293,348"/>
+<area shape="poly" title=" " alt="" coords="321,217,384,218,379,220,323,221"/>
+<area shape="poly" title=" " alt="" coords="288,200,278,195,257,193,238,195,228,200,225,205,230,214,225,214,220,206,224,196,237,190,257,188,280,190,293,198"/>
+<area shape="poly" title=" " alt="" coords="833,516,824,513,805,510,788,512,779,517,776,522,781,532,776,530,771,523,775,513,786,507,805,505,826,508,838,517"/>
+<area shape="rect" href="menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="576,633,674,660"/>
+<area shape="poly" title=" " alt="" coords="778,567,741,597,699,623,672,635,671,630,696,619,738,593,773,569"/>
+<area shape="rect" href="main_8cpp.html#ae81cf6c69b3c8c56b4112d68775138b9" title="Choix du mode d&#39;affichage au demarrage." alt="" coords="552,532,698,558"/>
+<area shape="poly" title=" " alt="" coords="746,545,698,548,698,542,751,545"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a176b2a9e65db29a5fba5e4ea19ea5e4e" title="Menu interactif FTXUI (voir affichage_ftxui.h)." alt="" coords="584,582,666,609"/>
+<area shape="poly" title=" " alt="" coords="752,560,667,587,666,582,746,561"/>
+<area shape="rect" href="menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="391,457,495,484"/>
+<area shape="poly" title=" " alt="" coords="764,524,733,511,697,498,644,487,590,479,496,473,496,468,591,474,645,481,698,493,735,506,769,524"/>
+<area shape="poly" title=" " alt="" coords="654,516,645,513,625,510,606,512,596,517,594,522,599,532,594,530,589,523,592,513,605,507,625,505,647,508,660,517"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="418,532,468,558"/>
+<area shape="poly" title=" " alt="" coords="534,545,468,548,468,542,539,545"/>
+<area shape="poly" title=" " alt="" coords="475,521,473,518,468,514,443,510,423,513,413,518,412,524,421,535,416,534,407,526,409,515,421,508,443,505,470,509,478,515,480,523"/>
+<area shape="poly" title=" " alt="" coords="376,488,333,497,282,500,229,495,179,479,141,453,111,418,88,383,76,356,76,351,93,380,115,415,145,449,182,475,230,490,282,495,332,492,381,487"/>
+<area shape="poly" title=" " alt="" coords="473,442,463,438,443,436,424,438,414,442,412,448,417,457,412,456,406,448,410,439,423,432,443,430,465,433,478,442"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aecb994c535dceba9b0882ea9ed9d122c" name="aecb994c535dceba9b0882ea9ed9d122c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecb994c535dceba9b0882ea9ed9d122c">&#9670;&#160;</a></span>afficherHudCoopFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficherHudCoopFtxui </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbCoups</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbVies</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>portesOuvertes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Affiche le HUD du mode coop avec FTXUI. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_cgraph" id="aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_cgraph">
+<area shape="rect" title="Affiche le HUD du mode coop avec FTXUI." alt="" coords="5,29,153,56"/>
+<area shape="poly" title=" " alt="" coords="50,29,45,21,49,11,60,5,79,3,99,5,111,14,105,14,97,10,79,8,62,10,53,15,51,20,55,29"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="201,29,287,56"/>
+<area shape="poly" title=" " alt="" coords="153,40,188,43,182,43,153,45"/>
+<area shape="poly" title=" " alt="" coords="215,28,210,21,214,11,225,5,244,3,264,5,276,15,270,14,262,10,244,8,227,10,218,15,216,20,220,30"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_icgraph" id="aaffichage__ftxui_8h_aecb994c535dceba9b0882ea9ed9d122c_icgraph">
+<area shape="rect" title="Affiche le HUD du mode coop avec FTXUI." alt="" coords="872,119,1020,145"/>
+<area shape="poly" title=" " alt="" coords="976,103,966,100,946,97,927,99,917,104,914,109,919,119,914,117,909,110,913,100,925,94,946,92,968,95,981,104"/>
+<area shape="rect" href="affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="700,119,824,145"/>
+<area shape="poly" title=" " alt="" coords="854,132,825,135,824,129,859,132"/>
+<area shape="poly" title=" " alt="" coords="789,103,780,100,762,97,745,99,736,104,734,109,738,119,733,117,728,110,732,100,744,94,762,92,782,95,794,104"/>
+<area shape="rect" href="affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="547,69,646,96"/>
+<area shape="poly" title=" " alt="" coords="698,114,644,99,644,94,703,114"/>
+<area shape="rect" href="coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="541,156,652,183"/>
+<area shape="poly" title=" " alt="" coords="688,149,653,159,652,154,683,150"/>
+<area shape="poly" title=" " alt="" coords="623,54,614,50,596,48,579,50,570,55,568,60,573,70,568,68,563,61,566,51,578,45,596,43,616,45,628,54"/>
+<area shape="rect" href="affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="383,5,481,32"/>
+<area shape="poly" title=" " alt="" coords="543,63,468,35,469,30,548,63"/>
+<area shape="rect" href="jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="389,56,475,83"/>
+<area shape="poly" title=" " alt="" coords="529,78,476,75,475,70,535,77"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="103,144,148,171"/>
+<area shape="poly" title=" " alt="" coords="532,95,196,148,149,156,148,151,196,143,532,90"/>
+<area shape="poly" title=" " alt="" coords="139,128,135,125,125,123,116,124,111,129,110,135,113,144,108,143,105,135,107,126,114,120,125,117,137,120,145,129"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,144,55,171"/>
+<area shape="poly" title=" " alt="" coords="85,159,56,160,55,155,89,156"/>
+<area shape="poly" title=" " alt="" coords="44,129,39,125,30,123,21,124,16,129,15,135,17,143,12,144,9,135,11,126,19,120,30,117,42,120,49,128"/>
+<area shape="poly" title=" " alt="" coords="623,140,614,137,596,135,579,137,570,141,568,147,573,157,568,154,563,147,566,138,578,132,596,129,616,132,628,141"/>
+<area shape="rect" href="coop_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="371,181,493,208"/>
+<area shape="poly" title=" " alt="" coords="528,180,493,188,493,183,523,181"/>
+<area shape="poly" title=" " alt="" coords="458,166,450,162,432,160,415,162,406,167,404,172,408,182,404,180,399,173,402,163,414,157,432,155,452,157,464,167"/>
+<area shape="rect" href="menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="196,181,323,208"/>
+<area shape="poly" title=" " alt="" coords="353,195,324,197,324,192,358,195"/>
+<area shape="poly" title=" " alt="" coords="192,177,148,166,149,161,197,176"/>
+<area shape="poly" title=" " alt="" coords="281,165,274,162,260,160,246,162,239,166,237,172,241,182,236,180,232,173,235,163,244,157,260,155,276,157,286,167"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad90286014b9e5e5b20659bb5bc050591" name="ad90286014b9e5e5b20659bb5bc050591"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad90286014b9e5e5b20659bb5bc050591">&#9670;&#160;</a></span>afficherHudFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficherHudFtxui </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbCoups</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>nbVies</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>aLaCle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>estNuit</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Affiche le HUD solo avec FTXUI. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_cgraph" id="aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_cgraph">
+<area shape="rect" title="Affiche le HUD solo avec FTXUI." alt="" coords="5,29,122,56"/>
+<area shape="poly" title=" " alt="" coords="37,29,33,21,36,11,47,5,64,3,82,5,93,14,87,14,80,10,63,8,48,10,40,14,38,20,42,29"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="170,29,256,56"/>
+<area shape="poly" title=" " alt="" coords="122,40,157,42,152,43,122,45"/>
+<area shape="poly" title=" " alt="" coords="187,28,182,21,185,11,196,5,213,3,231,5,242,15,237,14,229,10,213,8,198,10,189,14,188,20,192,30"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_icgraph" id="aaffichage__ftxui_8h_ad90286014b9e5e5b20659bb5bc050591_icgraph">
+<area shape="rect" title="Affiche le HUD solo avec FTXUI." alt="" coords="537,81,653,108"/>
+<area shape="poly" title=" " alt="" coords="619,66,612,62,595,60,579,62,571,66,569,72,573,82,568,80,564,73,567,63,578,57,595,55,613,57,624,67"/>
+<area shape="rect" href="affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="395,81,489,108"/>
+<area shape="poly" title=" " alt="" coords="518,95,489,97,489,92,524,94"/>
+<area shape="poly" title=" " alt="" coords="465,66,458,62,442,60,427,62,420,66,418,72,422,82,417,80,412,73,415,63,426,57,442,55,460,57,470,67"/>
+<area shape="rect" href="affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="249,56,347,83"/>
+<area shape="poly" title=" " alt="" coords="377,84,348,81,348,75,383,84"/>
+<area shape="rect" href="jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="258,107,338,133"/>
+<area shape="poly" title=" " alt="" coords="383,105,339,116,339,110,377,106"/>
+<area shape="poly" title=" " alt="" coords="321,40,314,37,298,35,284,37,276,41,274,47,278,56,273,55,269,47,272,38,282,32,298,29,316,32,326,41"/>
+<area shape="rect" href="affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="103,5,201,32"/>
+<area shape="poly" title=" " alt="" coords="240,51,193,35,193,30,246,50"/>
+<area shape="rect" href="jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="109,56,195,83"/>
+<area shape="poly" title=" " alt="" coords="231,70,196,72,195,67,236,69"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="129,131,174,157"/>
+<area shape="poly" title=" " alt="" coords="259,90,176,135,174,130,254,91"/>
+<area shape="poly" title=" " alt="" coords="171,115,165,112,152,109,140,111,133,116,132,122,135,131,130,129,126,122,129,113,138,106,152,104,167,107,176,116"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,131,55,157"/>
+<area shape="poly" title=" " alt="" coords="112,146,55,147,55,141,115,142"/>
+<area shape="poly" title=" " alt="" coords="49,116,43,112,30,109,18,111,11,116,10,122,13,130,8,131,5,122,7,113,16,106,30,104,45,107,54,115"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac34d567bb6596798cb0f86d9f65475b4" name="ac34d567bb6596798cb0f86d9f65475b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac34d567bb6596798cb0f86d9f65475b4">&#9670;&#160;</a></span>afficherTexteFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void afficherTexteFtxui </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>titre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lignes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>cadre</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Affiche un titre et des lignes de texte avec FTXUI. </p>
+<p>Utilise pour la banniere, les regles, le lore, le Top 10 et les messages. </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_cgraph" id="aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_cgraph">
+<area shape="rect" title="Affiche un titre et des lignes de texte avec FTXUI." alt="" coords="5,29,130,56"/>
+<area shape="poly" title=" " alt="" coords="45,29,42,20,44,11,53,5,68,3,83,5,92,14,87,14,81,10,67,8,55,10,49,14,47,20,50,29"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_icgraph" id="aaffichage__ftxui_8h_ac34d567bb6596798cb0f86d9f65475b4_icgraph">
+<area shape="rect" title="Affiche un titre et des lignes de texte avec FTXUI." alt="" coords="1180,232,1304,259"/>
+<area shape="poly" title=" " alt="" coords="1271,217,1262,213,1242,211,1223,213,1213,217,1211,223,1216,232,1211,231,1205,223,1209,214,1222,207,1242,205,1263,208,1276,217"/>
+<area shape="rect" href="affichage_8cpp.html#ae43f22944504c82069f72193265b6732" title=" " alt="" coords="829,55,917,81"/>
+<area shape="poly" title=" " alt="" coords="1223,218,1185,169,1160,142,1130,121,1076,97,1019,82,964,74,918,71,917,65,964,69,1020,77,1078,92,1133,116,1163,138,1189,165,1228,219"/>
+<area shape="rect" href="affichage_8cpp.html#ad3002602b89fab0aad9596c3722e014c" title=" " alt="" coords="1003,131,1120,157"/>
+<area shape="poly" title=" " alt="" coords="1206,223,1130,178,1095,161,1095,155,1133,174,1211,223"/>
+<area shape="rect" href="affichage_8cpp.html#a57577c6761f88a9329f66cba243791b7" title="Affiche les regles du jeu depuis le menu principal." alt="" coords="821,256,925,283"/>
+<area shape="poly" title=" " alt="" coords="1162,251,926,269,925,263,1167,250"/>
+<area shape="rect" href="affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="452,181,550,208"/>
+<area shape="poly" title=" " alt="" coords="1161,239,943,223,551,200,550,194,944,217,1167,238"/>
+<area shape="rect" href="affichage_8cpp.html#a0acf5ccabed2f569b4b0d1d0cdf1e989" title="Affiche une chaîne de caractères dans une couleur donnée." alt="" coords="991,357,1132,384"/>
+<area shape="poly" title=" " alt="" coords="1221,269,1182,310,1133,348,1109,359,1108,354,1130,343,1178,306,1216,272"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#ae004a296745183495ebb91b8604bf4d7" title="Affiche un titre et des lignes de texte avec FTXUI." alt="" coords="999,408,1124,435"/>
+<area shape="poly" title=" " alt="" coords="1229,271,1192,336,1165,369,1133,398,1113,410,1111,405,1130,394,1161,365,1187,333,1225,274"/>
+<area shape="rect" href="affichage_8cpp.html#a3ddfb4d0a7678bb01d4826711a39cf01" title="Affiche une pause simple : une touche pour continuer." alt="" coords="1008,307,1115,333"/>
+<area shape="poly" title=" " alt="" coords="1196,264,1097,309,1095,304,1191,266"/>
+<area shape="rect" href="affichage_8cpp.html#a48707ca6994203b399fa35fcb3f1621b" title=" " alt="" coords="1027,459,1096,485"/>
+<area shape="poly" title=" " alt="" coords="1234,272,1221,313,1200,360,1171,407,1133,449,1116,460,1097,467,1096,462,1114,455,1130,445,1166,404,1195,357,1216,311,1230,276"/>
+<area shape="rect" href="affichage_8cpp.html#adb104ad1f934545ff75df8ede28a234f" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="1021,29,1102,56"/>
+<area shape="poly" title=" " alt="" coords="1226,217,1189,149,1162,111,1130,77,1103,59,1103,54,1133,73,1166,107,1194,146,1231,218"/>
+<area shape="poly" title=" " alt="" coords="903,241,893,237,873,235,854,237,844,241,842,247,847,256,842,255,836,247,840,238,853,231,873,229,895,232,908,241"/>
+<area shape="rect" href="affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="641,307,740,333"/>
+<area shape="poly" title=" " alt="" coords="805,288,741,309,739,304,810,286"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="129,396,174,423"/>
+<area shape="poly" title=" " alt="" coords="803,267,720,268,626,273,518,284,434,295,352,315,250,352,207,374,173,398,169,394,204,369,248,347,350,310,433,290,517,279,625,268,720,263,809,265"/>
+<area shape="poly" title=" " alt="" coords="720,291,711,288,690,285,671,287,661,292,659,297,664,307,659,306,653,298,657,288,670,282,690,280,712,283,725,291"/>
+<area shape="poly" title=" " alt="" coords="653,298,523,211,523,206,658,297"/>
+<area shape="rect" href="jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="458,357,544,384"/>
+<area shape="poly" title=" " alt="" coords="624,338,545,362,544,357,629,336"/>
+<area shape="poly" title=" " alt="" coords="623,325,531,334,425,348,282,378,176,405,174,401,281,373,424,343,530,329,628,323"/>
+<area shape="poly" title=" " alt="" coords="171,381,165,377,152,375,140,377,133,381,132,387,135,396,130,395,126,387,129,378,138,372,152,369,167,372,176,380"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,396,55,423"/>
+<area shape="poly" title=" " alt="" coords="112,411,56,412,54,407,116,407"/>
+<area shape="poly" title=" " alt="" coords="49,382,43,377,30,375,18,377,11,381,10,387,13,395,8,396,5,387,7,378,16,372,30,369,45,372,54,380"/>
+<area shape="poly" title=" " alt="" coords="992,302,926,286,926,281,997,302"/>
+<area shape="poly" title=" " alt="" coords="990,321,740,323,739,317,995,319"/>
+<area shape="poly" title=" " alt="" coords="991,328,545,369,544,364,995,325"/>
+<area shape="poly" title=" " alt="" coords="1009,338,840,394,755,415,692,424,500,424,312,420,176,413,174,408,312,414,500,419,691,419,754,410,839,388,1004,339"/>
+<area shape="poly" title=" " alt="" coords="1091,291,1081,288,1061,285,1043,287,1033,292,1030,297,1035,307,1030,305,1025,298,1029,288,1041,282,1062,280,1083,283,1096,292"/>
+<area shape="rect" href="modes_8cpp.html#af941dafe608ba75762c09c3a67f26a9a" title="Lance le mode Infernale : labyrinthes croissants, vies conservees et points cumules jusqu&#39;a la defait..." alt="" coords="803,533,943,560"/>
+<area shape="poly" title=" " alt="" coords="998,340,993,347,975,369,965,390,958,413,946,441,886,535,882,531,941,439,953,411,960,388,970,366,989,343,994,343"/>
+<area shape="poly" title=" " alt="" coords="903,518,893,514,873,512,854,514,844,519,842,524,847,534,842,532,836,525,840,515,853,509,873,507,895,509,908,519"/>
+<area shape="rect" href="menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="249,496,376,523"/>
+<area shape="poly" title=" " alt="" coords="835,567,756,604,706,621,652,635,595,645,537,647,479,642,423,625,388,604,359,577,321,526,323,521,363,573,392,600,425,620,480,636,537,642,594,639,651,630,705,615,754,599,830,568"/>
+<area shape="rect" href="modes_8h.html#a93231633eb7d5add0e6d60185fa53d51" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="626,533,755,560"/>
+<area shape="poly" title=" " alt="" coords="785,547,756,549,755,544,790,546"/>
+<area shape="poly" title=" " alt="" coords="274,488,175,426,175,420,279,486"/>
+<area shape="poly" title=" " alt="" coords="338,481,330,477,313,475,296,477,287,481,285,487,290,496,285,495,280,487,283,478,295,472,313,469,332,472,344,481"/>
+<area shape="rect" href="menus_8h.html#af5d566ec1c2bfa51f42de37354bac0d4" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="103,496,201,523"/>
+<area shape="poly" title=" " alt="" coords="231,510,202,512,201,507,236,508"/>
+<area shape="poly" title=" " alt="" coords="171,481,165,477,152,475,140,477,133,481,132,487,135,496,130,495,126,487,129,478,138,472,152,469,167,472,176,481"/>
+<area shape="poly" title=" " alt="" coords="650,525,616,512,577,500,525,493,472,492,377,500,376,495,472,487,525,488,578,495,618,507,655,526"/>
+<area shape="poly" title=" " alt="" coords="720,518,711,514,690,512,671,514,661,519,659,524,664,534,659,532,653,525,657,515,670,509,690,507,712,509,725,518"/>
+<area shape="rect" href="modes_8cpp.html#af54ea20d3f7e65961ccad49d285650ad" title="Lance une partie en mode campagne." alt="" coords="424,533,578,560"/>
+<area shape="poly" title=" " alt="" coords="607,556,578,558,578,553,613,555"/>
+<area shape="rect" href="modes_8cpp.html#a15238407d692949b75a6f2ed25738e59" title="Lance une partie depuis un fichier de niveau YAML." alt="" coords="436,584,566,611"/>
+<area shape="poly" title=" " alt="" coords="626,564,554,586,553,581,620,565"/>
+<area shape="poly" title=" " alt="" coords="413,530,377,525,376,519,418,530"/>
+<area shape="poly" title=" " alt="" coords="593,535,628,538,623,538,593,540"/>
+<area shape="poly" title=" " alt="" coords="532,518,522,514,501,512,481,514,471,519,468,524,474,534,469,532,463,525,467,515,480,509,501,507,524,509,537,518"/>
+<area shape="poly" title=" " alt="" coords="1003,51,918,65,917,60,1008,49"/>
+<area shape="poly" title=" " alt="" coords="1091,14,1081,10,1061,8,1043,10,1033,15,1030,20,1035,30,1030,28,1025,21,1029,11,1041,5,1062,3,1083,5,1096,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7453c27b087d6cbad4e84f6db1bf766d" name="a7453c27b087d6cbad4e84f6db1bf766d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7453c27b087d6cbad4e84f6db1bf766d">&#9670;&#160;</a></span>menuFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int menuFtxui </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>titre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>items</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>selection</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Menu interactif FTXUI. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">titre</td><td>Titre affiche au-dessus du menu </td></tr>
+    <tr><td class="paramname">items</td><td>Liste des choix </td></tr>
+    <tr><td class="paramname">selection</td><td>Index selectionne au depart </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Numero du choix (1 a items.size()), 0 si Echap, Ctrl+D ou fin de flux </dd></dl>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_cgraph" id="aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_cgraph">
+<area shape="rect" title="Menu interactif FTXUI." alt="" coords="5,253,88,280"/>
+<area shape="poly" title=" " alt="" coords="20,253,16,245,19,235,29,229,47,227,65,229,76,237,71,239,63,234,46,232,31,234,23,238,21,244,25,252"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a2ee98ba8d7f42565fec5d781af54134d" title="Affiche la grille de jeu avec FTXUI." alt="" coords="136,253,258,280"/>
+<area shape="poly" title=" " alt="" coords="87,264,122,265,118,268,89,269"/>
+<area shape="poly" title=" " alt="" coords="170,253,166,245,169,235,180,229,197,227,215,229,226,238,221,238,213,234,197,232,181,234,173,238,171,244,176,253"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a190aa446608e3f5ba1c3c08a4b9d18bf" title="Convertit un code de couleur VT100 (constantes.h) en couleur FTXUI." alt="" coords="306,216,398,243"/>
+<area shape="poly" title=" " alt="" coords="254,250,293,243,288,245,256,255"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a9494dd3c2f2832ccd11b3cf450d10369" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="309,291,395,317"/>
+<area shape="poly" title=" " alt="" coords="255,278,297,290,292,291,255,283"/>
+<area shape="poly" title=" " alt="" coords="328,215,325,207,327,198,337,192,352,189,369,192,378,201,373,201,367,197,352,195,339,197,332,201,330,207,334,216"/>
+<area shape="rect" href="constantes_8h.html#a3b7c7201ab4be745110d3efee65bfc86" title=" " alt="" coords="458,29,513,56"/>
+<area shape="poly" title=" " alt="" coords="357,214,388,147,414,105,444,66,446,68,450,64,448,70,418,108,393,149,361,217"/>
+<area shape="rect" href="constantes_8h.html#ab50a66fb881221cd33e64c6bf96ee62c" title=" " alt="" coords="456,104,515,131"/>
+<area shape="poly" title=" " alt="" coords="365,214,400,180,445,141,447,142,452,139,448,145,404,183,368,218"/>
+<area shape="rect" href="constantes_8h.html#aabbfcb8375519eca3dc4d7c008d2a653" title=" " alt="" coords="454,179,517,205"/>
+<area shape="poly" title=" " alt="" coords="398,214,441,204,436,206,400,219"/>
+<area shape="rect" href="constantes_8h.html#a160bba536ed3c49355d02a5fbab004d4" title=" " alt="" coords="446,253,525,280"/>
+<area shape="poly" title=" " alt="" coords="399,240,434,251,428,252,399,245"/>
+<area shape="rect" href="constantes_8h.html#a09f6c1f86e524c491f0b16360acdc155" title=" " alt="" coords="452,328,519,355"/>
+<area shape="poly" title=" " alt="" coords="381,241,400,253,435,284,465,317,460,316,432,287,397,257,381,246"/>
+<area shape="rect" href="constantes_8h.html#a5130213c28f653a5ea5ad820e53a06a9" title=" " alt="" coords="460,403,511,429"/>
+<area shape="poly" title=" " alt="" coords="385,241,400,253,420,281,428,308,435,334,449,365,465,392,460,390,444,368,430,336,423,309,415,284,396,256,384,246"/>
+<area shape="poly" title=" " alt="" coords="462,28,458,21,461,11,470,5,486,3,502,5,512,14,506,14,500,10,485,8,472,10,465,14,463,20,467,29"/>
+<area shape="poly" title=" " alt="" coords="462,103,458,95,461,86,470,80,486,77,502,80,512,89,506,89,500,85,485,83,472,85,465,89,463,95,467,104"/>
+<area shape="poly" title=" " alt="" coords="462,177,458,170,461,161,470,154,486,152,502,155,512,164,506,163,500,160,485,157,472,159,465,164,463,170,467,179"/>
+<area shape="poly" title=" " alt="" coords="462,252,458,245,461,235,470,229,486,227,502,229,512,238,506,238,500,234,485,232,472,234,465,238,463,244,467,254"/>
+<area shape="poly" title=" " alt="" coords="462,326,458,319,461,310,470,304,486,301,502,304,512,313,506,312,500,309,485,307,472,309,465,313,463,319,467,329"/>
+<area shape="poly" title=" " alt="" coords="462,401,458,394,461,385,470,378,486,376,502,379,512,388,506,387,500,384,485,381,472,383,465,388,463,394,467,404"/>
+<area shape="poly" title=" " alt="" coords="328,289,325,282,327,273,337,266,352,264,369,267,378,276,373,275,367,272,352,269,339,271,332,276,330,282,333,291"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_icgraph" id="aaffichage__ftxui_8h_a7453c27b087d6cbad4e84f6db1bf766d_icgraph">
+<area shape="rect" title="Menu interactif FTXUI." alt="" coords="644,125,726,151"/>
+<area shape="poly" title=" " alt="" coords="707,109,700,105,685,103,671,105,663,110,661,115,665,125,660,123,656,116,659,106,669,100,685,98,702,101,712,110"/>
+<area shape="rect" href="menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="5,11,104,38"/>
+<area shape="poly" title=" " alt="" coords="659,113,631,88,594,66,530,42,462,25,392,15,324,10,199,11,105,20,103,15,198,6,324,4,393,9,463,20,531,36,597,61,634,84,665,114"/>
+<area shape="rect" href="main_8cpp.html#ae81cf6c69b3c8c56b4112d68775138b9" title="Choix du mode d&#39;affichage au demarrage." alt="" coords="298,249,443,275"/>
+<area shape="poly" title=" " alt="" coords="631,147,563,167,492,191,437,221,391,251,389,246,434,216,490,186,561,162,626,148"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a176b2a9e65db29a5fba5e4ea19ea5e4e" title="Menu interactif FTXUI (voir affichage_ftxui.h)." alt="" coords="502,201,585,227"/>
+<area shape="poly" title=" " alt="" coords="647,158,571,203,569,198,642,160"/>
+<area shape="rect" href="menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="491,99,596,126"/>
+<area shape="poly" title=" " alt="" coords="625,128,596,125,596,119,631,128"/>
+<area shape="poly" title=" " alt="" coords="398,233,389,230,371,227,353,229,344,234,342,239,346,249,341,247,336,240,340,230,352,224,371,222,391,224,403,234"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="30,205,79,231"/>
+<area shape="poly" title=" " alt="" coords="282,252,79,224,80,219,284,247"/>
+<area shape="poly" title=" " alt="" coords="78,190,70,185,54,183,40,185,32,190,30,195,34,204,29,204,24,196,28,186,38,180,55,178,72,181,83,189"/>
+<area shape="poly" title=" " alt="" coords="566,84,559,80,543,78,529,80,522,84,520,90,524,100,519,98,514,90,517,81,527,75,544,73,561,75,571,84"/>
+<area shape="rect" href="menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="307,174,434,201"/>
+<area shape="poly" title=" " alt="" coords="499,132,404,176,403,171,494,133"/>
+<area shape="rect" href="menus_8cpp.html#a8d494a4975313a99a86b746f46c15775" title="Affiche le menu principal et renvoie le choix (0 = quitter)." alt="" coords="298,99,443,126"/>
+<area shape="poly" title=" " alt="" coords="473,113,444,115,443,110,479,112"/>
+<area shape="poly" title=" " alt="" coords="398,158,389,155,371,153,353,155,344,159,342,165,346,174,341,173,336,165,340,156,352,149,371,147,391,150,403,159"/>
+<area shape="rect" href="menus_8h.html#af5d566ec1c2bfa51f42de37354bac0d4" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="152,74,250,101"/>
+<area shape="poly" title=" " alt="" coords="330,166,225,104,226,98,336,165"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="178,174,224,201"/>
+<area shape="poly" title=" " alt="" coords="289,188,224,190,224,185,294,187"/>
+<area shape="poly" title=" " alt="" coords="152,69,88,41,87,36,156,66"/>
+<area shape="poly" title=" " alt="" coords="262,67,298,61,371,52,403,53,444,61,487,77,524,99,519,99,485,81,443,66,403,59,371,57,298,66,264,72"/>
+<area shape="poly" title=" " alt="" coords="224,59,217,55,201,53,186,54,178,59,176,65,180,74,175,73,171,65,174,56,184,49,201,47,219,50,229,58"/>
+<area shape="poly" title=" " alt="" coords="161,197,81,215,79,210,164,193"/>
+<area shape="poly" title=" " alt="" coords="224,159,217,155,201,153,186,154,178,159,176,165,180,174,175,173,171,165,174,156,184,149,201,147,219,150,229,159"/>
+<area shape="poly" title=" " alt="" coords="280,100,251,97,250,92,285,99"/>
+<area shape="poly" title=" " alt="" coords="310,133,299,140,225,177,223,173,297,135,315,131"/>
+<area shape="poly" title=" " alt="" coords="398,84,389,80,371,78,353,80,344,84,342,90,346,99,341,98,336,90,340,81,352,75,371,73,391,75,403,84"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9494dd3c2f2832ccd11b3cf450d10369" name="a9494dd3c2f2832ccd11b3cf450d10369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9494dd3c2f2832ccd11b3cf450d10369">&#9670;&#160;</a></span>renderFtxui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void renderFtxui </td>
+          <td>(</td>
+          <td class="paramtype">ftxui::Element</td>          <td class="paramname"><span class="paramname"><em>element</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Affiche un element FTXUI a la taille de l'element (et du terminal). </p>
+<div class="dynheader">
+Voici le graphe d'appel pour cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_cgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_cgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_cgraph" id="aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_cgraph">
+<area shape="rect" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="5,29,92,56"/>
+<area shape="poly" title=" " alt="" coords="32,28,31,12,38,5,49,3,60,5,66,14,61,14,57,10,48,8,40,10,36,14,37,29"/>
+</map>
+</div>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><img src="affichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_icgraph.png" border="0" usemap="#aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_icgraph" loading="lazy" alt=""/></div>
+<map name="aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_icgraph" id="aaffichage__ftxui_8h_a9494dd3c2f2832ccd11b3cf450d10369_icgraph">
+<area shape="rect" title="Affiche un element FTXUI a la taille de l&#39;element (et du terminal)." alt="" coords="1256,314,1342,340"/>
+<area shape="poly" title=" " alt="" coords="1326,298,1317,294,1299,292,1282,294,1273,299,1271,304,1275,314,1271,312,1266,305,1269,295,1281,289,1299,287,1319,289,1331,299"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a2ee98ba8d7f42565fec5d781af54134d" title="Affiche la grille de jeu avec FTXUI." alt="" coords="1073,351,1196,378"/>
+<area shape="poly" title=" " alt="" coords="1244,339,1196,353,1196,348,1238,340"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#aecb994c535dceba9b0882ea9ed9d122c" title="Affiche le HUD du mode coop avec FTXUI." alt="" coords="1061,183,1208,210"/>
+<area shape="poly" title=" " alt="" coords="1272,301,1242,273,1206,242,1161,213,1162,208,1210,238,1246,269,1278,303"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#ad90286014b9e5e5b20659bb5bc050591" title="Affiche le HUD solo avec FTXUI." alt="" coords="1076,276,1192,303"/>
+<area shape="poly" title=" " alt="" coords="1238,314,1193,305,1193,300,1244,314"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#ae004a296745183495ebb91b8604bf4d7" title="Affiche un titre et des lignes de texte avec FTXUI." alt="" coords="1072,402,1196,428"/>
+<area shape="poly" title=" " alt="" coords="1272,349,1209,392,1182,403,1181,398,1207,387,1266,351"/>
+<area shape="poly" title=" " alt="" coords="1161,335,1152,332,1134,330,1117,331,1108,336,1106,342,1111,352,1106,349,1101,342,1104,333,1116,326,1134,324,1154,327,1166,336"/>
+<area shape="rect" href="affichage_8cpp.html#ab87e1c61e9bffb4cdb732fb539b4de4a" title="Affiche une matrice 2D (la grille de jeu) dans le terminal." alt="" coords="891,220,1010,247"/>
+<area shape="poly" title=" " alt="" coords="1095,342,1059,317,1044,301,1035,287,1026,274,1011,261,992,250,993,245,1014,257,1030,271,1040,284,1049,298,1062,313,1100,343"/>
+<area shape="rect" href="affichage__ftxui_8h.html#a7453c27b087d6cbad4e84f6db1bf766d" title="Menu interactif FTXUI." alt="" coords="579,434,661,460"/>
+<area shape="poly" title=" " alt="" coords="1061,376,662,443,661,438,1055,376"/>
+<area shape="poly" title=" " alt="" coords="977,205,969,201,950,199,933,201,924,205,922,211,927,221,922,219,917,211,920,202,932,196,951,194,971,196,982,205"/>
+<area shape="rect" href="jeu_8cpp.html#aa60417427b6cd328ed8a1e073943e4f9" title="Boucle de jeu commune aux deux modes (aléatoire / fichier)." alt="" coords="744,308,825,335"/>
+<area shape="poly" title=" " alt="" coords="900,253,890,261,866,279,842,298,820,310,818,305,839,294,863,275,887,257,895,255"/>
+<area shape="rect" href="coop_8cpp.html#af43430c3df6ee7d7a16550fc16a5bf4a" title="Boucle de jeu du mode coop." alt="" coords="729,95,840,122"/>
+<area shape="poly" title=" " alt="" coords="917,210,886,186,863,160,839,136,821,125,821,119,842,131,867,156,890,182,922,211"/>
+<area shape="rect" href="affichage_8h.html#a28d9b0967afc5f91599e5eff15d67a71" title="Affiche une question et lit une ligne dans le mode d&#39;affichage actif." alt="" coords="750,170,819,196"/>
+<area shape="poly" title=" " alt="" coords="887,215,819,196,820,191,892,215"/>
+<area shape="poly" title=" " alt="" coords="811,79,803,76,785,74,768,75,759,80,756,86,761,95,756,94,751,86,755,77,766,70,785,68,805,71,816,80"/>
+<area shape="rect" href="coop_8cpp.html#a53b4256608d572f7941029a622380790" title="Lance une partie en mode coop (2 joueurs, pierres magiques)." alt="" coords="389,82,511,108"/>
+<area shape="poly" title=" " alt="" coords="761,82,726,49,704,33,680,21,647,11,620,8,593,12,560,21,531,34,506,50,466,83,463,79,502,46,529,29,558,16,592,7,620,3,648,6,682,16,707,29,730,45,766,83"/>
+<area shape="poly" title=" " alt="" coords="477,67,469,62,450,60,432,62,423,67,421,72,426,81,420,81,416,73,419,63,431,57,450,55,470,57,483,66"/>
+<area shape="rect" href="menus_8cpp.html#a1f90b6b1deaeaf6c36b54c99cbdd8727" title="Affiche le sous&#45;menu &quot;Jouer&quot; et renvoie le choix (0 = retour)." alt="" coords="205,207,332,234"/>
+<area shape="poly" title=" " alt="" coords="396,117,391,122,330,167,285,208,282,204,327,163,388,118,400,114"/>
+<area shape="poly" title=" " alt="" coords="291,192,284,188,269,186,254,187,246,192,245,198,249,207,243,206,239,198,242,189,252,182,269,180,286,183,297,191"/>
+<area shape="rect" href="main_8cpp.html#aeb20a78f27f5e86fee264aab32ceaa15" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="103,258,148,284"/>
+<area shape="poly" title=" " alt="" coords="213,241,150,265,147,261,217,237"/>
+<area shape="poly" title=" " alt="" coords="139,242,135,238,125,236,116,238,111,242,110,248,113,257,108,257,105,249,107,240,114,233,125,231,137,233,145,241"/>
+<area shape="rect" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,295,55,322"/>
+<area shape="poly" title=" " alt="" coords="86,288,57,301,53,297,89,283"/>
+<area shape="poly" title=" " alt="" coords="44,280,39,275,30,274,21,275,16,280,15,286,17,294,12,295,9,286,11,277,19,271,30,268,42,271,49,278"/>
+<area shape="poly" title=" " alt="" coords="733,189,333,218,332,213,736,184"/>
+<area shape="poly" title=" " alt="" coords="811,154,803,150,785,148,768,150,759,155,756,160,761,170,756,168,751,161,755,151,766,145,785,143,805,145,816,154"/>
+<area shape="rect" href="jeu_8cpp.html#ab5877bb4066f8a285f93b3be0586231b" title="Demande un pseudo valide au debut de la partie." alt="" coords="559,106,681,132"/>
+<area shape="poly" title=" " alt="" coords="732,164,656,135,656,130,738,164"/>
+<area shape="rect" href="modes_8cpp.html#af6b1c4244851dbcd28a299ad9acf67de" title="Lance une partie complète (labyrinthe aléatoire)." alt="" coords="405,156,495,183"/>
+<area shape="poly" title=" " alt="" coords="732,182,496,174,495,169,737,180"/>
+<area shape="rect" href="affichage_8cpp.html#a48707ca6994203b399fa35fcb3f1621b" title=" " alt="" coords="585,31,654,58"/>
+<area shape="poly" title=" " alt="" coords="753,159,727,135,704,101,695,87,679,72,655,57,655,52,683,67,699,83,709,98,731,132,758,159"/>
+<area shape="poly" title=" " alt="" coords="541,109,512,106,510,101,546,107"/>
+<area shape="poly" title=" " alt="" coords="646,90,638,86,620,84,603,86,594,91,592,96,596,106,591,104,586,97,590,87,601,81,620,79,640,81,652,90"/>
+<area shape="poly" title=" " alt="" coords="555,138,497,159,495,154,560,136"/>
+<area shape="poly" title=" " alt="" coords="388,188,320,209,318,204,392,185"/>
+<area shape="poly" title=" " alt="" coords="477,141,469,137,450,135,432,137,423,141,421,147,426,156,420,155,416,147,419,138,431,132,450,130,470,132,483,141"/>
+<area shape="poly" title=" " alt="" coords="646,418,638,414,620,412,603,414,594,419,592,424,596,434,591,432,586,425,590,415,601,409,620,407,640,409,652,419"/>
+<area shape="rect" href="menus_8cpp.html#a3641fa661308c0ccca70f98b41308815" title="Affiche un cadre de menu avec le choix selectionne en cyan." alt="" coords="401,383,499,410"/>
+<area shape="poly" title=" " alt="" coords="561,430,497,413,498,407,566,430"/>
+<area shape="rect" href="main_8cpp.html#ae81cf6c69b3c8c56b4112d68775138b9" title="Choix du mode d&#39;affichage au demarrage." alt="" coords="196,408,341,435"/>
+<area shape="poly" title=" " alt="" coords="566,462,481,479,435,480,389,475,337,458,294,438,295,433,339,453,390,470,435,475,481,473,561,463"/>
+<area shape="rect" href="affichage__ftxui_8cpp.html#a176b2a9e65db29a5fba5e4ea19ea5e4e" title="Menu interactif FTXUI (voir affichage_ftxui.h)." alt="" coords="409,434,491,460"/>
+<area shape="poly" title=" " alt="" coords="560,447,491,450,491,444,566,447"/>
+<area shape="rect" href="menus_8cpp.html#a50fcc148cd9853f03bb6c28f716aaf69" title="Boucle de navigation commune aux deux menus." alt="" coords="398,332,502,359"/>
+<area shape="poly" title=" " alt="" coords="587,423,551,399,509,373,487,362,487,357,512,369,554,395,592,424"/>
+<area shape="poly" title=" " alt="" coords="223,403,55,322,56,317,227,399"/>
+<area shape="poly" title=" " alt="" coords="291,393,284,389,269,387,254,389,246,393,245,399,248,409,243,407,239,399,242,390,252,384,269,382,286,384,297,393"/>
+<area shape="poly" title=" " alt="" coords="414,324,289,237,291,232,419,322"/>
+<area shape="poly" title=" " alt="" coords="477,317,469,313,450,311,432,313,423,317,421,323,426,333,421,331,416,323,419,314,431,308,450,306,470,308,483,317"/>
+<area shape="poly" title=" " alt="" coords="1161,167,1152,164,1134,162,1117,163,1108,168,1106,174,1111,183,1106,181,1101,174,1104,165,1116,158,1134,156,1154,159,1166,168"/>
+<area shape="rect" href="affichage_8cpp.html#a868830ff76679a104700ce34c334d983" title="Affiche le HUD du mode coop : coups, vies partagees et portes." alt="" coords="888,146,1013,172"/>
+<area shape="poly" title=" " alt="" coords="1048,179,1013,174,1013,169,1053,179"/>
+<area shape="poly" title=" " alt="" coords="887,141,831,125,831,119,892,140"/>
+<area shape="poly" title=" " alt="" coords="977,130,969,126,950,124,933,126,924,131,922,136,927,146,922,144,917,137,920,127,932,121,951,119,971,121,982,131"/>
+<area shape="rect" href="affichage_8h.html#a95bcc3e93af7bd13223f5b23ab39e9ce" title="Affiche le classement des meilleurs scores (Top 10)." alt="" coords="736,258,834,284"/>
+<area shape="poly" title=" " alt="" coords="900,178,890,186,839,224,801,259,798,255,836,220,887,182,895,180"/>
+<area shape="poly" title=" " alt="" coords="719,273,149,273,148,268,720,268"/>
+<area shape="poly" title=" " alt="" coords="811,242,803,238,785,236,768,238,759,243,756,248,761,258,756,256,751,249,755,239,766,233,785,231,805,233,816,243"/>
+<area shape="rect" href="affichage_8cpp.html#a22652578a517e77aa4a632d02788137b" title="Affiche le classement des meilleurs scores (voir affichage.h)." alt="" coords="571,359,669,386"/>
+<area shape="poly" title=" " alt="" coords="738,291,731,298,716,311,707,323,698,336,683,349,661,361,659,356,679,345,694,332,703,320,713,307,727,294,733,293"/>
+<area shape="rect" href="jeu_8cpp.html#afe32a77e2e56eebe33d049bb8ab04526" title="Enregistre le score du joueur et affiche le classement (exo5)." alt="" coords="577,308,663,335"/>
+<area shape="poly" title=" " alt="" coords="727,289,664,311,663,306,722,290"/>
+<area shape="poly" title=" " alt="" coords="1161,260,1152,257,1134,255,1117,257,1108,261,1106,267,1111,277,1106,275,1101,267,1104,258,1116,252,1134,250,1154,252,1166,261"/>
+<area shape="rect" href="affichage_8cpp.html#a0efb9826fdadd0263e876475350d5599" title="Affiche le HUD : nombre de coups, vies restantes et cle." alt="" coords="904,295,997,322"/>
+<area shape="poly" title=" " alt="" coords="1058,297,998,306,997,301,1063,297"/>
+<area shape="poly" title=" " alt="" coords="886,314,826,321,825,316,891,313"/>
+<area shape="poly" title=" " alt="" coords="886,294,834,285,834,279,891,294"/>
+<area shape="poly" title=" " alt="" coords="977,279,969,276,950,274,933,275,924,280,922,286,927,295,922,293,917,286,920,277,932,270,951,268,971,271,982,280"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="affichage__ftxui_8h.html">affichage_ftxui.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

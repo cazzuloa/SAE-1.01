@@ -1,0 +1,6 @@
+<map id="pauseLore" name="pauseLore">
+<area shape="rect" id="Node000001" title="Affiche un texte de lore, une pause toutes les 3 phrases." alt="" coords="142,29,223,56"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="203,14,197,10,182,8,169,10,162,14,160,20,164,30,159,28,155,21,158,11,167,5,182,3,199,5,208,15"/>
+<area shape="rect" id="Node000002" href="$affichage_8cpp.html#ae43f22944504c82069f72193265b6732" title=" " alt="" coords="5,29,94,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,43,94,45,94,40,129,42"/>
+</map>

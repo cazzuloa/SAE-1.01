@@ -1,7 +1,7 @@
 <map id="ppal" name="ppal">
 <area shape="rect" id="Node000001" title="Affiche le menu principal et lance l&#39;action choisie." alt="" coords="103,29,148,56"/>
 <area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="139,13,135,10,125,8,116,10,111,14,110,20,113,30,108,28,105,20,107,11,114,5,125,3,137,5,145,14"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Point d&#39;entrée du programme : lance le menu principal." alt="" coords="5,29,55,56"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Point d&#39;entrée du programme : choisit le mode puis lance le menu principal." alt="" coords="5,29,55,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,44,55,45,55,40,90,42"/>
 <area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="44,14,39,10,30,8,21,10,16,14,15,20,18,29,12,29,9,20,11,11,19,5,30,3,42,5,49,13"/>
 </map>
