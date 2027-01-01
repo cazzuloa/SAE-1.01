@@ -11,6 +11,7 @@ SOURCES += \
         src/chemin.cpp \
         src/jeu.cpp \
         src/labyrinthe.cpp \
+        src/menus.cpp \
         src/modes.cpp \
         src/scores.cpp \
         src/main.cpp
@@ -22,6 +23,7 @@ HEADERS += \
     include/constantes.h \
     include/jeu.h \
     include/labyrinthe.h \
+    include/menus.h \
     include/scores.h \
     include/type.h \
     include/modes.h
